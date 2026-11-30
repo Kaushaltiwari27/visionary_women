@@ -24,6 +24,20 @@ export interface GoalItem {
   highlight: string;
 }
 
+export interface CoFounderItem {
+  id: string;
+  name: string;
+  initials: string;
+  role: string;
+  focusArea: string;
+  location: string;
+  linkedinUrl: string;
+  image?: string;
+  badges: string[];
+  summary: string;
+  highlights: string[];
+}
+
 export interface FuturePlanItem {
   step: string;
   title: string;
@@ -59,6 +73,46 @@ export const BRAND_INFO = {
     image: "/assets/founder-crispee-morakhiya.png"
   }
 };
+
+export const CO_FOUNDERS_DATA: CoFounderItem[] = [
+  {
+    id: "itisha-baid",
+    name: "Itisha Baid",
+    initials: "IB",
+    role: "Co-Founder",
+    focusArea: "Helping Knowledge Building Online",
+    location: "Warwick, UK & Pune, India",
+    linkedinUrl: "https://www.linkedin.com/in/itisha-baid-48313961",
+    image: "/assets/cofounder-itisha-baid.jpg",
+    badges: ["Chartered Accountant (ICAI)", "QuickBooks & Xero Certified", "Automation & Excel Trainer"],
+    summary:
+      "Chartered Accountant, QuickBooks & Xero Certified Advisor, and automation trainer dedicated to empowering finance professionals through structured online knowledge building, offshore accounting, and mentorship.",
+    highlights: [
+      "QuickBooks Certified ProAdvisor (Online & Advanced) and Xero Advisor Certified",
+      "Specializes in offshore accounting, global cloud accounting software, GST, tax advisory, and Excel automation",
+      "Published contributing author on TaxGuru covering taxation and regulatory compliance (including DPDP Act)",
+      "Active mentor guiding professionals via online training and Topmate career sessions"
+    ]
+  },
+  {
+    id: "meenakshi-sharma",
+    name: "CS Meenakshi Sharma",
+    initials: "MS",
+    role: "Co-Founder",
+    focusArea: "Helping Company Law Compliances",
+    location: "India",
+    linkedinUrl: "https://www.linkedin.com/in/cs-meenakshi-sharma-716a66bb",
+    badges: ["Practicing Company Secretary (ACS)", "M.Com & PGDBA", "11+ Years Experience"],
+    summary:
+      "Practicing Company Secretary with over 11 years of experience leading end-to-end corporate secretarial compliance, governance systems, and regulatory filings for listed and unlisted entities.",
+    highlights: [
+      "Qualifications: Associate Company Secretary (ACS), M.Com, and Post Graduate Diploma in Business Administration",
+      "Specializes in Companies Act, SEBI (LODR), FEMA, MCA filings, and Trademark regulations",
+      "Handles corporate incorporations, share capital structuring, and Board & AGM governance documentation",
+      "Advises public, private, listed, and unlisted companies on statutory compliance frameworks"
+    ]
+  }
+];
 
 export const SERVICES_DATA: ServiceItem[] = [
   {
