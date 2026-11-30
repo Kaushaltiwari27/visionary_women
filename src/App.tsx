@@ -4,6 +4,7 @@ import { Hero } from './components/Hero';
 import { BrandIntro } from './components/BrandIntro';
 import { VisionMission } from './components/VisionMission';
 import { ServicesShowcase } from './components/ServicesShowcase';
+import { CoursesSection } from './components/CoursesSection';
 import { ForBusinesses } from './components/ForBusinesses';
 import { WomenEmpowerment } from './components/WomenEmpowerment';
 import { FounderPerspective } from './components/FounderPerspective';
@@ -46,6 +47,9 @@ export function App() {
 
         {/* Services */}
         <ServicesShowcase onOpenContact={handleOpenContact} />
+
+        {/* Courses */}
+        <CoursesSection onOpenContact={handleOpenContact} />
 
         {/* For Businesses */}
         <ForBusinesses onOpenContact={handleOpenContact} />

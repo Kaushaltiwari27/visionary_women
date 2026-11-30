@@ -36,6 +36,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
     { name: 'Home', id: '' },
     { name: 'About', id: 'about' },
     { name: 'Services', id: 'services' },
+    { name: 'Courses', id: 'courses' },
     { name: 'For Businesses', id: 'for-businesses' },
     { name: 'For Women', id: 'empowerment' },
     { name: 'Reviews', id: 'reviews' },

@@ -1,0 +1,223 @@
+export interface CourseItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  duration: string;
+  mode: string;
+  price: string;
+  priceNote?: string;
+  highlights: string[];
+  certification: string;
+  pdfUrl: string;
+  pdfFileName: string;
+  badge?: string;
+}
+
+export interface CourseSectionGroup {
+  id: string;
+  label: string;
+  title: string;
+  description: string;
+  courses: CourseItem[];
+}
+
+export const COURSE_SECTIONS: CourseSectionGroup[] = [
+  {
+    id: 'ai-automation',
+    label: 'Track 01 · Future-Ready Finance',
+    title: 'AI & Finance Automation',
+    description:
+      'Hands-on automation programs designed specifically for Chartered Accountants, finance teams, and accounting professionals to save hours on repetitive workflows.',
+    courses: [
+      {
+        id: 'ai-finance-professionals',
+        title: 'AI for Finance Professionals (Level 1 & Level 2)',
+        subtitle: 'From Basics to Day-to-Day Automations with Practical Examples',
+        duration: 'Level 1: 8 Hrs | Level 2: 10 Hrs',
+        mode: 'Online on Zoho Meetings',
+        price: 'Price on Request',
+        badge: 'Level 1 & 2',
+        highlights: [
+          'AI Foundations, Personalization & Prompt Engineering',
+          'VBA Automations in Excel, Word & PPTs',
+          'Tally Automations, Power Automate & Google Workspace Apps',
+          'Building & publishing online/offline finance apps + Python intro',
+        ],
+        certification: 'Participation certificate awarded for live batch attendees',
+        pdfUrl: '/courses/ai-for-finance-professionals.pdf',
+        pdfFileName: 'Outline_AI_for_finance_professionals.pdf',
+      },
+      {
+        id: 'claude-ai-finance',
+        title: 'Claude AI for Finance Professionals',
+        subtitle: 'Turn Everyday Finance Work into Smarter Workflows',
+        duration: '8 Hours (4 × 2h or 2 × 4h)',
+        mode: 'Online on Zoho Meetings',
+        price: 'Price on Request',
+        badge: 'Certificate Course',
+        highlights: [
+          'Build your own prompting engine for trial balances, GST & MIS',
+          'Artifacts & Skills: reusable checklists, dashboards & calculators',
+          'Claude Code: build and host a working finance web app online',
+          'Live use cases: GST compliance, vendor invoices to Excel & custom cases',
+        ],
+        certification: 'Participation certificate awarded for live batch attendees',
+        pdfUrl: '/courses/claude-ai-for-finance.pdf',
+        pdfFileName: 'Course_Outline_Claude_AI.pdf',
+      },
+      {
+        id: 'python-financial-automation',
+        title: 'Python for Financial Automations – Level 1',
+        subtitle: 'From Excel-Based Work to Intelligent Finance Automation',
+        duration: '6 Hours (Standard / Weekend)',
+        mode: 'Online on Zoho Meetings',
+        price: 'Price on Request',
+        badge: 'Level 1',
+        highlights: [
+          'Finance libraries: Pandas, NumPy, OpenPyXL, PDFPlumber, PyMuPDF & Streamlit',
+          'Consolidating multiple Excel files (GST, TDS & branch data)',
+          'Automated GST Nil Return filing & GSTR-2B download workflows',
+          'Meeting Report Generator converting notes into structured PDFs',
+        ],
+        certification: 'Participation certificate awarded for live batch attendees',
+        pdfUrl: '/courses/python-for-financial-automations.pdf',
+        pdfFileName: 'Course_Outline_Python.pdf',
+      },
+    ],
+  },
+  {
+    id: 'cloud-accounting',
+    label: 'Track 02 · Global & Offshore Careers',
+    title: 'Cloud Accounting Software',
+    description:
+      '100% practical, screen-sharing training on leading international cloud accounting platforms—opening doors to remote accounting roles in the US, UK, Europe, and Canada.',
+    courses: [
+      {
+        id: 'quickbooks-online',
+        title: 'QuickBooks Online (QBO) Training',
+        subtitle: 'From Basics to Business Automation with Practical Examples',
+        duration: '6 Hours (Standard / Weekend / Fast Track)',
+        mode: 'Online · 100% Practical',
+        price: 'Price on Request',
+        badge: 'Offshore Ready',
+        highlights: [
+          'Account setup, inventory/services & custom invoice styles',
+          'Chart of Accounts management & Bank Reconciliation',
+          'Customer invoicing, A/R, Vendor bills, A/P & credit card entries',
+          'P&L, Balance Sheet, Cash Flows, A/R-A/P Aging & Intuit exam guidance',
+        ],
+        certification: 'Guidance on appearing for Intuit QuickBooks certification exam',
+        pdfUrl: '/courses/quickbooks-online-training.pdf',
+        pdfFileName: 'Course_Outline_QBO.pdf',
+      },
+      {
+        id: 'mastering-xero',
+        title: 'Mastering Xero Accounting Software',
+        subtitle: 'From Basics to Business Automation with Practical Examples',
+        duration: '6 Hours (Standard / Weekend / Fast Track)',
+        mode: 'Online · 100% Practical',
+        price: 'Price on Request',
+        badge: 'Offshore Ready',
+        highlights: [
+          'Xero organization setup, user roles, Chart of Accounts & journals',
+          'Sales invoices, repeating invoices, purchase orders & credit notes',
+          'Bank feeds, bank rules automation & cash coding reconciliation',
+          'Payrun, fixed assets, inventory, budgeting, VAT returns & exam prep',
+        ],
+        certification: 'Guidance on appearing for Xero Advisor certification exam',
+        pdfUrl: '/courses/mastering-xero-accounting.pdf',
+        pdfFileName: 'Course_Outline_Xero.pdf',
+      },
+    ],
+  },
+  {
+    id: 'data-analytics',
+    label: 'Track 03 · Data & Reporting',
+    title: 'Data Analytics & Business Intelligence',
+    description:
+      'Bridge traditional accounting expertise with modern data analytics to transform raw financial data into dynamic, AI-enhanced executive dashboards.',
+    courses: [
+      {
+        id: 'power-bi-mastery',
+        title: 'Power BI Mastery',
+        subtitle: 'Transform Financial Data into Powerful Business Insights',
+        duration: '4 Hours (2 sessions × 2 hrs)',
+        mode: 'Online · 2-Day Workshop',
+        price: 'Price on Request',
+        badge: '2-Day Workshop',
+        highlights: [
+          'Power BI Desktop navigation & BI role in modern CA practice',
+          'Connecting Excel & SQL sources and cleaning data with Power Query',
+          'Financial dashboarding, chart selection & compelling storytelling',
+          'Built-in AI features (Q&A, Key Influencers) & financial automation tips',
+        ],
+        certification: '2-Day Intensive Workshop for CAs, CMAs, CSs & Finance Managers',
+        pdfUrl: '/courses/power-bi-mastery.pdf',
+        pdfFileName: 'Course_Outline_Power_BI.pdf',
+      },
+    ],
+  },
+  {
+    id: 'accounting-tax',
+    label: 'Track 04 · Core Practice & Compliance',
+    title: 'Indian Accounting, GST & Direct Tax',
+    description:
+      'Practical, screen-sharing courses built for CA Inter students, B.Com/M.Com graduates, accountants, and practitioners to master end-to-end Indian compliance.',
+    courses: [
+      {
+        id: 'accounts-finalization',
+        title: 'Course on Accounts Finalization',
+        subtitle: 'Ensure Compliance and Accuracy with Operational Efficiency',
+        duration: '8 Hours (4 sessions × 2 hrs)',
+        mode: 'Online · 100% Practical',
+        price: 'Price on Request',
+        badge: 'Certificate Course',
+        highlights: [
+          'Trading account check-up: GSTR-1 turnover match, ITC & closing stock',
+          'P&L accuracy: accruals, prepayments, BRS, depreciation & suspense',
+          'Balance sheet health: ageing, MSME Udhyam checks & deferred tax',
+          'Schedule III Financial Statements, Cash Flow, Ratios & TDS/TCS recon',
+        ],
+        certification: 'Certificate of participation from Team Visionary Women',
+        pdfUrl: '/courses/accounts-finalization.pdf',
+        pdfFileName: 'Course_Outline_Accounts_Finalization.pdf',
+      },
+      {
+        id: 'computation-of-income',
+        title: 'Course on Computation of Income',
+        subtitle: 'Direct Taxes, Five Heads of Income & Tax Regime Comparison',
+        duration: '12 Hours (6 sessions × 2 hrs)',
+        mode: 'Online · 100% Practical',
+        price: 'Price on Request',
+        badge: 'Certificate Course',
+        highlights: [
+          'Residential status & all 5 heads: Salary, House Property, Business, CG, IFOS',
+          'Sec 44AD/44ADA, Capital Gains exemptions (54/54EC) & Clubbing',
+          'Chapter VI-A deductions (80C, 80D, 80G, 80GG, 80TTB) & loss set-off',
+          'Old vs New Regime, 87A rebate, 234A/B/C interest & ITR e-filing',
+        ],
+        certification: 'Certificate of participation from Team Visionary Women',
+        pdfUrl: '/courses/computation-of-income.pdf',
+        pdfFileName: 'Course_Outline_Computation_of_Income.pdf',
+      },
+      {
+        id: 'gst-essentials-3-days',
+        title: 'GST Essentials – Registration, Return Filing & Reconciliations',
+        subtitle: '3-Day Practical Course with Live GST Portal Walkthroughs',
+        duration: '4.5 Hours (3 sessions × 1.5 hrs)',
+        mode: 'Online · 100% Practical',
+        price: 'Price on Request',
+        badge: '3-Day Course',
+        highlights: [
+          'Day 1: GST thresholds, Regular/Composition/Casual & Sec 14A registration',
+          'Day 2: Live GSTR-1 & GSTR-3B filing, JSON/offline tool & ITC',
+          'Day 3: Cash/Credit/Liability ledgers & GSTR-2B vs Purchase Register recon',
+          'Resolving mismatches & practical reconciliation workflow for CA firms',
+        ],
+        certification: 'Led by Qualified Chartered Accountants with live Q&A',
+        pdfUrl: '/courses/gst-essentials-3-days.pdf',
+        pdfFileName: 'Course_Outline_GST_3_Days.pdf',
+      },
+    ],
+  },
+];
