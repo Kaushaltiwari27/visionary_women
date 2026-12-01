@@ -8,9 +8,7 @@ import {
   Megaphone,
   ArrowRight,
   CheckCircle,
-  X,
-  ChevronRight,
-  Send
+  X
 } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -37,6 +35,14 @@ const getServiceIcon = (name: string, className: string = 'w-5 h-5') => {
 export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({ onOpenContact }) => {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedService(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -82,72 +88,24 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({ onOpenContac
         </div>
 
         {/* Services Grid */}
-        <div className="services-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {SERVICES_DATA.map((service, idx) => (
-            <div
+        <div className="services-grid grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
+          {SERVICES_DATA.map((service) => (
+            <button
               key={service.id}
-              className="service-card card-base p-6 flex flex-col justify-between group hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-300"
+              type="button"
+              onClick={() => setSelectedService(service)}
+              className="service-card card-base p-5 sm:p-7 flex flex-col items-center justify-center text-center gap-3.5 group cursor-pointer hover:border-brand-gold/50 hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand-gold/40"
             >
-              <div className="space-y-4">
-                {/* Icon + Number */}
-                <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-lg bg-brand-navy/8 border border-brand-navy/12 text-brand-navy flex items-center justify-center group-hover:bg-brand-navy group-hover:text-white transition-all duration-300">
-                    {getServiceIcon(service.iconName)}
-                  </div>
-                  <span className="text-xs font-medium text-brand-border">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                </div>
-
-                {/* Title */}
-                <div>
-                  <span className="text-xs font-semibold uppercase tracking-[0.1em] text-brand-muted block mb-1">
-                    {service.category}
-                  </span>
-                  <h3 className="text-base font-semibold text-brand-navy leading-snug">
-                    {service.title}
-                  </h3>
-                </div>
-
-                {/* Short description */}
-                <p className="text-sm text-brand-muted leading-relaxed">
-                  {service.shortDesc}
-                </p>
-
-                {/* Key features */}
-                <div className="space-y-1.5 pt-1">
-                  {service.features.slice(0, 3).map((feat, fIdx) => (
-                    <div key={fIdx} className="flex items-start space-x-2 text-xs text-brand-muted">
-                      <ChevronRight className="w-3.5 h-3.5 text-brand-gold flex-shrink-0 mt-0.5" />
-                      <span className="line-clamp-1">{feat}</span>
-                    </div>
-                  ))}
-                  {service.features.length > 3 && (
-                    <div className="text-xs text-brand-muted pl-5 italic">
-                      +{service.features.length - 3} more capabilities
-                    </div>
-                  )}
-                </div>
+              {/* Small Logo / Icon */}
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-brand-navy/8 border border-brand-navy/12 text-brand-navy flex items-center justify-center group-hover:bg-brand-navy group-hover:text-white transition-all duration-300">
+                {getServiceIcon(service.iconName, 'w-5 h-5')}
               </div>
 
-              {/* Footer actions */}
-              <div className="mt-5 pt-4 border-t border-brand-border flex items-center justify-between">
-                <button
-                  onClick={() => setSelectedService(service)}
-                  className="text-xs font-semibold text-brand-navy hover:text-brand-gold transition-colors flex items-center space-x-1"
-                >
-                  <span>View Details</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  onClick={() => onOpenContact('business', service.title)}
-                  className="p-2 rounded-lg bg-brand-bgAlt hover:bg-brand-gold hover:text-white text-brand-muted transition-all duration-200"
-                  title="Enquire about this service"
-                >
-                  <Send className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
+              {/* Service Name */}
+              <h3 className="text-xs sm:text-sm md:text-base font-semibold text-brand-navy leading-snug group-hover:text-brand-gold transition-colors">
+                {service.title}
+              </h3>
+            </button>
           ))}
         </div>
 
