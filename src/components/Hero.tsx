@@ -26,7 +26,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-screen pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-24 bg-white overflow-hidden flex items-center"
+      className="relative min-h-screen pt-24 pb-14 sm:pt-28 sm:pb-16 lg:pt-28 lg:pb-20 bg-white overflow-hidden flex items-center"
     >
       {/* Subtle background panel — desktop only */}
       <div className="absolute inset-0 pointer-events-none hidden sm:block">
@@ -40,7 +40,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
       <div className="absolute top-0 left-0 right-0 h-[3px] bg-brand-gold opacity-80" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-12 xl:gap-20 items-center">
 
           {/* Left: Text */}
           <div className="space-y-6 text-center lg:text-left order-2 lg:order-1">
@@ -95,32 +95,37 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
             </div>
           </div>
 
-          {/* Right: Founder Photo */}
+          {/* Right: Orbital Brand Video */}
           <div className="hero-image flex justify-center lg:justify-end order-1 lg:order-2">
-            <div className="relative w-full max-w-xs sm:max-w-sm lg:max-w-md">
-              {/* Photo */}
-              <div className="relative w-full aspect-[3/4] sm:aspect-[4/5] overflow-hidden rounded-2xl shadow-card-elevated">
-                <img
-                  src={BRAND_INFO.founder.image}
-                  alt={BRAND_INFO.founder.name}
-                  className="w-full h-full object-cover object-top"
+            <div className="relative w-full max-w-[260px] sm:max-w-[300px] md:max-w-[320px] lg:max-w-[300px] xl:max-w-[340px] 2xl:max-w-[380px] mx-auto lg:mx-0">
+              {/* Video Container (9:16) */}
+              <div className="relative w-full aspect-[9/16] overflow-hidden rounded-2xl shadow-card-elevated bg-brand-navy/5">
+                <video
+                  src="/assets/visionary-women-orbital-9x16.mp4"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="auto"
+                  aria-label="Visionary Women orbital showcase video"
+                  className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/30 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-navy/20 via-transparent to-transparent" />
               </div>
 
               {/* Founder name card */}
-              <div className="absolute -bottom-5 -left-3 sm:-left-5 bg-white border border-brand-border rounded-xl px-4 sm:px-5 py-3 sm:py-3.5 shadow-card-elevated">
-                <div className="font-semibold text-brand-navy text-xs sm:text-sm">{BRAND_INFO.founder.name}</div>
-                <div className="text-[10px] sm:text-xs text-brand-muted mt-0.5">{BRAND_INFO.founder.title}</div>
+              <div className="absolute -bottom-4 left-2 sm:-bottom-5 sm:-left-5 bg-white border border-brand-border rounded-xl px-3.5 sm:px-5 py-2.5 sm:py-3.5 shadow-card-elevated max-w-[calc(100%-1rem)]">
+                <div className="font-semibold text-brand-navy text-xs sm:text-sm truncate">{BRAND_INFO.founder.name}</div>
+                <div className="text-[10px] sm:text-xs text-brand-muted mt-0.5 truncate">{BRAND_INFO.founder.title}</div>
               </div>
 
               {/* Credential badge */}
-              <div className="absolute -top-3 sm:-top-4 -right-2 sm:-right-4 bg-brand-navy text-white text-[10px] sm:text-xs font-semibold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-card-elevated">
+              <div className="absolute -top-3 right-2 sm:-top-4 sm:-right-4 bg-brand-navy text-white text-[10px] sm:text-xs font-semibold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-card-elevated whitespace-nowrap">
                 Mentor · ICAI Surat
               </div>
 
               {/* Decorative accent */}
-              <div className="absolute -z-10 -bottom-4 -right-2 sm:-right-4 w-full h-full border-2 border-brand-gold/30 rounded-2xl" />
+              <div className="absolute -z-10 -bottom-3 -right-2 sm:-bottom-4 sm:-right-4 w-full h-full border-2 border-brand-gold/30 rounded-2xl pointer-events-none" />
             </div>
           </div>
 
