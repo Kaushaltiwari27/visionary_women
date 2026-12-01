@@ -1,0 +1,236 @@
+import React, { useState } from 'react';
+import {
+  CheckCircle2,
+  ExternalLink,
+  Linkedin,
+  MapPin,
+  Plus,
+  Minus,
+  Quote
+} from 'lucide-react';
+import { BRAND_INFO, CO_FOUNDERS_DATA } from '../data/content';
+
+interface TeamMember {
+  id: string;
+  name: string;
+  initials: string;
+  role: string;
+  qualification: string;
+  expertise: string;
+  image?: string;
+  location: string;
+  linkedinUrl?: string;
+  badges: string[];
+  summary: string;
+  quote?: string;
+  visionQuote?: string;
+  highlights: string[];
+}
+
+const TEAM_MEMBERS: TeamMember[] = [
+  {
+    id: 'crispee-morakhiya',
+    name: BRAND_INFO.founder.name,
+    initials: 'CM',
+    role: 'Founder',
+    qualification: 'Chartered Accountant (ICAI) & CS Qualification Background',
+    expertise: 'Taxation, Financial Advisory, ICAI Mentorship & Tax Guru Author',
+    image: BRAND_INFO.founder.image,
+    location: 'Surat & Pune, India',
+    badges: ['Chartered Accountant', 'ICAI Surat Mentor', 'Tax Guru Author'],
+    summary: BRAND_INFO.founder.quote,
+    quote: BRAND_INFO.founder.quote,
+    visionQuote: BRAND_INFO.founder.visionQuote,
+    highlights: BRAND_INFO.founder.bioDetails,
+  },
+  ...CO_FOUNDERS_DATA.map((person) => ({
+    id: person.id,
+    name: person.name,
+    initials: person.initials,
+    role: person.role,
+    qualification: person.badges.slice(0, 2).join(' · '),
+    expertise: person.focusArea,
+    image: person.image,
+    location: person.location,
+    linkedinUrl: person.linkedinUrl,
+    badges: person.badges,
+    summary: person.summary,
+    highlights: person.highlights,
+  })),
+];
+
+export const MeetOurTeam: React.FC = () => {
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  const toggleMember = (id: string) => {
+    setExpandedId((prev) => (prev === id ? null : id));
+  };
+
+  return (
+    <section
+      id="team"
+      className="section-padding bg-brand-bgAlt scroll-mt-20 border-t border-brand-border"
+    >
+      <div className="section-container">
+        {/* Header */}
+        <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-10 space-y-2.5">
+          <span className="section-label">Our Leadership</span>
+          <h2 className="section-heading">Meet Our Team</h2>
+          <p className="text-sm sm:text-base text-brand-muted leading-relaxed">
+            Click on any team member to view their full profile, qualifications, and areas of expertise.
+          </p>
+        </div>
+
+        {/* Team Accordion List */}
+        <div className="max-w-4xl mx-auto space-y-3">
+          {TEAM_MEMBERS.map((member) => {
+            const isOpen = expandedId === member.id;
+            return (
+              <div
+                key={member.id}
+                className={`rounded-2xl border bg-white transition-all duration-300 ${
+                  isOpen
+                    ? 'border-brand-gold/60 shadow-card-hover'
+                    : 'border-brand-border hover:border-brand-navy/30 shadow-sm'
+                }`}
+              >
+                {/* Member Summary Header */}
+                <button
+                  type="button"
+                  onClick={() => toggleMember(member.id)}
+                  aria-expanded={isOpen}
+                  className="w-full p-4 sm:p-5 lg:p-6 flex items-center justify-between gap-4 text-left cursor-pointer group focus:outline-none"
+                >
+                  <div className="flex items-center gap-4 sm:gap-5 min-w-0 flex-1">
+                    {member.image ? (
+                      <img
+                        src={member.image}
+                        alt={member.name}
+                        className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover object-top flex-shrink-0 border border-brand-border bg-brand-bgAlt"
+                      />
+                    ) : (
+                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-brand-navy text-white font-bold text-xl sm:text-2xl flex items-center justify-center flex-shrink-0 border border-brand-gold/40">
+                        {member.initials}
+                      </div>
+                    )}
+
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3
+                          className={`text-base sm:text-lg font-bold leading-snug transition-colors ${
+                            isOpen ? 'text-brand-gold' : 'text-brand-navy group-hover:text-brand-gold'
+                          }`}
+                        >
+                          {member.name}
+                        </h3>
+                        <span className="px-2.5 py-0.5 rounded-full bg-brand-gold/15 text-brand-navy text-[11px] font-semibold">
+                          {member.role}
+                        </span>
+                      </div>
+
+                      <p className="text-xs sm:text-sm font-medium text-brand-text">
+                        {member.qualification}
+                      </p>
+                      <p className="text-xs text-brand-muted line-clamp-1 sm:line-clamp-none">
+                        {member.expertise}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Dropdown Toggle */}
+                  <span
+                    className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-200 ${
+                      isOpen
+                        ? 'bg-brand-gold text-white'
+                        : 'bg-brand-bgAlt text-brand-navy group-hover:bg-brand-navy group-hover:text-white'
+                    }`}
+                  >
+                    {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                  </span>
+                </button>
+
+                {/* Dropdown Full Details */}
+                {isOpen && (
+                  <div className="border-t border-brand-border px-4 sm:px-6 py-5 sm:py-6 space-y-5 animate-fadeIn">
+                    {/* Badges */}
+                    <div className="flex flex-wrap gap-2">
+                      {member.badges.map((badge) => (
+                        <span
+                          key={badge}
+                          className="px-3 py-1 rounded-full bg-brand-bgAlt border border-brand-border text-xs font-medium text-brand-navy"
+                        >
+                          {badge}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Quote or Summary */}
+                    {member.quote ? (
+                      <div className="space-y-3">
+                        <div className="flex items-start gap-2.5">
+                          <Quote className="w-5 h-5 text-brand-gold flex-shrink-0 mt-0.5 opacity-70" />
+                          <blockquote className="text-sm text-brand-text leading-relaxed">
+                            "{member.quote}"
+                          </blockquote>
+                        </div>
+                        {member.visionQuote && (
+                          <div className="bg-brand-bgAlt rounded-xl p-3.5 border border-brand-border text-xs sm:text-sm text-brand-muted">
+                            <span className="font-semibold text-brand-navy">Vision: </span>
+                            "{member.visionQuote}"
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <p className="text-sm text-brand-text leading-relaxed">
+                        {member.summary}
+                      </p>
+                    )}
+
+                    {/* Profile & Expertise Highlights */}
+                    <div className="space-y-2.5">
+                      <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-brand-muted">
+                        Profile &amp; Expertise
+                      </h4>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                        {member.highlights.map((item, idx) => (
+                          <div
+                            key={idx}
+                            className="flex items-start space-x-2.5 p-3 bg-brand-bgAlt rounded-lg text-xs sm:text-sm text-brand-muted"
+                          >
+                            <CheckCircle2 className="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5" />
+                            <span>{item}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Footer: Location + LinkedIn */}
+                    <div className="pt-3 border-t border-brand-border flex flex-wrap items-center justify-between gap-3">
+                      <span className="inline-flex items-center space-x-1.5 text-xs text-brand-muted">
+                        <MapPin className="w-3.5 h-3.5 text-brand-gold" />
+                        <span>{member.location}</span>
+                      </span>
+
+                      {member.linkedinUrl && (
+                        <a
+                          href={member.linkedinUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-lg bg-brand-navy text-white text-xs font-semibold hover:bg-brand-gold transition-colors"
+                        >
+                          <Linkedin className="w-3.5 h-3.5" />
+                          <span>LinkedIn Profile</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};

@@ -7,8 +7,7 @@ import { ServicesShowcase } from './components/ServicesShowcase';
 import { CoursesSection } from './components/CoursesSection';
 import { ForBusinesses } from './components/ForBusinesses';
 import { WomenEmpowerment } from './components/WomenEmpowerment';
-import { FounderPerspective } from './components/FounderPerspective';
-import { CoFoundersSection } from './components/CoFoundersSection';
+import { MeetOurTeam } from './components/MeetOurTeam';
 import { GallerySection } from './components/GallerySection';
 import { ReviewsSection } from './components/ReviewsSection';
 import { ContactSection } from './components/ContactSection';
@@ -59,11 +58,8 @@ export function App() {
         {/* Gallery */}
         <GallerySection />
 
-        {/* Founder */}
-        <FounderPerspective />
-
-        {/* Co-Founders */}
-        <CoFoundersSection />
+        {/* Meet Our Team */}
+        <MeetOurTeam />
 
         {/* Google Reviews */}
         <ReviewsSection />

@@ -118,7 +118,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
                 { label: 'For Businesses', id: 'for-businesses' },
                 { label: 'For Women', id: 'empowerment' },
                 { label: 'Google Reviews', id: 'reviews' },
-                { label: 'Our Team', id: 'founder' },
+                { label: 'Our Team', id: 'team' },
                 { label: 'Contact', id: 'contact' },
               ].map((link) => (
                 <li key={link.label}>
