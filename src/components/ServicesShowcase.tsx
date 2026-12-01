@@ -85,7 +85,7 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({ onOpenContac
         </div>
 
         {/* Services Accordion List */}
-        <div className="services-list max-w-4xl mx-auto space-y-3">
+        <div className="services-list space-y-3">
           {SERVICES_DATA.map((service) => {
             const isOpen = expandedId === service.id;
             return (
