@@ -35,7 +35,8 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
         subtitle: 'From Basics to Day-to-Day Automations with Practical Examples',
         duration: 'Level 1: 8 Hrs | Level 2: 10 Hrs',
         mode: 'Online on Zoho Meetings',
-        price: 'Price on Request',
+        price: '₹799 (L1) / ₹1,099 (L2)',
+        priceNote: 'SkillBridge Member (50% OFF): ₹400 (L1) / ₹550 (L2)',
         badge: 'Level 1 & 2',
         highlights: [
           'AI Foundations, Personalization & Prompt Engineering',
@@ -98,7 +99,8 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
         subtitle: 'From Basics to Business Automation with Practical Examples',
         duration: '6 Hours (Standard / Weekend / Fast Track)',
         mode: 'Online · 100% Practical',
-        price: 'Price on Request',
+        price: '₹2,500',
+        priceNote: 'SkillBridge Member (50% OFF): ₹1,250',
         badge: 'Offshore Ready',
         highlights: [
           'Account setup, inventory/services & custom invoice styles',
@@ -116,7 +118,8 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
         subtitle: 'From Basics to Business Automation with Practical Examples',
         duration: '6 Hours (Standard / Weekend / Fast Track)',
         mode: 'Online · 100% Practical',
-        price: 'Price on Request',
+        price: '₹2,500',
+        priceNote: 'SkillBridge Member (50% OFF): ₹1,250',
         badge: 'Offshore Ready',
         highlights: [
           'Xero organization setup, user roles, Chart of Accounts & journals',
@@ -143,7 +146,8 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
         subtitle: 'Transform Financial Data into Powerful Business Insights',
         duration: '4 Hours (2 sessions × 2 hrs)',
         mode: 'Online · 2-Day Workshop',
-        price: 'Price on Request',
+        price: '₹499',
+        priceNote: 'SkillBridge Member (50% OFF): ₹250',
         badge: '2-Day Workshop',
         highlights: [
           'Power BI Desktop navigation & BI role in modern CA practice',
@@ -206,7 +210,8 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
         subtitle: '3-Day Practical Course with Live GST Portal Walkthroughs',
         duration: '4.5 Hours (3 sessions × 1.5 hrs)',
         mode: 'Online · 100% Practical',
-        price: 'Price on Request',
+        price: '₹700',
+        priceNote: 'SkillBridge Member (50% OFF): ₹350',
         badge: '3-Day Course',
         highlights: [
           'Day 1: GST thresholds, Regular/Composition/Casual & Sec 14A registration',

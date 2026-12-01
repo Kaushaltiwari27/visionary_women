@@ -1,43 +1,124 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
-  BookOpen,
   Clock,
   Monitor,
-  FileText,
   Download,
-  ExternalLink,
-  X,
   CheckCircle2,
   Award,
-  IndianRupee,
   Send,
+  Plus,
+  Minus,
+  Sparkles,
+  FileSpreadsheet,
+  Calculator
 } from 'lucide-react';
-import { COURSE_SECTIONS, CourseItem } from '../data/courses';
+import { COURSE_SECTIONS } from '../data/courses';
 
 interface CoursesSectionProps {
   onOpenContact: (mode?: string, serviceTitle?: string) => void;
 }
 
-export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact }) => {
-  const [selectedCourse, setSelectedCourse] = useState<CourseItem | null>(null);
+const getCourseIcon = (courseId: string) => {
+  switch (courseId) {
+    case 'claude-ai-finance':
+      return (
+        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#D97757]/12 border border-[#D97757]/30 flex items-center justify-center flex-shrink-0">
+          <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
+            <path
+              d="M12 2.5V7.5M12 16.5V21.5M2.5 12H7.5M16.5 12H21.5M5.28 5.28L8.82 8.82M15.18 15.18L18.72 18.72M18.72 5.28L15.18 8.82M8.82 15.18L5.28 18.72"
+              stroke="#C96442"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+            <circle cx="12" cy="12" r="2.1" fill="#C96442" />
+          </svg>
+        </div>
+      );
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setSelectedCourse(null);
-      }
-    };
-    if (selectedCourse) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [selectedCourse]);
+    case 'ai-finance-professionals':
+      return (
+        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center flex-shrink-0">
+          <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
+        </div>
+      );
+
+    case 'python-financial-automation':
+      return (
+        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#3776AB]/10 border border-[#3776AB]/25 flex items-center justify-center flex-shrink-0">
+          <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
+            <path
+              d="M11.9 3C8.9 3 9.1 4.3 9.1 4.3L9.1 6.4H12.1V7.1H7.1C7.1 7.1 4.5 6.8 4.5 10C4.5 13.2 6.8 13 6.8 13H8.3V11.3C8.3 11.3 8.2 9.2 10.4 9.2H13.7C13.7 9.2 15.5 9.2 15.5 7.4V4.7C15.5 4.7 15.8 3 11.9 3ZM10.4 4.1C10.8 4.1 11.1 4.4 11.1 4.8C11.1 5.2 10.8 5.5 10.4 5.5C10 5.5 9.7 5.2 9.7 4.8C9.7 4.4 10 4.1 10.4 4.1Z"
+              fill="#3776AB"
+            />
+            <path
+              d="M12.1 21C15.1 21 14.9 19.7 14.9 19.7L14.9 17.6H11.9V16.9H16.9C16.9 16.9 19.5 17.2 19.5 14C19.5 10.8 17.2 11 17.2 11H15.7V12.7C15.7 12.7 15.8 14.8 13.6 14.8H10.3C10.3 14.8 8.5 14.8 8.5 16.6V19.3C8.5 19.3 8.2 21 12.1 21ZM13.6 19.9C13.2 19.9 12.9 19.6 12.9 19.2C12.9 18.8 13.2 18.5 13.6 18.5C14 18.5 14.3 18.8 14.3 19.2C14.3 19.6 14 19.9 13.6 19.9Z"
+              fill="#E5A910"
+            />
+          </svg>
+        </div>
+      );
+
+    case 'quickbooks-online':
+      return (
+        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#2CA01C] text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+          <span className="text-xs sm:text-sm font-extrabold tracking-tight lowercase">qb</span>
+        </div>
+      );
+
+    case 'mastering-xero':
+      return (
+        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#13B5EA] text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+          <span className="text-[10px] sm:text-[11px] font-bold tracking-tight lowercase">xero</span>
+        </div>
+      );
+
+    case 'power-bi-mastery':
+      return (
+        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#F2C811]/15 border border-[#E5A910]/35 flex items-center justify-center flex-shrink-0">
+          <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
+            <rect x="4" y="13" width="3.5" height="7" rx="1" fill="#C98A00" />
+            <rect x="9.75" y="9" width="3.5" height="11" rx="1" fill="#E5A910" />
+            <rect x="15.5" y="4.5" width="3.5" height="15.5" rx="1" fill="#F2C811" />
+          </svg>
+        </div>
+      );
+
+    case 'accounts-finalization':
+      return (
+        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center flex-shrink-0">
+          <FileSpreadsheet className="w-4 h-4 sm:w-5 sm:h-5" />
+        </div>
+      );
+
+    case 'computation-of-income':
+      return (
+        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-brand-navy/8 border border-brand-navy/20 text-brand-navy flex items-center justify-center flex-shrink-0">
+          <Calculator className="w-4 h-4 sm:w-5 sm:h-5" />
+        </div>
+      );
+
+    case 'gst-essentials-3-days':
+      return (
+        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-sky-50 border border-sky-200 text-brand-navy flex items-center justify-center flex-shrink-0">
+          <span className="text-[10px] sm:text-[11px] font-extrabold tracking-tight text-brand-navy">GST</span>
+        </div>
+      );
+
+    default:
+      return (
+        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-brand-navy/8 border border-brand-navy/15 text-brand-navy flex items-center justify-center flex-shrink-0">
+          <FileSpreadsheet className="w-4 h-4 sm:w-5 sm:h-5" />
+        </div>
+      );
+  }
+};
+
+export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact }) => {
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  const toggleCourse = (id: string) => {
+    setExpandedId((prev) => (prev === id ? null : id));
+  };
 
   const scrollToTrack = (trackId: string) => {
     const el = document.getElementById(`course-track-${trackId}`);
@@ -81,8 +162,8 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
           </div>
         </div>
 
-        {/* Separate Course Track Sub-sections */}
-        <div className="space-y-16">
+        {/* Course Tracks with Accordion Rows */}
+        <div className="space-y-12">
           {COURSE_SECTIONS.map((group) => (
             <div
               key={group.id}
@@ -90,211 +171,156 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
               className="scroll-mt-24 pt-8 border-t border-brand-border first:pt-0 first:border-t-0"
             >
               {/* Track Header */}
-              <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div className="max-w-2xl space-y-2">
+              <div className="mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div className="max-w-2xl space-y-1">
                   <span className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-gold block">
                     {group.label}
                   </span>
-                  <h3 className="text-2xl sm:text-3xl font-bold text-brand-navy tracking-tight">
+                  <h3 className="text-xl sm:text-2xl font-bold text-brand-navy tracking-tight">
                     {group.title}
                   </h3>
-                  <p className="text-sm text-brand-muted leading-relaxed">
-                    {group.description}
-                  </p>
                 </div>
-                <span className="text-xs font-semibold text-brand-muted bg-brand-bgAlt border border-brand-border px-3 py-1.5 rounded-full self-start md:self-auto">
+                <span className="text-xs font-semibold text-brand-muted bg-brand-bgAlt border border-brand-border px-3 py-1.5 rounded-full self-start sm:self-auto">
                   {group.courses.length} {group.courses.length === 1 ? 'Course' : 'Courses'}
                 </span>
               </div>
 
-              {/* Courses Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {group.courses.map((course) => (
-                  <article
-                    key={course.id}
-                    className="card-base card-hover p-6 flex flex-col justify-between bg-white"
-                  >
-                    <div className="space-y-4">
-                      {/* Top Row: Icon + Badge + Price */}
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-brand-navy/8 border border-brand-navy/12 text-brand-navy flex items-center justify-center flex-shrink-0">
-                          <BookOpen className="w-5 h-5" />
+              {/* Accordion List */}
+              <div className="space-y-3">
+                {group.courses.map((course) => {
+                  const isOpen = expandedId === course.id;
+                  return (
+                    <div
+                      key={course.id}
+                      className={`rounded-xl border bg-white transition-all duration-300 ${
+                        isOpen
+                          ? 'border-brand-gold/60 shadow-card-hover'
+                          : 'border-brand-border hover:border-brand-navy/30 shadow-sm'
+                      }`}
+                    >
+                      {/* Row Header: Course Icon + Name + Price + Plus/Minus */}
+                      <button
+                        type="button"
+                        onClick={() => toggleCourse(course.id)}
+                        aria-expanded={isOpen}
+                        className="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer focus:outline-none"
+                      >
+                        <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+                          {getCourseIcon(course.id)}
+                          <div className="min-w-0">
+                            <h4
+                              className={`text-sm sm:text-base font-semibold leading-snug transition-colors duration-200 ${
+                                isOpen ? 'text-brand-gold' : 'text-brand-navy'
+                              }`}
+                            >
+                              {course.title}
+                            </h4>
+                            <div className="flex flex-wrap items-center gap-2 mt-1 sm:hidden">
+                              <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-brand-gold/15 text-brand-navy border border-brand-gold/30">
+                                {course.price}
+                              </span>
+                            </div>
+                          </div>
                         </div>
-                        <div className="flex flex-wrap items-center justify-end gap-2">
-                          {course.badge && (
-                            <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-brand-bgAlt text-brand-navy border border-brand-border">
-                              {course.badge}
-                            </span>
-                          )}
-                          <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-brand-gold/15 text-brand-navy border border-brand-gold/30">
-                            <IndianRupee className="w-3 h-3 text-brand-gold" />
-                            <span>{course.price}</span>
+
+                        <div className="flex items-center gap-2.5 sm:gap-3 flex-shrink-0">
+                          <span className="hidden sm:inline-flex items-center px-3 py-1 rounded-md text-xs font-bold bg-brand-gold/15 text-brand-navy border border-brand-gold/30 whitespace-nowrap">
+                            {course.price}
+                          </span>
+                          <span
+                            className={`flex-shrink-0 transition-colors duration-200 ${
+                              isOpen ? 'text-brand-gold' : 'text-brand-muted'
+                            }`}
+                          >
+                            {isOpen ? (
+                              <Minus className="w-4 h-4 sm:w-5 sm:h-5" />
+                            ) : (
+                              <Plus className="w-4 h-4 sm:w-5 sm:h-5" />
+                            )}
                           </span>
                         </div>
-                      </div>
+                      </button>
 
-                      {/* Title & Subtitle */}
-                      <div>
-                        <h4 className="text-lg font-bold text-brand-navy leading-snug">
-                          {course.title}
-                        </h4>
-                        <p className="text-xs text-brand-muted mt-1 leading-relaxed">
-                          {course.subtitle}
-                        </p>
-                      </div>
+                      {/* Inline Expanded Details */}
+                      {isOpen && (
+                        <div className="border-t border-brand-border px-4 sm:px-6 py-5 sm:py-6 space-y-5 animate-fadeIn">
+                          {/* Subtitle + SkillBridge Price Note */}
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <p className="text-sm text-brand-muted leading-relaxed">
+                              {course.subtitle}
+                            </p>
+                            {course.priceNote && (
+                              <span className="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 self-start sm:self-auto whitespace-nowrap">
+                                {course.priceNote}
+                              </span>
+                            )}
+                          </div>
 
-                      {/* Meta: Duration & Mode */}
-                      <div className="space-y-1.5 bg-brand-bgAlt rounded-xl p-3 border border-brand-border/60">
-                        <div className="flex items-center space-x-2 text-xs text-brand-text font-medium">
-                          <Clock className="w-3.5 h-3.5 text-brand-gold flex-shrink-0" />
-                          <span>{course.duration}</span>
+                          {/* Meta: Duration & Mode */}
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-brand-bgAlt rounded-xl p-3.5 border border-brand-border/60">
+                            <div className="flex items-center space-x-2 text-xs sm:text-sm text-brand-text font-medium">
+                              <Clock className="w-4 h-4 text-brand-gold flex-shrink-0" />
+                              <span>{course.duration}</span>
+                            </div>
+                            <div className="flex items-center space-x-2 text-xs sm:text-sm text-brand-muted">
+                              <Monitor className="w-4 h-4 text-brand-navy flex-shrink-0" />
+                              <span>{course.mode}</span>
+                            </div>
+                          </div>
+
+                          {/* What You'll Learn */}
+                          <div className="space-y-2.5">
+                            <h5 className="text-xs font-bold uppercase tracking-[0.12em] text-brand-text">
+                              What You&apos;ll Learn
+                            </h5>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                              {course.highlights.map((item, idx) => (
+                                <div
+                                  key={idx}
+                                  className="flex items-start space-x-2.5 p-3 bg-brand-bgAlt rounded-lg text-xs sm:text-sm text-brand-muted"
+                                >
+                                  <CheckCircle2 className="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5" />
+                                  <span>{item}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* Certification */}
+                          <div className="flex items-center space-x-2.5 text-xs sm:text-sm text-brand-muted bg-brand-bgAlt px-3.5 py-2.5 rounded-lg border border-brand-border/60">
+                            <Award className="w-4 h-4 text-brand-gold flex-shrink-0" />
+                            <span>{course.certification}</span>
+                          </div>
+
+                          {/* Actions: Download Outline + Enroll */}
+                          <div className="pt-3 border-t border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <a
+                              href={course.pdfUrl}
+                              download={course.pdfFileName}
+                              className="inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-brand-border bg-white text-brand-navy hover:border-brand-navy hover:bg-brand-bgAlt transition-colors"
+                            >
+                              <Download className="w-4 h-4" />
+                              <span>Download Outline (PDF)</span>
+                            </a>
+                            <button
+                              type="button"
+                              onClick={() => onOpenContact('course', course.title)}
+                              className="btn-gold inline-flex items-center justify-center space-x-2 text-xs sm:text-sm py-2.5 px-5"
+                            >
+                              <Send className="w-4 h-4" />
+                              <span>Enroll / Enquire Now</span>
+                            </button>
+                          </div>
                         </div>
-                        <div className="flex items-center space-x-2 text-xs text-brand-muted">
-                          <Monitor className="w-3.5 h-3.5 text-brand-navy flex-shrink-0" />
-                          <span>{course.mode}</span>
-                        </div>
-                      </div>
-
-                      {/* Highlights */}
-                      <ul className="space-y-2 pt-1">
-                        {course.highlights.map((item, idx) => (
-                          <li
-                            key={idx}
-                            className="flex items-start space-x-2 text-xs text-brand-muted leading-relaxed"
-                          >
-                            <CheckCircle2 className="w-3.5 h-3.5 text-brand-gold flex-shrink-0 mt-0.5" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      )}
                     </div>
-
-                    {/* Footer: Price Summary + Know More Button */}
-                    <div className="mt-6 pt-4 border-t border-brand-border space-y-3">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="text-brand-muted font-medium">Course Fee</span>
-                        <span className="font-bold text-brand-navy text-sm">{course.price}</span>
-                      </div>
-
-                      <div className="flex items-center gap-2.5">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedCourse(course)}
-                          className="btn-gold flex-1 py-2.5 px-4 flex items-center justify-center space-x-2"
-                        >
-                          <FileText className="w-4 h-4" />
-                          <span>Know More</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => onOpenContact('business', `Course Enquiry: ${course.title}`)}
-                          className="p-2.5 rounded-lg border border-brand-border bg-brand-bgAlt hover:border-brand-navy hover:bg-brand-navy hover:text-white text-brand-navy transition-colors"
-                          title={`Enquire about ${course.title}`}
-                          aria-label={`Enquire about ${course.title}`}
-                        >
-                          <Send className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </div>
-                  </article>
-                ))}
+                  );
+                })}
               </div>
             </div>
           ))}
         </div>
       </div>
-
-      {/* Course PDF Viewer Modal */}
-      {selectedCourse && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-brand-text/60 backdrop-blur-sm animate-fadeIn"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedCourse(null);
-          }}
-        >
-          <div className="bg-white border border-brand-border rounded-2xl max-w-4xl w-full h-[90vh] flex flex-col shadow-card-elevated overflow-hidden">
-            {/* Modal Header */}
-            <div className="bg-white border-b border-brand-border px-4 sm:px-6 py-4 flex items-start sm:items-center justify-between gap-4">
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2 mb-1">
-                  {selectedCourse.badge && (
-                    <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-brand-bgAlt text-brand-navy border border-brand-border">
-                      {selectedCourse.badge}
-                    </span>
-                  )}
-                  <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-brand-gold/15 text-brand-navy border border-brand-gold/30">
-                    Fee: {selectedCourse.price}
-                  </span>
-                </div>
-                <h3 className="text-base sm:text-lg font-bold text-brand-navy leading-tight truncate">
-                  {selectedCourse.title}
-                </h3>
-                <p className="text-xs text-brand-muted mt-0.5">
-                  {selectedCourse.duration} · {selectedCourse.mode}
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setSelectedCourse(null)}
-                className="p-2 rounded-lg hover:bg-brand-bgAlt text-brand-muted hover:text-brand-text transition-colors flex-shrink-0"
-                aria-label="Close course outline"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Embedded PDF Preview */}
-            <div className="flex-1 bg-brand-bgAlt relative overflow-hidden">
-              <iframe
-                src={`${selectedCourse.pdfUrl}#view=FitH`}
-                title={`${selectedCourse.title} Course Outline PDF`}
-                className="w-full h-full border-0"
-              />
-            </div>
-
-            {/* Modal Footer Actions */}
-            <div className="bg-white border-t border-brand-border px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-              <div className="flex items-center space-x-2 text-xs text-brand-muted">
-                <Award className="w-4 h-4 text-brand-gold flex-shrink-0" />
-                <span className="line-clamp-1">{selectedCourse.certification}</span>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2.5">
-                <a
-                  href={selectedCourse.pdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-navy-ghost py-2 px-3.5 text-xs flex items-center justify-center space-x-1.5"
-                >
-                  <ExternalLink className="w-3.5 h-3.5" />
-                  <span>Open in New Tab</span>
-                </a>
-                <a
-                  href={selectedCourse.pdfUrl}
-                  download={selectedCourse.pdfFileName}
-                  className="btn-navy-ghost py-2 px-3.5 text-xs flex items-center justify-center space-x-1.5"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download PDF</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const title = selectedCourse.title;
-                    setSelectedCourse(null);
-                    onOpenContact('business', `Course Enquiry: ${title}`);
-                  }}
-                  className="btn-gold py-2 px-4 text-xs flex items-center justify-center space-x-1.5"
-                >
-                  <Send className="w-3.5 h-3.5" />
-                  <span>Enroll / Enquire</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 };
