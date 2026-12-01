@@ -53,7 +53,7 @@
 @layer utilities {
   /* Section spacing */
   .section-padding {
-    @apply py-20 lg:py-28;
+    @apply py-12 sm:py-14 lg:py-16;
   }
 
   /* Section container */

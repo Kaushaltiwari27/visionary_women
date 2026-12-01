@@ -38,7 +38,7 @@ export const CoFoundersSection: React.FC = () => {
     >
       <div className="section-container">
         {/* Header */}
-        <div className="max-w-2xl mx-auto text-center mb-10 sm:mb-14 space-y-3">
+        <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-10 space-y-3">
           <span className="section-label">Co-Founding Leadership</span>
           <h2 className="section-heading">Meet Our Co-Founders</h2>
           <p className="text-sm sm:text-base text-brand-muted leading-relaxed">

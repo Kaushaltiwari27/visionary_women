@@ -64,7 +64,7 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({ onOpenContac
       <div className="section-container">
 
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-6">
           <div className="max-w-xl space-y-3">
             <span className="section-label">What We Do</span>
             <h2 className="section-heading">

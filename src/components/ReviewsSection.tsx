@@ -93,7 +93,7 @@ export const ReviewsSection: React.FC = () => {
     <section id="reviews" className="section-padding bg-white scroll-mt-20 border-t border-brand-border/60 overflow-hidden">
       <div className="section-container">
         {/* Header + Google Summary */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
           <div className="max-w-2xl space-y-3">
             <span className="section-label">Client & Community Voices</span>
             <h2 className="section-heading">Trusted by Businesses & Women Professionals</h2>

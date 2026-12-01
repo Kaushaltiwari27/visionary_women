@@ -31,7 +31,7 @@ export const FuturePlan: React.FC = () => {
     <section ref={sectionRef} id="future" className="section-padding bg-brand-bgAlt scroll-mt-20">
       <div className="section-container">
 
-        <div className="max-w-2xl mx-auto text-center mb-10 sm:mb-14 space-y-3">
+        <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-10 space-y-3">
           <span className="section-label">Our Direction</span>
           <h2 className="section-heading">Where We Are Headed</h2>
           <p className="text-sm sm:text-base text-brand-muted leading-relaxed">

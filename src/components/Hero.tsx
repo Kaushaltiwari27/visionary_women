@@ -25,7 +25,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-screen pt-20 pb-12 sm:pt-24 sm:pb-14 lg:pt-24 lg:pb-16 bg-white overflow-hidden flex items-center"
+      className="relative pt-24 pb-12 sm:pt-28 sm:pb-14 lg:pt-28 lg:pb-16 bg-white overflow-hidden flex items-center"
     >
       {/* Gold top accent */}
       <div className="absolute top-0 left-0 right-0 h-[3px] bg-brand-gold opacity-80" />

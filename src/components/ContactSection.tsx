@@ -85,7 +85,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
     <section id="contact" className="section-padding bg-brand-bgAlt scroll-mt-20">
       <div className="section-container">
 
-        <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-12 space-y-3">
+        <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-10 space-y-3">
           <span className="section-label">Get In Touch</span>
           <h2 className="section-heading">Let's start a conversation</h2>
           <p className="text-sm sm:text-base text-brand-muted leading-relaxed">

@@ -32,9 +32,9 @@ export const ForBusinesses: React.FC<ForBusinessesProps> = ({ onOpenContact }) =
   }, []);
 
   return (
-    <section ref={sectionRef} id="for-businesses" className="section-padding bg-white scroll-mt-20">
+    <section ref={sectionRef} id="for-businesses" className="section-padding bg-white scroll-mt-20 border-t border-brand-border">
       <div className="section-container">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
 
           {/* Left: Text */}
           <div className="space-y-5 sm:space-y-6">

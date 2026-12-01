@@ -112,7 +112,7 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenContact }) => {
       <div className="section-container">
 
         {/* Header */}
-        <div className="max-w-2xl mx-auto text-center mb-12 space-y-3">
+        <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-10 space-y-3">
           <span className="section-label">Why Work With Us</span>
           <h2 className="section-heading">
             What sets us apart
