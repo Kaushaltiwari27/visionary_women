@@ -44,7 +44,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
 
             <p className="text-sm text-white/60 leading-relaxed">
               A women-led professional services firm providing accounting, taxation, compliance,
-              and financial advisory services to businesses — and creating flexible opportunities
+              and financial advisory services to businesses, while creating flexible opportunities
               for qualified women professionals.
             </p>
 
@@ -71,7 +71,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    title={`${item.label} — ${item.description}`}
+                    title={`${item.label}: ${item.description}`}
                     aria-label={item.label}
                     className="inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-brand-gold text-white/80 hover:text-white text-xs font-medium transition-all"
                   >
@@ -100,7 +100,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
               </a>
               <div className="flex items-start space-x-2 text-xs text-white/60">
                 <MapPin className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />
-                <span>Surat | Pune — {BRAND_INFO.address}</span>
+                <span>Surat | Pune · {BRAND_INFO.address}</span>
               </div>
             </div>
           </div>

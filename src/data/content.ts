@@ -271,7 +271,7 @@ export const BENEFITS_DATA: BenefitItem[] = [
   {
     id: "guidance",
     title: "Proactive Advisory",
-    description: "We go beyond compliance — providing practical guidance that helps your business make better financial decisions.",
+    description: "We go beyond compliance, providing practical guidance that helps your business make better financial decisions.",
     iconName: "Compass"
   },
   {

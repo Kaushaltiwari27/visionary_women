@@ -45,7 +45,7 @@ export const VideoModal: React.FC<VideoModalProps> = ({ isOpen, onClose }) => {
         {/* Caption */}
         <div className="mt-4 text-center">
           <p className="text-xs text-slate-300 italic font-serif">
-            "We Rise by Lifting Others" — Connecting businesses with qualified professionals through flexible, remote-first opportunities.
+            "We Rise by Lifting Others": Connecting businesses with qualified professionals through flexible, remote-first opportunities.
           </p>
         </div>
 

@@ -71,10 +71,6 @@ export const VisionMission: React.FC = () => {
             <blockquote className="text-brand-muted leading-relaxed border-l-2 border-brand-gold pl-4 py-1 text-sm italic">
               "To empower women professionals and deliver exceptional outsourced solutions to businesses through flexible, remote work opportunities."
             </blockquote>
-            <p className="text-sm text-brand-muted leading-relaxed">
-              We connect qualified women professionals — CAs, CSs, CMAs — with businesses that
-              need accounting, compliance, and advisory support. Everyone benefits.
-            </p>
           </div>
 
           {/* Vision */}
@@ -94,10 +90,6 @@ export const VisionMission: React.FC = () => {
             <blockquote className="text-brand-muted leading-relaxed border-l-2 border-brand-navy pl-4 py-1 text-sm italic">
               "To build a recognized, women-led platform where qualified professionals can access equal opportunities while balancing personal and professional responsibilities."
             </blockquote>
-            <p className="text-sm text-brand-muted leading-relaxed">
-              Built in India, growing globally. We're creating a firm where women professionals
-              do world-class work on their own terms.
-            </p>
           </div>
 
         </div>

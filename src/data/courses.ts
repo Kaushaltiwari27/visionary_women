@@ -90,7 +90,7 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
     label: 'Track 02 · Global & Offshore Careers',
     title: 'Cloud Accounting Software',
     description:
-      '100% practical, screen-sharing training on leading international cloud accounting platforms—opening doors to remote accounting roles in the US, UK, Europe, and Canada.',
+      '100% practical, screen-sharing training on leading international cloud accounting platforms, opening doors to remote accounting roles in the US, UK, Europe, and Canada.',
     courses: [
       {
         id: 'quickbooks-online',

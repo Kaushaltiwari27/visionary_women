@@ -45,7 +45,7 @@ export const BrandIntro: React.FC<BrandIntroProps> = ({ onOpenContact }) => {
                 We provide accounting, taxation, compliance, and financial advisory services to businesses across India.
               </p>
               <p className="about-para">
-                We also create flexible, meaningful work opportunities for qualified women professionals —
+                We also create flexible, meaningful work opportunities for qualified women professionals,
                 helping them continue their careers in accounting, taxation, and corporate compliance on their own terms.
               </p>
               <p className="about-para">
@@ -74,7 +74,7 @@ export const BrandIntro: React.FC<BrandIntroProps> = ({ onOpenContact }) => {
                   <div className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-muted">For Businesses</div>
                   <h3 className="text-sm sm:text-base font-semibold text-brand-navy">Reliable Professional Support</h3>
                   <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
-                    Accounting, taxation, compliance, and financial advisory — handled by experienced professionals.
+                    Accounting, taxation, compliance, and financial advisory handled by experienced professionals.
                   </p>
                   <ul className="pt-1 space-y-1.5">
                     {['Accounting & bookkeeping', 'Taxation & GST', 'Corporate compliance', 'Virtual CFO services'].map((item) => (
@@ -98,7 +98,7 @@ export const BrandIntro: React.FC<BrandIntroProps> = ({ onOpenContact }) => {
                   <div className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-muted">For Women Professionals</div>
                   <h3 className="text-sm sm:text-base font-semibold text-brand-navy">Continue Your Career, On Your Terms</h3>
                   <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
-                    Flexible work in accounting, taxation, and compliance for qualified women — CA, CS, CMA, and related professionals.
+                    Flexible work in accounting, taxation, and compliance for qualified women (CA, CS, CMA, and related professionals).
                   </p>
                   <ul className="pt-1 space-y-1.5">
                     {['Remote-first work', 'Flexible hours', 'Professional community', 'Mentorship & growth'].map((item) => (

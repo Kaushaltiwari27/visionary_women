@@ -157,7 +157,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
               onClick={() => { setMobileMenuOpen(false); onOpenContact('business'); }}
               className="w-full btn-gold text-center justify-center py-4 text-base"
             >
-              For Businesses — Contact Us
+              For Businesses | Contact Us
             </button>
             <button
               onClick={() => { setMobileMenuOpen(false); onOpenContact('professional'); }}

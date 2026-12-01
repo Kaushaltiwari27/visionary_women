@@ -86,7 +86,7 @@ export const WomenEmpowerment: React.FC<WomenEmpowermentProps> = ({ onOpenContac
             <p className="text-sm sm:text-base text-brand-muted leading-relaxed">
               Visionary Women connects qualified women professionals with flexible work
               opportunities in accounting, taxation, compliance, and related professional
-              services. Whether you are a CA, CS, CMA, or experienced accountant —
+              services. Whether you are a CA, CS, CMA, or experienced accountant,
               your qualification has a place here.
             </p>
             <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">

@@ -54,7 +54,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
             {/* Description */}
             <p className="hero-desc text-sm sm:text-base lg:text-lg text-brand-muted leading-relaxed max-w-lg mx-auto lg:mx-0">
               Visionary Women provides accounting, taxation, compliance, and financial advisory
-              services to businesses — while creating flexible professional opportunities for
+              services to businesses, while creating flexible professional opportunities for
               qualified women.
             </p>
 

@@ -53,7 +53,7 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     rating: 5,
     timeAgo: 'a year ago',
     category: 'services',
-    text: 'Working with Visionary Women — and especially with Itisha — has been one of the most refreshing, confidence-boosting professional experiences I’ve had in a long time. Visionary Women doesn’t play games, pad hours, or nickel-and-dime you. You get transparency, integrity, and a genuine sense that they respect your time and your money. If you’re looking for a bookkeeping experience that delivers precision, professionalism, transparency, and real peace of mind, Visionary Women should be your first call.',
+    text: 'Working with Visionary Women, and especially with Itisha, has been one of the most refreshing, confidence-boosting professional experiences I’ve had in a long time. Visionary Women doesn’t play games, pad hours, or nickel-and-dime you. You get transparency, integrity, and a genuine sense that they respect your time and your money. If you’re looking for a bookkeeping experience that delivers precision, professionalism, transparency, and real peace of mind, Visionary Women should be your first call.',
   },
   {
     id: 'bhargavi-mehta',
@@ -69,7 +69,7 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     rating: 5,
     timeAgo: 'a year ago',
     category: 'services',
-    text: 'I had the pleasure of engaging with Team Visionary Women on a professional assignment involving registration of a charitable trust, and the experience exceeded expectations in every way. Their approach is fresh, future-focused, and rooted in empowering highly qualified women professionals to thrive from anywhere. What stands out is their commitment to quality and accountability—every task was completed on time, with attention to detail and a deep understanding of the subject matter.',
+    text: 'I had the pleasure of engaging with Team Visionary Women on a professional assignment involving registration of a charitable trust, and the experience exceeded expectations in every way. Their approach is fresh, future-focused, and rooted in empowering highly qualified women professionals to thrive from anywhere. What stands out is their commitment to quality and accountability: every task was completed on time, with attention to detail and a deep understanding of the subject matter.',
   },
   {
     id: 'ca-pooja-maloo',
@@ -157,7 +157,7 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     rating: 4,
     timeAgo: 'a year ago',
     category: 'services',
-    text: 'A trusted partner for sustainable growth. What I admire most about this platform is its unique offering of flexible working solutions, seamlessly connecting CA firms with experienced professionals on an assignment basis—especially during peak seasons. This model allows firms to tap into expert talent while effectively balancing both quality and cost.!',
+    text: 'A trusted partner for sustainable growth. What I admire most about this platform is its unique offering of flexible working solutions, seamlessly connecting CA firms with experienced professionals on an assignment basis, especially during peak seasons. This model allows firms to tap into expert talent while effectively balancing both quality and cost.!',
   },
   {
     id: 'manav-moonka',
@@ -197,7 +197,7 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     rating: 5,
     timeAgo: 'a year ago',
     category: 'community',
-    text: 'As a practicing Chartered Accountant, I’ve been part of many professional platforms — but Visionary Women feels different. It’s a space where learning, sharing, and genuine support come together beautifully. Every interaction has inspired me to grow, lead with confidence, and connect with women who genuinely uplift one another. Grateful to be part of this amazing journey!',
+    text: 'As a practicing Chartered Accountant, I’ve been part of many professional platforms, but Visionary Women feels different. It’s a space where learning, sharing, and genuine support come together beautifully. Every interaction has inspired me to grow, lead with confidence, and connect with women who genuinely uplift one another. Grateful to be part of this amazing journey!',
   },
   {
     id: 'tanya-dewani',

@@ -64,7 +64,7 @@ const CLEAN_BENEFITS = [
     id: 'guidance',
     iconName: 'Compass',
     title: 'Proactive Advisory',
-    description: 'We go beyond compliance — providing practical guidance that helps your business make better financial decisions.',
+    description: 'We go beyond compliance, providing practical guidance that helps your business make better financial decisions.',
   },
   {
     id: 'reliable',
@@ -118,7 +118,7 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenContact }) => {
             What sets us apart
           </h2>
           <p className="text-brand-muted leading-relaxed text-sm sm:text-base">
-            A professional firm you can rely on — qualified, careful, and genuinely invested
+            A professional firm you can rely on: qualified, careful, and genuinely invested
             in your success.
           </p>
         </div>

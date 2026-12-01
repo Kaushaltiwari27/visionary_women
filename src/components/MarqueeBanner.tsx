@@ -31,7 +31,7 @@ export const MarqueeBanner: React.FC = () => {
                 {item.text}
               </span>
               <span className="text-slate-400 font-medium text-xs">
-                — {item.highlight}
+                · {item.highlight}
               </span>
               <span className="text-vwTeal/40 px-2 font-bold">•</span>
             </div>
@@ -48,7 +48,7 @@ export const MarqueeBanner: React.FC = () => {
                 {item.text}
               </span>
               <span className="text-slate-400 font-medium text-xs">
-                — {item.highlight}
+                · {item.highlight}
               </span>
               <span className="text-vwTeal/40 px-2 font-bold">•</span>
             </div>

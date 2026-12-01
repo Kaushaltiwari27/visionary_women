@@ -27,7 +27,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   {
     id: "mem-3",
     src: "/assets/memories/MONIKA___SWATI___1_.jpeg",
-    title: "Executive Members Spotlight — Monika & Swati",
+    title: "Executive Members Spotlight: Monika & Swati",
     category: "team",
     location: "Pune Operations Hub",
     caption: "Certified professionals driving core compliance, financial modeling, and outsourced client advisory."

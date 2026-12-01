@@ -42,7 +42,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
   const buildInquirySummary = () => {
     const typeLabel = formType === 'business' ? 'Business Enquiry' : 'Professional Network Application';
     const lines = [
-      `*${typeLabel} — Visionary Women™*`,
+      `*${typeLabel} | Visionary Women™*`,
       `Name: ${formData.name}`,
       `Email: ${formData.email}`,
       `Phone: ${formData.phone}`,
