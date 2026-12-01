@@ -49,7 +49,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
       formType === 'business' && formData.company ? `Company: ${formData.company}` : '',
       formType === 'business' && formData.service ? `Service: ${formData.service}` : '',
       formType === 'professional' && formData.qualification ? `Qualification: ${formData.qualification}` : '',
-      formType === 'professional' && formData.expertise ? `Expertise: ${formData.expertise}` : '',
+      formType === 'professional' && formData.expertise ? `Program / Interest: ${formData.expertise}` : '',
       `Message: ${formData.message}`,
     ].filter(Boolean);
     return lines.join('\n');
@@ -211,8 +211,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
                   </div>
                 ) : (
                   <div>
-                    <label className={lc}>Area of Expertise</label>
-                    <input type="text" value={formData.expertise} onChange={(e) => setFormData({ ...formData, expertise: e.target.value })} placeholder="e.g. Taxation, GST, Accounting" className={ic('expertise')} />
+                    <label className={lc}>Community / Program</label>
+                    <select value={formData.expertise} onChange={(e) => setFormData({ ...formData, expertise: e.target.value })} className={ic('expertise')}>
+                      <option value="">Select an option...</option>
+                      {[
+                        'WhatsApp Community (Free for females: verified member entry only)',
+                        'Network Wings - Females (Request Details)',
+                        'SkillBridge - All (Request Details)',
+                        'LeadHer (Free: for women entrepreneurs)',
+                        'Courses Update (Free for All)',
+                        'Semi Qualified Females (Free)',
+                      ].map((opt) => (
+                        <option key={opt} value={opt}>{opt}</option>
+                      ))}
+                    </select>
                   </div>
                 )}
 
