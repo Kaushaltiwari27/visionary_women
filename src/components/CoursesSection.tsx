@@ -12,7 +12,8 @@ import {
   FileSpreadsheet,
   Calculator,
   Video,
-  BadgePercent
+  BadgePercent,
+  ExternalLink
 } from 'lucide-react';
 import { COURSE_SECTIONS, CourseItem } from '../data/courses';
 
@@ -159,15 +160,23 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
           </div>
 
           {/* SkillBridge Value Callout */}
-          <div className="inline-flex items-center gap-3 px-4 py-3 rounded-xl bg-brand-bgAlt border border-brand-border self-start lg:self-auto">
+          <a
+            href="https://untitled-ssqjogx.gamma.site/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 px-4 py-3 rounded-xl bg-brand-bgAlt border border-brand-border hover:border-brand-gold/60 hover:shadow-sm transition-all self-start lg:self-auto group"
+          >
             <div className="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0">
               <BadgePercent className="w-5 h-5" />
             </div>
             <div className="text-xs leading-snug">
-              <div className="font-bold text-brand-navy">SkillBridge Network Benefit</div>
+              <div className="font-bold text-brand-navy group-hover:text-brand-gold transition-colors inline-flex items-center gap-1.5">
+                <span>SkillBridge Network Benefit</span>
+                <ExternalLink className="w-3 h-3 opacity-60 group-hover:opacity-100" />
+              </div>
               <div className="text-brand-muted">50% OFF on eligible courses · 30-day recordings</div>
             </div>
-          </div>
+          </a>
         </div>
 
         {/* Clean Segmented Filter Tabs */}
