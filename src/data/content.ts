@@ -70,7 +70,8 @@ export const BRAND_INFO = {
       "Published Author & Thought Leader on Tax Guru",
       "Pioneer in remote-first women financial empowerment in India"
     ],
-    image: "/assets/founder-crispee-morakhiya.png"
+    image: "/assets/founder-crispee-morakhiya.png",
+    linkedinUrl: "https://www.linkedin.com/in/vw1809/"
   }
 };
 

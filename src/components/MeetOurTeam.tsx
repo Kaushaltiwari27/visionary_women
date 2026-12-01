@@ -37,6 +37,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     expertise: 'Taxation, Financial Advisory, ICAI Mentorship & Tax Guru Author',
     image: BRAND_INFO.founder.image,
     location: 'Surat & Pune, India',
+    linkedinUrl: BRAND_INFO.founder.linkedinUrl,
     badges: ['Chartered Accountant', 'ICAI Surat Mentor', 'Tax Guru Author'],
     summary: BRAND_INFO.founder.quote,
     quote: BRAND_INFO.founder.quote,
