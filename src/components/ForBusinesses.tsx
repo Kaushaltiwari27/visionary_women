@@ -59,10 +59,10 @@ export const ForBusinesses: React.FC<ForBusinessesProps> = ({ onOpenContact }) =
               <ArrowRight className="w-4 h-4" />
             </button>
             {/* Trust signals */}
-            <div className="pt-3 border-t border-brand-border flex flex-wrap gap-x-4 gap-y-2">
-              {['CA & CS qualified team', 'Confidential & secure', 'Surat & Pune based', 'Remote delivery available'].map((item) => (
-                <div key={item} className="flex items-center space-x-1.5 text-xs text-brand-muted">
-                  <span className="w-1 h-1 rounded-full bg-brand-gold flex-shrink-0" />
+            <div className="pt-3 border-t border-brand-border flex flex-wrap gap-x-5 gap-y-2">
+              {['Community', 'Network', 'Upskill', 'Grow'].map((item) => (
+                <div key={item} className="flex items-center space-x-2 text-xs sm:text-sm font-medium text-brand-navy">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-gold flex-shrink-0" />
                   <span>{item}</span>
                 </div>
               ))}
