@@ -87,7 +87,7 @@ export const VisionMission: React.FC = () => {
                 Our Vision
               </span>
               <h3 className="text-xl font-bold text-brand-navy">
-                A leading women-led CA firm in India.
+                Flexible work. Uncompromising standards. Led by women.
               </h3>
             </div>
             <div className="accent-line" />
@@ -95,8 +95,8 @@ export const VisionMission: React.FC = () => {
               "To build a recognized, women-led platform where qualified professionals can access equal opportunities while balancing personal and professional responsibilities."
             </blockquote>
             <p className="text-sm text-brand-muted leading-relaxed">
-              Founded in Surat with a presence in Pune, Visionary Women aims to be recognized
-              among India's top women-led professional services firms.
+              Built in India, growing globally. We're creating a firm where women professionals
+              do world-class work on their own terms.
             </p>
           </div>
 
