@@ -75,11 +75,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
             </div>
 
             {/* Trust notes */}
-            <div className="hero-cta flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 pt-1">
-              {['CA & CS Qualified Leadership', 'Surat & Pune Offices', 'Pan-India Services'].map((item) => (
+            <div className="hero-cta flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 pt-1">
+              {['Community', 'Network', 'Upskill', 'Grow'].map((item) => (
                 <div key={item} className="flex items-center space-x-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-gold flex-shrink-0" />
-                  <span className="text-xs text-brand-muted font-medium">{item}</span>
+                  <span className="text-xs sm:text-sm text-brand-navy font-medium">{item}</span>
                 </div>
               ))}
             </div>
