@@ -68,7 +68,7 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
       },
       {
         id: 'python-financial-automation',
-        title: 'Python for Financial Automations – Level 1',
+        title: 'Python for Financial Automations: Level 1',
         subtitle: 'From Excel-Based Work to Intelligent Finance Automation',
         duration: '6 Hours (Standard / Weekend)',
         mode: 'Online on Zoho Meetings',
@@ -206,7 +206,7 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
       },
       {
         id: 'gst-essentials-3-days',
-        title: 'GST Essentials – Registration, Return Filing & Reconciliations',
+        title: 'GST Essentials: Registration, Return Filing & Reconciliations',
         subtitle: '3-Day Practical Course with Live GST Portal Walkthroughs',
         duration: '4.5 Hours (3 sessions × 1.5 hrs)',
         mode: 'Online · 100% Practical',
