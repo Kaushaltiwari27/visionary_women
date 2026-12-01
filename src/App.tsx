@@ -9,7 +9,6 @@ import { ForBusinesses } from './components/ForBusinesses';
 import { WomenEmpowerment } from './components/WomenEmpowerment';
 import { FounderPerspective } from './components/FounderPerspective';
 import { CoFoundersSection } from './components/CoFoundersSection';
-import { FuturePlan } from './components/FuturePlan';
 import { GallerySection } from './components/GallerySection';
 import { ReviewsSection } from './components/ReviewsSection';
 import { ContactSection } from './components/ContactSection';
@@ -59,9 +58,6 @@ export function App() {
 
         {/* Gallery */}
         <GallerySection />
-
-        {/* Future Roadmap */}
-        <FuturePlan />
 
         {/* Founder */}
         <FounderPerspective />
