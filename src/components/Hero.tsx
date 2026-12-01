@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
 
 interface HeroProps {
@@ -17,7 +17,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
         .fromTo('.hero-desc', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, '-=0.5')
         .fromTo('.hero-cta', { y: 16, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1, duration: 0.6 }, '-=0.4')
         .fromTo('.hero-image', { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 1.1, ease: 'power2.out' }, 0.2);
-      gsap.to('.hero-scroll', { y: 6, repeat: -1, yoyo: true, duration: 1.6, ease: 'sine.inOut' });
     }, heroRef);
     return () => ctx.revert();
   }, []);
@@ -105,12 +104,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
           </div>
 
         </div>
-      </div>
-
-      {/* Scroll indicator — hide on small phones */}
-      <div className="hero-scroll absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-1.5 text-brand-muted hidden sm:flex">
-        <span className="text-[10px] uppercase tracking-[0.2em] font-medium">Scroll</span>
-        <ChevronDown className="w-4 h-4" />
       </div>
     </section>
   );

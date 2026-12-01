@@ -5,7 +5,7 @@ import { MEMORIES_PHOTOS } from '../data/memories';
 export const GallerySection: React.FC = () => {
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>('all');
-  const [visibleCount, setVisibleCount] = useState<number>(12);
+  const [visibleCount, setVisibleCount] = useState<number>(8);
 
   const filteredPhotos = activeCategory === 'all'
     ? MEMORIES_PHOTOS
@@ -40,11 +40,11 @@ export const GallerySection: React.FC = () => {
   const categories = Array.from(new Set(MEMORIES_PHOTOS.map((p) => p.category)));
 
   return (
-    <section id="gallery" className="section-padding bg-brand-bgAlt scroll-mt-20">
+    <section id="gallery" className="section-padding bg-white scroll-mt-20 border-t border-brand-border">
       <div className="section-container">
 
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-5">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-5">
           <div className="space-y-2">
             <span className="section-label">Our Community</span>
             <h2 className="section-heading">Events & Gatherings</h2>
@@ -57,7 +57,7 @@ export const GallerySection: React.FC = () => {
           {/* Category filters */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar flex-shrink-0">
             <button
-              onClick={() => { setActiveCategory('all'); setVisibleCount(12); }}
+              onClick={() => { setActiveCategory('all'); setVisibleCount(8); }}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap border ${
                 activeCategory === 'all'
                   ? 'bg-brand-navy text-white border-brand-navy'
@@ -69,7 +69,7 @@ export const GallerySection: React.FC = () => {
             {categories.map((cat) => (
               <button
                 key={cat}
-                onClick={() => { setActiveCategory(cat); setVisibleCount(12); }}
+                onClick={() => { setActiveCategory(cat); setVisibleCount(8); }}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap border capitalize ${
                   activeCategory === cat
                     ? 'bg-brand-navy text-white border-brand-navy'

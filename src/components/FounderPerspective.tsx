@@ -21,7 +21,7 @@ export const FounderPerspective: React.FC = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} id="founder" className="section-padding bg-white scroll-mt-20">
+    <section ref={sectionRef} id="founder" className="section-padding bg-white scroll-mt-20 border-t border-brand-border">
       <div className="section-container">
 
         {/* Header */}

@@ -54,10 +54,6 @@ export const FuturePlan: React.FC = () => {
               </span>
               <h3 className="text-xs sm:text-sm font-bold text-brand-navy leading-snug">{plan.title}</h3>
               <p className="text-xs text-brand-muted leading-relaxed">{plan.description}</p>
-              <div className="pt-2 sm:pt-3 border-t border-brand-border flex items-center space-x-2">
-                <span className="w-2 h-2 rounded-full bg-brand-gold" />
-                <span className="text-[11px] text-brand-muted font-medium">Planned</span>
-              </div>
             </div>
           ))}
         </div>

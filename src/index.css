@@ -53,7 +53,7 @@
 @layer utilities {
   /* Section spacing */
   .section-padding {
-    @apply py-12 sm:py-14 lg:py-16;
+    @apply py-10 sm:py-12 lg:py-16;
   }
 
   /* Section container */
@@ -63,12 +63,12 @@
 
   /* Section label */
   .section-label {
-    @apply text-xs font-semibold uppercase tracking-[0.15em] text-brand-muted;
+    @apply text-[11px] sm:text-xs font-semibold uppercase tracking-[0.15em] text-brand-muted;
   }
 
   /* Section heading */
   .section-heading {
-    @apply text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-text leading-tight tracking-tight;
+    @apply text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-text leading-tight tracking-tight;
   }
 
   /* Card base */
