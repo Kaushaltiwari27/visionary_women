@@ -102,6 +102,7 @@ export const CO_FOUNDERS_DATA: CoFounderItem[] = [
     focusArea: "Helping Company Law Compliances",
     location: "India",
     linkedinUrl: "https://www.linkedin.com/in/meenakshi-sharma-716a66bb/",
+    image: "/assets/cofounder-meenakshi-sharma.jpg",
     badges: ["Practicing Company Secretary (ACS)", "M.Com & PGDBA", "11+ Years Experience"],
     summary:
       "Practicing Company Secretary with over 11 years of experience leading end-to-end corporate secretarial compliance, governance systems, and regulatory filings for listed and unlisted entities.",
