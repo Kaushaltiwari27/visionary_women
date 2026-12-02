@@ -21,6 +21,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submissionMeta, setSubmissionMeta] = useState<{ submissionId?: string; sheetName?: string } | null>(null);
 
   useEffect(() => {
     if (initialMode) setFormType(initialMode);
@@ -39,38 +41,61 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
     return Object.keys(errs).length === 0;
   };
 
-  const buildInquirySummary = () => {
-    const typeLabel = formType === 'business' ? 'Business Enquiry' : 'Professional Network Application';
-    const lines = [
-      `*${typeLabel} | Visionary Women™*`,
-      `Name: ${formData.name}`,
-      `Email: ${formData.email}`,
-      `Phone: ${formData.phone}`,
-      formType === 'business' && formData.company ? `Company: ${formData.company}` : '',
-      formType === 'business' && formData.service ? `Service: ${formData.service}` : '',
-      formType === 'professional' && formData.qualification ? `Qualification: ${formData.qualification}` : '',
-      formType === 'professional' && formData.expertise ? `Program / Interest: ${formData.expertise}` : '',
-      `Message: ${formData.message}`,
-    ].filter(Boolean);
-    return lines.join('\n');
-  };
-
-  const whatsappDispatchUrl = `https://wa.me/919408967987?text=${encodeURIComponent(buildInquirySummary())}`;
-  const mailtoDispatchUrl = `mailto:${BRAND_INFO.email}?subject=${encodeURIComponent(
-    `${formType === 'business' ? 'Business Enquiry' : 'Network Application'} from ${formData.name}`
-  )}&body=${encodeURIComponent(buildInquirySummary())}`;
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
+
+    const sheetsUrl = import.meta.env.VITE_GOOGLE_SHEETS_URL?.trim();
+    if (!sheetsUrl) {
+      setSubmitError('Google Sheets Web App URL is not configured. Please set VITE_GOOGLE_SHEETS_URL in your .env file.');
+      return;
+    }
+
     setIsSubmitting(true);
-    window.open(whatsappDispatchUrl, '_blank', 'noopener,noreferrer');
-    setIsSubmitting(false);
-    setIsSubmitted(true);
+    setSubmitError(null);
+
+    try {
+      const response = await fetch(sheetsUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          formType,
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          company: formType === 'business' ? formData.company.trim() : '',
+          service: formType === 'business' ? formData.service.trim() : '',
+          qualification: formType === 'professional' ? formData.qualification.trim() : '',
+          expertise: formType === 'professional' ? formData.expertise.trim() : '',
+          message: formData.message.trim(),
+        }),
+      });
+
+      const result = await response.json().catch(() => null);
+      if (!response.ok || (result && result.ok === false)) {
+        throw new Error(result?.error || 'Could not save your submission. Please try again.');
+      }
+
+      setSubmissionMeta({
+        submissionId: result?.submissionId,
+        sheetName: result?.sheetName,
+      });
+      setIsSubmitted(true);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Network error while saving your submission. Please try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const resetForm = () => {
     setIsSubmitted(false);
+    setSubmitError(null);
+    setSubmissionMeta(null);
     setFormData({ name: '', email: '', phone: '', company: '', qualification: '', expertise: '', service: '', message: '' });
     setErrors({});
   };
@@ -98,7 +123,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
           <div className="bg-white border border-brand-border rounded-xl p-1 inline-flex shadow-card w-full max-w-sm sm:w-auto">
             <button
               type="button"
-              onClick={() => setFormType('business')}
+              onClick={() => { setFormType('business'); setSubmitError(null); }}
               className={`flex items-center justify-center space-x-1.5 sm:space-x-2 px-3 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex-1 sm:flex-none whitespace-nowrap ${
                 formType === 'business' ? 'bg-brand-navy text-white shadow-sm' : 'text-brand-muted hover:text-brand-text'
               }`}
@@ -108,7 +133,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
             </button>
             <button
               type="button"
-              onClick={() => setFormType('professional')}
+              onClick={() => { setFormType('professional'); setSubmitError(null); }}
               className={`flex items-center justify-center space-x-1.5 sm:space-x-2 px-3 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex-1 sm:flex-none whitespace-nowrap ${
                 formType === 'professional' ? 'bg-brand-gold text-white shadow-sm' : 'text-brand-muted hover:text-brand-text'
               }`}
@@ -129,30 +154,17 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-brand-navy">Enquiry Ready to Send!</h3>
+                  <h3 className="text-xl font-bold text-brand-navy">
+                    {formType === 'business' ? 'Business Enquiry Submitted!' : 'Application Submitted!'}
+                  </h3>
                   <p className="text-sm text-brand-muted mt-2 max-w-md mx-auto">
-                    Your details have been prepared for our team. If WhatsApp didn’t open automatically, use either option below to send it directly.
+                    Thank you, <span className="font-semibold text-brand-text">{formData.name}</span>. Your details have been submitted successfully
+                    {submissionMeta?.submissionId ? ` (Ref: ${submissionMeta.submissionId})` : ''}. Our team will connect with you soon.
                   </p>
                 </div>
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                  <a
-                    href={whatsappDispatchUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-gold inline-flex items-center space-x-2"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    <span>Send via WhatsApp</span>
-                  </a>
-                  <a
-                    href={mailtoDispatchUrl}
-                    className="btn-navy-ghost inline-flex items-center space-x-2"
-                  >
-                    <Mail className="w-4 h-4" />
-                    <span>Send via Email</span>
-                  </a>
-                </div>
-                <button onClick={resetForm} className="btn-link text-xs">Send Another Message</button>
+                <button onClick={resetForm} className="btn-navy-ghost text-xs">
+                  Submit Another Response
+                </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
@@ -239,6 +251,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
                   />
                   {errors.message && <p className="text-xs text-red-500 mt-1">{errors.message}</p>}
                 </div>
+
+                {submitError && (
+                  <div className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700" role="alert">
+                    {submitError}
+                  </div>
+                )}
 
                 <button
                   type="submit"
