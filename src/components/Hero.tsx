@@ -24,7 +24,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
   return (
     <section
       ref={heroRef}
-      className="relative pt-24 pb-12 sm:pt-28 sm:pb-14 lg:pt-28 lg:pb-16 bg-white overflow-hidden flex items-center"
+      className="relative pt-24 pb-8 sm:pt-28 sm:pb-10 lg:pt-32 lg:pb-12 bg-white overflow-hidden flex items-center"
     >
       {/* Gold top accent */}
       <div className="absolute top-0 left-0 right-0 h-[3px] bg-brand-gold opacity-80" />
@@ -33,13 +33,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 xl:gap-16 items-center">
 
           {/* Left: Text */}
-          <div className="space-y-6 text-center lg:text-left order-2 lg:order-1">
+          <div className="space-y-5 sm:space-y-6 text-center lg:text-left order-1">
 
             {/* Label */}
             <div className="hero-label inline-flex items-center justify-center lg:justify-start space-x-2 w-full">
               <span className="w-6 sm:w-8 h-[2px] bg-brand-gold flex-shrink-0" />
-              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] text-brand-muted text-left">
-                Women-Led Professional Services · Surat & Pune
+              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] text-brand-muted text-center lg:text-left">
+                Women-Led Professional Services · Surat &amp; Pune
               </span>
             </div>
 
@@ -51,14 +51,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
             </h1>
 
             {/* Description */}
-            <p className="hero-desc text-sm sm:text-base lg:text-lg text-brand-muted leading-relaxed max-w-lg mx-auto lg:mx-0">
+            <p className="hero-desc text-sm sm:text-base lg:text-lg text-brand-muted leading-relaxed max-w-xl mx-auto lg:mx-0">
               Visionary Women provides accounting, taxation, compliance, and financial advisory
               services to businesses, while creating flexible professional opportunities for
               qualified women.
             </p>
 
             {/* CTAs */}
-            <div className="hero-cta flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3">
               <button
                 onClick={() => onOpenContact('business')}
                 className="hero-cta btn-gold flex items-center justify-center space-x-2 py-3.5 px-6 sm:px-7 text-sm sm:text-base"
@@ -85,21 +85,19 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
             </div>
           </div>
 
-          {/* Right: Seamless Orbital Brand Video */}
-          <div className="hero-image flex justify-center lg:justify-end items-center order-1 lg:order-2">
-            <div className="relative w-full max-w-[300px] sm:max-w-[380px] md:max-w-[420px] lg:max-w-[460px] xl:max-w-[520px] mx-auto lg:mx-0">
-              <div className="relative w-full aspect-[4/5] overflow-hidden">
-                <video
-                  src="/assets/visionary-women-orbital-9x16.mp4"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="auto"
-                  aria-label="Visionary Women orbital showcase video"
-                  className="w-full h-full object-cover object-[50%_80%] mix-blend-multiply"
-                />
-              </div>
+          {/* Right: Seamless Hero Video */}
+          <div className="hero-image flex justify-center lg:justify-end items-center order-2">
+            <div className="relative w-full max-w-[320px] sm:max-w-[420px] md:max-w-[460px] lg:max-w-[500px] xl:max-w-[540px] mx-auto lg:mx-0">
+              <video
+                src="/assets/hero-showcase.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                aria-label="Visionary Women showcase video"
+                className="w-full h-auto max-h-[68vh] object-contain mix-blend-multiply"
+              />
             </div>
           </div>
 
