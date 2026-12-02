@@ -14,6 +14,7 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { SkillBridgePopup } from './components/SkillBridgePopup';
+import { CustomCursor } from './components/CustomCursor';
 
 export function App() {
   const [contactMode, setContactMode] = useState<string>('business');
@@ -32,6 +33,9 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-white text-brand-text font-sans antialiased overflow-x-clip">
+      {/* Interactive Custom Cursor & Scroll Progress */}
+      <CustomCursor />
+
       {/* Skip to main content for keyboard/screen-reader users */}
       <a
         href="#main-content"

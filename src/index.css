@@ -117,7 +117,29 @@
   }
 
   .card-hover {
-    @apply hover:shadow-card-hover hover:border-brand-borderDark transition-all duration-300;
+    @apply hover:shadow-card-hover hover:border-brand-borderDark transition-all duration-300 relative overflow-hidden;
+  }
+
+  /* Mouse-tracking subtle gold spotlight on cards (desktop hover) */
+  @media (hover: hover) and (pointer: fine) {
+    .card-hover::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(217, 166, 46, 0.09),
+        transparent 60%
+      );
+      z-index: 1;
+    }
+
+    .card-hover:hover::after {
+      opacity: 1;
+    }
   }
 
   /* Gold accent line */
