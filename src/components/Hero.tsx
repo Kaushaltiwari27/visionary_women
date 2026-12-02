@@ -42,7 +42,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
             </div>
 
             {/* Headline */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold text-brand-navy leading-[1.1] tracking-tight">
+            <h1 className="hero-display-heading">
               <span className="hero-line block">Professional Services.</span>
               <span className="hero-line block text-brand-goldDisplay">Built Around</span>
               <span className="hero-line block">People.</span>
@@ -92,7 +92,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
                 loop
                 muted
                 playsInline
-                preload="auto"
+                preload="metadata"
                 aria-label="Visionary Women showcase video"
                 className="w-full h-full object-cover object-[50%_62%] mix-blend-multiply"
               />

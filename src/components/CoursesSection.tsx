@@ -164,7 +164,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
             href="https://untitled-ssqjogx.gamma.site/"
             target="_blank"
             rel="noopener noreferrer"
-            className="relative inline-flex items-center gap-3.5 px-4 sm:px-5 py-3.5 rounded-2xl bg-gradient-to-r from-brand-navy via-[#1d3a6e] to-brand-navy text-white border-2 border-brand-gold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 self-start lg:self-auto group overflow-hidden"
+            className="relative inline-flex items-center gap-3.5 px-4 sm:px-5 py-3.5 rounded-2xl bg-gradient-to-r from-brand-navy via-[#1d3a6e] to-brand-navy text-white border-2 border-brand-gold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 w-full sm:w-auto self-start lg:self-auto group overflow-hidden min-h-[56px]"
           >
             <div className="relative w-11 h-11 rounded-xl bg-gradient-to-br from-brand-gold to-amber-400 text-brand-navy flex items-center justify-center flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
               <BadgePercent className="w-6 h-6 stroke-[2.25]" />
@@ -201,7 +201,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
               setActiveTrack('all');
               setExpandedId(null);
             }}
-            className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+            className={`min-h-[44px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
               activeTrack === 'all'
                 ? 'bg-brand-navy text-white shadow-sm'
                 : 'text-brand-muted hover:text-brand-navy hover:bg-brand-bgAlt'
@@ -219,7 +219,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
                 setActiveTrack(group.id);
                 setExpandedId(null);
               }}
-              className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+              className={`min-h-[44px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
                 activeTrack === group.id
                   ? 'bg-brand-navy text-white shadow-sm'
                   : 'text-brand-muted hover:text-brand-navy hover:bg-brand-bgAlt'
@@ -387,7 +387,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
                       <a
                         href={course.pdfUrl}
                         download={course.pdfFileName}
-                        className="inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-brand-border bg-white text-brand-navy hover:border-brand-navy hover:bg-brand-bgAlt transition-colors"
+                        className="inline-flex items-center justify-center space-x-2 min-h-[44px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-brand-border bg-white text-brand-navy hover:border-brand-navy hover:bg-brand-bgAlt transition-colors w-full sm:w-auto"
                       >
                         <Download className="w-4 h-4" />
                         <span>Download Outline (PDF)</span>
@@ -395,7 +395,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
                       <button
                         type="button"
                         onClick={() => onOpenContact('course', course.title)}
-                        className="btn-gold inline-flex items-center justify-center space-x-2 text-xs sm:text-sm py-2.5 px-5"
+                        className="btn-gold inline-flex items-center justify-center space-x-2 text-xs sm:text-sm py-2.5 px-5 w-full sm:w-auto"
                       >
                         <Send className="w-4 h-4" />
                         <span>Enroll / Enquire Now</span>

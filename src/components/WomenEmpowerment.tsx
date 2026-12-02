@@ -46,6 +46,7 @@ export const WomenEmpowerment: React.FC<WomenEmpowermentProps> = ({ onOpenContac
                 <img
                   src="/assets/memories/IMG20250719105458.jpg"
                   alt="Visionary Women professionals"
+                  loading="lazy"
                   className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
                   onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                 />
@@ -55,6 +56,7 @@ export const WomenEmpowerment: React.FC<WomenEmpowermentProps> = ({ onOpenContac
                 <img
                   src="/assets/memories/MONIKA___SWATI___1_.jpeg"
                   alt="Women professionals network"
+                  loading="lazy"
                   className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
                   onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                 />
@@ -63,6 +65,7 @@ export const WomenEmpowerment: React.FC<WomenEmpowermentProps> = ({ onOpenContac
                 <img
                   src="/assets/memories/IMG20250719151818.jpg"
                   alt="Women leadership panel"
+                  loading="lazy"
                   className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
                   onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                 />
@@ -97,7 +100,7 @@ export const WomenEmpowerment: React.FC<WomenEmpowermentProps> = ({ onOpenContac
             </p>
 
             {/* Four pillars */}
-            <div className="emp-pillars grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+            <div className="emp-pillars grid-auto-cards gap-3">
               {PILLARS.map((pillar, idx) => (
                 <div key={idx} className="emp-pillar card-base p-3.5 sm:p-4 flex items-start space-x-3 hover:shadow-card-hover transition-all duration-200 h-full">
                   <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-brand-gold/10 border border-brand-gold/20 text-brand-gold flex items-center justify-center flex-shrink-0">

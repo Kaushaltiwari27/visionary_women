@@ -57,8 +57,9 @@ export const GallerySection: React.FC = () => {
           {/* Category filters */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar flex-shrink-0">
             <button
+              type="button"
               onClick={() => { setActiveCategory('all'); setVisibleCount(8); }}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap border ${
+              className={`min-h-[44px] px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap border ${
                 activeCategory === 'all'
                   ? 'bg-brand-navy text-white border-brand-navy'
                   : 'border-brand-border text-brand-muted hover:border-brand-navy hover:text-brand-navy bg-white'
@@ -68,9 +69,10 @@ export const GallerySection: React.FC = () => {
             </button>
             {categories.map((cat) => (
               <button
+                type="button"
                 key={cat}
                 onClick={() => { setActiveCategory(cat); setVisibleCount(8); }}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap border capitalize ${
+                className={`min-h-[44px] px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap border capitalize ${
                   activeCategory === cat
                     ? 'bg-brand-navy text-white border-brand-navy'
                     : 'border-brand-border text-brand-muted hover:border-brand-navy hover:text-brand-navy bg-white'
@@ -158,7 +160,7 @@ export const GallerySection: React.FC = () => {
             type="button"
             onClick={() => setSelectedPhotoIndex(null)}
             aria-label="Close lightbox"
-            className="absolute top-4 right-4 z-10 p-2 rounded-lg bg-black/55 hover:bg-black/75 text-white transition-colors"
+            className="absolute top-4 right-4 z-10 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-black/55 hover:bg-black/75 text-white transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -168,7 +170,7 @@ export const GallerySection: React.FC = () => {
             type="button"
             onClick={handlePrev}
             aria-label="Previous photo"
-            className="absolute left-3 sm:left-4 z-10 p-2.5 rounded-lg bg-black/55 hover:bg-black/75 text-white transition-colors"
+            className="absolute left-3 sm:left-4 z-10 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-black/55 hover:bg-black/75 text-white transition-colors"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -187,7 +189,7 @@ export const GallerySection: React.FC = () => {
             type="button"
             onClick={handleNext}
             aria-label="Next photo"
-            className="absolute right-3 sm:right-4 z-10 p-2.5 rounded-lg bg-black/55 hover:bg-black/75 text-white transition-colors"
+            className="absolute right-3 sm:right-4 z-10 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-black/55 hover:bg-black/75 text-white transition-colors"
           >
             <ChevronRight className="w-5 h-5" />
           </button>

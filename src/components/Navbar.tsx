@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowRight, Phone } from 'lucide-react';
+import { Menu, X, ArrowRight, Phone, Briefcase, GraduationCap, Send } from 'lucide-react';
 import { BRAND_INFO } from '../data/content';
 
 interface NavbarProps {
@@ -54,7 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
     };
   }, [mobileMenuOpen]);
 
-  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>, targetId: string) => {
     e.preventDefault();
     setMobileMenuOpen(false);
     const targetEl = document.getElementById(targetId);
@@ -148,19 +148,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
               </button>
             </div>
 
-            {/* Mobile: Phone + Menu toggle */}
-            <div className="lg:hidden flex items-center space-x-2">
+            {/* Mobile: Phone + Menu toggle (44x44px touch targets) */}
+            <div className="lg:hidden flex items-center gap-1.5">
               <a
                 href={`tel:${BRAND_INFO.phone}`}
-                className="p-2 rounded-lg text-brand-muted hover:text-brand-navy hover:bg-brand-bgAlt transition-colors"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-brand-muted hover:text-brand-navy hover:bg-brand-bgAlt transition-colors"
                 aria-label="Call us"
               >
-                <Phone className="w-4 h-4" />
+                <Phone className="w-5 h-5" />
               </a>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 rounded-lg text-brand-text hover:bg-brand-bgAlt transition-colors"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-brand-text hover:bg-brand-bgAlt transition-colors"
                 aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-menu"
@@ -179,9 +179,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className="lg:hidden fixed inset-0 z-40 bg-white flex flex-col animate-fadeIn pt-16"
+          className="lg:hidden fixed inset-0 z-40 bg-white flex flex-col animate-fadeIn pt-16 pb-20"
         >
-          <div className="flex-1 overflow-y-auto px-4 py-6 space-y-1">
+          <div className="flex-1 overflow-y-auto px-4 py-6 space-y-2">
             {navLinks.map((link) => (
               <a
                 key={link.name}
@@ -190,7 +190,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                   ? scrollToSection(e, link.id)
                   : (e.preventDefault(), window.scrollTo({ top: 0, behavior: 'smooth' }), setMobileMenuOpen(false))
                 }
-                className="flex items-center px-4 py-4 text-base font-medium text-brand-text hover:bg-brand-bgAlt rounded-xl transition-colors border-b border-brand-border/50 last:border-0"
+                className={`flex items-center min-h-[48px] px-4 py-3 text-base font-medium rounded-xl transition-colors border-b border-brand-border/50 last:border-0 ${
+                  activeSection === link.id
+                    ? 'bg-brand-bgAlt text-brand-navy font-semibold'
+                    : 'text-brand-text hover:bg-brand-bgAlt'
+                }`}
               >
                 {link.name}
               </a>
@@ -198,22 +202,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
           </div>
 
           {/* Mobile CTA section */}
-          <div className="px-4 pb-8 pt-4 border-t border-brand-border space-y-3">
+          <div className="px-4 pb-4 pt-4 border-t border-brand-border space-y-3">
             <button
+              type="button"
               onClick={() => { setMobileMenuOpen(false); onOpenContact('business'); }}
-              className="w-full btn-gold text-center justify-center py-4 text-base"
+              className="w-full btn-gold text-center justify-center py-3.5 text-base"
             >
               For Businesses | Contact Us
             </button>
             <button
+              type="button"
               onClick={() => { setMobileMenuOpen(false); onOpenContact('professional'); }}
-              className="w-full btn-navy-ghost text-center justify-center py-4 text-base"
+              className="w-full btn-navy-ghost text-center justify-center py-3.5 text-base"
             >
               Join Our Network
             </button>
             <a
               href={`tel:${BRAND_INFO.phone}`}
-              className="flex items-center justify-center space-x-2 text-sm text-brand-muted py-2"
+              className="flex items-center justify-center space-x-2 min-h-[44px] text-sm text-brand-muted py-2"
             >
               <Phone className="w-4 h-4" />
               <span>{BRAND_INFO.phone}</span>
@@ -221,6 +227,64 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
           </div>
         </div>
       )}
+
+      {/* Mobile Thumb-Zone Bottom Navigation Bar */}
+      <nav
+        aria-label="Mobile quick navigation"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-brand-border shadow-[0_-4px_20px_rgba(23,32,51,0.08)]"
+      >
+        <div className="grid grid-cols-4 items-center px-2 py-1.5 gap-1">
+          <button
+            type="button"
+            onClick={(e) => scrollToSection(e, 'services')}
+            className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium transition-colors ${
+              activeSection === 'services'
+                ? 'text-brand-navy bg-brand-bgAlt font-semibold'
+                : 'text-brand-muted hover:text-brand-navy'
+            }`}
+          >
+            <Briefcase className="w-4 h-4" />
+            <span>Services</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={(e) => scrollToSection(e, 'courses')}
+            className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium transition-colors ${
+              activeSection === 'courses'
+                ? 'text-brand-navy bg-brand-bgAlt font-semibold'
+                : 'text-brand-muted hover:text-brand-navy'
+            }`}
+          >
+            <GraduationCap className="w-4 h-4" />
+            <span>Courses</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => { setMobileMenuOpen(false); onOpenContact('business'); }}
+            className="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl bg-brand-gold text-brand-navy text-[11px] font-bold shadow-sm active:scale-[0.98] transition-transform"
+          >
+            <Send className="w-4 h-4" />
+            <span>Enquire</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-menu"
+            className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium transition-colors ${
+              mobileMenuOpen
+                ? 'text-brand-navy bg-brand-bgAlt font-semibold'
+                : 'text-brand-muted hover:text-brand-navy'
+            }`}
+          >
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            <span>{mobileMenuOpen ? 'Close' : 'Menu'}</span>
+          </button>
+        </div>
+      </nav>
     </>
   );
 };

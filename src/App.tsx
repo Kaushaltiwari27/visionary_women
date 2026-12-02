@@ -30,7 +30,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-brand-text font-sans antialiased overflow-x-hidden">
+    <div className="min-h-screen bg-white text-brand-text font-sans antialiased overflow-x-clip pb-16 lg:pb-0">
       {/* Skip to main content for keyboard/screen-reader users */}
       <a
         href="#main-content"

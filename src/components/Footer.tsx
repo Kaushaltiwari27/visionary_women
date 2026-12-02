@@ -172,16 +172,18 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
                 </li>
               ))}
             </ul>
-            <div className="pt-2 space-y-2">
+            <div className="pt-2 space-y-2.5">
               <button
+                type="button"
                 onClick={() => onOpenContact?.('business')}
-                className="w-full py-2.5 px-4 rounded-lg bg-brand-gold hover:bg-vwGold-light text-brand-navy text-xs font-bold transition-colors text-center"
+                className="w-full min-h-[44px] py-2.5 px-4 rounded-lg bg-brand-gold hover:bg-vwGold-light text-brand-navy text-xs font-bold transition-colors text-center"
               >
                 Business Enquiry
               </button>
               <button
+                type="button"
                 onClick={() => onOpenContact?.('professional')}
-                className="w-full py-2.5 px-4 rounded-lg border border-white/30 hover:border-white/60 text-white/85 hover:text-white text-xs font-semibold transition-all text-center"
+                className="w-full min-h-[44px] py-2.5 px-4 rounded-lg border border-white/30 hover:border-white/60 text-white/85 hover:text-white text-xs font-semibold transition-all text-center"
               >
                 Join Our Network
               </button>
@@ -198,8 +200,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
             <span>Founder: {BRAND_INFO.founder.name}</span>
           </div>
           <button
+            type="button"
             onClick={scrollToTop}
-            className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white/80 hover:text-white transition-all flex items-center space-x-1.5 text-xs"
+            className="min-h-[44px] px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white/80 hover:text-white transition-all flex items-center space-x-1.5 text-xs"
             title="Back to top"
           >
             <ArrowUp className="w-3.5 h-3.5" />
