@@ -2,18 +2,31 @@ import React, { useEffect, useState } from 'react';
 import { BadgePercent, ExternalLink, Sparkles, X } from 'lucide-react';
 
 const SKILLBRIDGE_URL = 'https://untitled-ssqjogx.gamma.site/';
-const POPUP_DELAY_MS = 10000;
+const INITIAL_DELAY_MS = 10000;
+const LOOP_DELAY_MS = 40000;
 
 export const SkillBridgePopup: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [hasShownInitial, setHasShownInitial] = useState(false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setIsOpen(true);
-    }, POPUP_DELAY_MS);
+      setHasShownInitial(true);
+    }, INITIAL_DELAY_MS);
 
     return () => window.clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    if (!hasShownInitial || isOpen) return;
+
+    const loopTimer = window.setTimeout(() => {
+      setIsOpen(true);
+    }, LOOP_DELAY_MS);
+
+    return () => window.clearTimeout(loopTimer);
+  }, [hasShownInitial, isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
