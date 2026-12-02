@@ -33,7 +33,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-6 items-center">
 
           {/* Left: Text */}
-          <div className="lg:col-span-5 space-y-5 sm:space-y-6 text-center lg:text-left order-1">
+          <div className="lg:col-span-6 space-y-5 sm:space-y-6 text-center lg:text-left order-1">
 
             {/* Label */}
             <div className="hero-label inline-flex items-center justify-center lg:justify-start space-x-2 w-full">
@@ -86,8 +86,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
           </div>
 
           {/* Right: Seamless Hero Video */}
-          <div className="hero-image lg:col-span-7 flex justify-center items-center order-2">
-            <div className="relative w-full max-w-[360px] sm:max-w-[480px] md:max-w-[560px] lg:max-w-full mx-auto">
+          <div className="hero-image lg:col-span-6 flex justify-center items-center order-2">
+            <div className="relative w-full max-w-[340px] sm:max-w-[440px] md:max-w-[500px] lg:max-w-[540px] xl:max-w-[580px] aspect-square overflow-hidden mx-auto">
               <video
                 src="/assets/hero-showcase.mp4"
                 autoPlay
@@ -96,7 +96,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
                 playsInline
                 preload="auto"
                 aria-label="Visionary Women showcase video"
-                className="w-full h-auto max-h-[76vh] object-contain mix-blend-multiply rounded-2xl"
+                className="w-full h-full object-cover object-[50%_63%] scale-[1.25] mix-blend-multiply"
               />
             </div>
           </div>
