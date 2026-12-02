@@ -87,7 +87,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
 
           {/* Right: Seamless Hero Video */}
           <div className="hero-image lg:col-span-6 flex justify-center items-center order-2">
-            <div className="relative w-full max-w-[300px] sm:max-w-[380px] md:max-w-[420px] lg:max-w-[430px] xl:max-w-[460px] aspect-square overflow-hidden mx-auto">
+            <div className="relative w-full max-w-[290px] sm:max-w-[350px] md:max-w-[380px] lg:max-w-[400px] xl:max-w-[420px] aspect-[4/5] overflow-hidden mx-auto">
               <video
                 src="/assets/hero-showcase.mp4"
                 autoPlay
