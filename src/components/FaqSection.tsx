@@ -52,6 +52,33 @@ const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
+const COMPARISON_ROWS = [
+  {
+    dimension: 'Primary Audience',
+    businesses: 'SMEs, Startups & CA Firms',
+    professionals: 'Women CAs, CSs, CMAs & Accountants',
+    learners: 'Finance Teams, Students & Returnees',
+  },
+  {
+    dimension: 'Core Offering',
+    businesses: 'Accounting, GST, ROC, Audit & Virtual CFO',
+    professionals: 'Remote-First Client Projects & Mentorship',
+    learners: 'AI, Python, QuickBooks, Xero & Power BI',
+  },
+  {
+    dimension: 'Delivery Model',
+    businesses: 'Dedicated Senior Lead · NDA-Backed',
+    professionals: 'Flexible Hours · Work from Anywhere',
+    learners: 'Live Zoho Meetings + 30-Day Recordings',
+  },
+  {
+    dimension: 'Key Advantage',
+    businesses: 'Pan-India & Offshore Cloud Execution',
+    professionals: 'Career Continuity Without Compromise',
+    learners: '50% OFF via SkillBridge Membership',
+  },
+];
+
 export const FaqSection: React.FC = () => {
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0].id);
 
@@ -70,6 +97,47 @@ export const FaqSection: React.FC = () => {
       className="section-padding bg-white scroll-mt-20 border-t border-brand-border"
     >
       <div className="section-container">
+        {/* Comparison Table for AEO/GEO Structured Extraction (kept in DOM for SEO, hidden visually) */}
+        <div className="sr-only">
+          <div className="max-w-2xl space-y-2.5">
+            <span className="section-label">At a Glance</span>
+            <h2 className="section-heading">
+              How does Visionary Women serve businesses, professionals, and learners?
+            </h2>
+            <p className="text-base text-brand-muted leading-relaxed">
+              Visionary Women operates a dual-impact model led by{' '}
+              <strong className="text-brand-navy">CA Crispee Morakhiya</strong> (ICAI Surat Mentor &amp; TaxGuru Author),{' '}
+              <strong className="text-brand-navy">Itisha Baid</strong> (CA, QuickBooks &amp; Xero Certified), and{' '}
+              <strong className="text-brand-navy">CS Meenakshi Sharma</strong> (ACS, 11+ years corporate governance).
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-brand-border shadow-card bg-white">
+            <table className="w-full min-w-[600px] text-left border-collapse">
+              <thead>
+                <tr className="bg-brand-navy text-white text-xs uppercase tracking-wider">
+                  <th scope="col" className="px-4 py-3.5 font-semibold">Feature</th>
+                  <th scope="col" className="px-4 py-3.5 font-semibold">For Businesses</th>
+                  <th scope="col" className="px-4 py-3.5 font-semibold">For Women Professionals</th>
+                  <th scope="col" className="px-4 py-3.5 font-semibold">Practical Courses</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-brand-border text-sm">
+                {COMPARISON_ROWS.map((row) => (
+                  <tr key={row.dimension} className="hover:bg-brand-bgAlt/60 transition-colors">
+                    <th scope="row" className="px-4 py-3.5 font-semibold text-brand-navy whitespace-nowrap">
+                      {row.dimension}
+                    </th>
+                    <td className="px-4 py-3.5 text-brand-text">{row.businesses}</td>
+                    <td className="px-4 py-3.5 text-brand-text">{row.professionals}</td>
+                    <td className="px-4 py-3.5 text-brand-text">{row.learners}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         {/* Dedicated FAQ Accordion */}
         <div className="max-w-4xl mx-auto space-y-6">
           <div className="text-center space-y-2.5">
