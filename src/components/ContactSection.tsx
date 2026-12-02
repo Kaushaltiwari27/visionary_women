@@ -12,6 +12,9 @@ type FormData = {
   qualification: string; expertise: string; service: string; message: string;
 };
 
+const DEFAULT_GOOGLE_SHEETS_URL =
+  'https://script.google.com/macros/s/AKfycbw7hJa0FVomk8LwzCyeVZGYXQI44plDqrNFqVLicTxMuKqj7hKMHpn3kfyqUS0Pw7eX/exec';
+
 export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'business', initialService = '' }) => {
   const [formType, setFormType] = useState<string>(initialMode);
   const [formData, setFormData] = useState<FormData>({
@@ -45,11 +48,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
     e.preventDefault();
     if (!validate()) return;
 
-    const sheetsUrl = import.meta.env.VITE_GOOGLE_SHEETS_URL?.trim();
-    if (!sheetsUrl) {
-      setSubmitError('Google Sheets Web App URL is not configured. Please set VITE_GOOGLE_SHEETS_URL in your .env file.');
-      return;
-    }
+    const sheetsUrl = import.meta.env.VITE_GOOGLE_SHEETS_URL?.trim() || DEFAULT_GOOGLE_SHEETS_URL;
 
     setIsSubmitting(true);
     setSubmitError(null);
