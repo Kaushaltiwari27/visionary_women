@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, Mail, MapPin, Send, CheckCircle2, Building2, UserCheck, Clock, ShieldCheck, Linkedin, Youtube, MessageCircle, Star } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, CheckCircle2, Building2, UserCheck, Clock, ShieldCheck, Linkedin, Youtube, MessageCircle, Star, Loader2 } from 'lucide-react';
 import { BRAND_INFO, SOCIAL_LINKS } from '../data/content';
 
 interface ContactSectionProps {
   initialMode?: string;
   initialService?: string;
+  triggerKey?: number;
 }
 
 type FormData = {
@@ -15,7 +16,7 @@ type FormData = {
 const DEFAULT_GOOGLE_SHEETS_URL =
   'https://script.google.com/macros/s/AKfycbw7hJa0FVomk8LwzCyeVZGYXQI44plDqrNFqVLicTxMuKqj7hKMHpn3kfyqUS0Pw7eX/exec';
 
-export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'business', initialService = '' }) => {
+export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'business', initialService = '', triggerKey = 0 }) => {
   const [formType, setFormType] = useState<string>(initialMode);
   const [formData, setFormData] = useState<FormData>({
     name: '', email: '', phone: '', company: '',
@@ -29,10 +30,25 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
 
   useEffect(() => {
     if (initialMode) setFormType(initialMode);
+    if (triggerKey > 0) {
+      setIsSubmitted(false);
+      setSubmitError(null);
+    }
     if (initialService) {
       setFormData((prev) => ({ ...prev, message: `I would like to enquire about: ${initialService}`, service: initialService }));
     }
-  }, [initialMode, initialService]);
+  }, [initialMode, initialService, triggerKey]);
+
+  const updateField = (field: keyof FormData, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    if (errors[field]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
+  };
 
   const validate = () => {
     const errs: Record<string, string> = {};
@@ -106,7 +122,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
   const lc = 'block text-xs font-semibold text-brand-text mb-1.5 uppercase tracking-[0.08em]';
 
   return (
-    <section id="contact" className="section-padding bg-brand-bgAlt scroll-mt-20">
+    <section id="contact" className="section-padding bg-brand-bgAlt scroll-mt-20 border-t border-brand-border">
       <div className="section-container">
 
         <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-10 space-y-3">
@@ -119,9 +135,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
 
         {/* Tab Switcher */}
         <div className="flex justify-center mb-8 sm:mb-10 px-2">
-          <div className="bg-white border border-brand-border rounded-xl p-1 inline-flex shadow-card w-full max-w-sm sm:w-auto">
+          <div
+            role="tablist"
+            aria-label="Enquiry type"
+            className="bg-white border border-brand-border rounded-xl p-1 inline-flex shadow-card w-full max-w-sm sm:w-auto"
+          >
             <button
               type="button"
+              role="tab"
+              aria-selected={formType === 'business'}
               onClick={() => { setFormType('business'); setSubmitError(null); }}
               className={`flex items-center justify-center space-x-1.5 sm:space-x-2 px-3 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex-1 sm:flex-none whitespace-nowrap ${
                 formType === 'business' ? 'bg-brand-navy text-white shadow-sm' : 'text-brand-muted hover:text-brand-text'
@@ -132,9 +154,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
             </button>
             <button
               type="button"
+              role="tab"
+              aria-selected={formType === 'professional'}
               onClick={() => { setFormType('professional'); setSubmitError(null); }}
-              className={`flex items-center justify-center space-x-1.5 sm:space-x-2 px-3 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex-1 sm:flex-none whitespace-nowrap ${
-                formType === 'professional' ? 'bg-brand-gold text-white shadow-sm' : 'text-brand-muted hover:text-brand-text'
+              className={`flex items-center justify-center space-x-1.5 sm:space-x-2 px-3 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex-1 sm:flex-none whitespace-nowrap ${
+                formType === 'professional' ? 'bg-brand-gold text-brand-navy shadow-sm' : 'text-brand-muted hover:text-brand-text'
               }`}
             >
               <UserCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
@@ -180,40 +204,67 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                   <div>
-                    <label className={lc}>Full Name *</label>
-                    <input type="text" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="Your full name" className={ic('name')} />
-                    {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name}</p>}
+                    <label htmlFor="contact-name" className={lc}>Full Name *</label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      value={formData.name}
+                      onChange={(e) => updateField('name', e.target.value)}
+                      placeholder="Your full name"
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                      className={ic('name')}
+                    />
+                    {errors.name && <p id="contact-name-error" className="text-xs text-red-600 mt-1">{errors.name}</p>}
                   </div>
                   <div>
-                    <label className={lc}>Email Address *</label>
-                    <input type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} placeholder="your@email.com" className={ic('email')} />
-                    {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email}</p>}
+                    <label htmlFor="contact-email" className={lc}>Email Address *</label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) => updateField('email', e.target.value)}
+                      placeholder="your@email.com"
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                      className={ic('email')}
+                    />
+                    {errors.email && <p id="contact-email-error" className="text-xs text-red-600 mt-1">{errors.email}</p>}
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                   <div>
-                    <label className={lc}>Phone Number *</label>
-                    <input type="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} placeholder="+91 94089 67987" className={ic('phone')} />
-                    {errors.phone && <p className="text-xs text-red-500 mt-1">{errors.phone}</p>}
+                    <label htmlFor="contact-phone" className={lc}>Phone Number *</label>
+                    <input
+                      id="contact-phone"
+                      type="tel"
+                      value={formData.phone}
+                      onChange={(e) => updateField('phone', e.target.value)}
+                      placeholder="+91 94089 67987"
+                      aria-invalid={Boolean(errors.phone)}
+                      aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
+                      className={ic('phone')}
+                    />
+                    {errors.phone && <p id="contact-phone-error" className="text-xs text-red-600 mt-1">{errors.phone}</p>}
                   </div>
                   {formType === 'business' ? (
                     <div>
-                      <label className={lc}>Company / Firm Name</label>
-                      <input type="text" value={formData.company} onChange={(e) => setFormData({ ...formData, company: e.target.value })} placeholder="Your company name" className={ic('company')} />
+                      <label htmlFor="contact-company" className={lc}>Company / Firm Name</label>
+                      <input id="contact-company" type="text" value={formData.company} onChange={(e) => updateField('company', e.target.value)} placeholder="Your company name" className={ic('company')} />
                     </div>
                   ) : (
                     <div>
-                      <label className={lc}>Qualification</label>
-                      <input type="text" value={formData.qualification} onChange={(e) => setFormData({ ...formData, qualification: e.target.value })} placeholder="e.g. CA / CS / CMA" className={ic('qualification')} />
+                      <label htmlFor="contact-qualification" className={lc}>Qualification</label>
+                      <input id="contact-qualification" type="text" value={formData.qualification} onChange={(e) => updateField('qualification', e.target.value)} placeholder="e.g. CA / CS / CMA" className={ic('qualification')} />
                     </div>
                   )}
                 </div>
 
                 {formType === 'business' ? (
                   <div>
-                    <label className={lc}>Service Required</label>
-                    <select value={formData.service} onChange={(e) => setFormData({ ...formData, service: e.target.value })} className={ic('service')}>
+                    <label htmlFor="contact-service" className={lc}>Service Required</label>
+                    <select id="contact-service" value={formData.service} onChange={(e) => updateField('service', e.target.value)} className={ic('service')}>
                       <option value="">Select a service...</option>
                       {['Accounting & Bookkeeping', 'Taxation & GST', 'Corporate Compliance', 'Auditing', 'Financial Advisory / Virtual CFO', 'Legal & Regulatory', 'Branding & Digital', 'Multiple Services', 'Other'].map((s) => (
                         <option key={s} value={s}>{s}</option>
@@ -222,8 +273,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
                   </div>
                 ) : (
                   <div>
-                    <label className={lc}>Community / Program</label>
-                    <select value={formData.expertise} onChange={(e) => setFormData({ ...formData, expertise: e.target.value })} className={ic('expertise')}>
+                    <label htmlFor="contact-program" className={lc}>Community / Program</label>
+                    <select id="contact-program" value={formData.expertise} onChange={(e) => updateField('expertise', e.target.value)} className={ic('expertise')}>
                       <option value="">Select an option...</option>
                       {[
                         'WhatsApp Community (Free for females: verified member entry only)',
@@ -240,15 +291,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
                 )}
 
                 <div>
-                  <label className={lc}>Message *</label>
+                  <label htmlFor="contact-message" className={lc}>Message *</label>
                   <textarea
+                    id="contact-message"
                     rows={4}
                     value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    onChange={(e) => updateField('message', e.target.value)}
                     placeholder={formType === 'business' ? 'Briefly describe what you need help with...' : 'Tell us about your background and what kind of work you are looking for...'}
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? 'contact-message-error' : undefined}
                     className={ic('message')}
                   />
-                  {errors.message && <p className="text-xs text-red-500 mt-1">{errors.message}</p>}
+                  {errors.message && <p id="contact-message-error" className="text-xs text-red-600 mt-1">{errors.message}</p>}
                 </div>
 
                 {submitError && (
@@ -260,11 +314,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className={`w-full py-3 sm:py-3.5 rounded-lg font-semibold text-sm flex items-center justify-center space-x-2 transition-all ${
-                    formType === 'business' ? 'bg-brand-navy hover:bg-brand-navy/90 text-white' : 'bg-brand-gold hover:bg-vwGold-hover text-white'
-                  } disabled:opacity-60`}
+                  className={`w-full py-3 sm:py-3.5 rounded-lg font-bold text-sm flex items-center justify-center space-x-2 transition-all ${
+                    formType === 'business' ? 'bg-brand-navy hover:bg-brand-navy/90 text-white' : 'bg-brand-gold hover:bg-vwGold-light text-brand-navy'
+                  } disabled:opacity-60 disabled:cursor-not-allowed`}
                 >
-                  {isSubmitting ? <span>Sending...</span> : (
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
                     <>
                       <span>{formType === 'business' ? 'Submit Business Enquiry' : 'Join Our Network'}</span>
                       <Send className="w-4 h-4" />

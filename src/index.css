@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -46,14 +44,24 @@
   /* Selection */
   ::selection {
     background: #D9A62E;
-    color: #FFFFFF;
+    color: #172D55;
+  }
+
+  /* Accessible keyboard focus fallback */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #D9A62E;
+    outline-offset: 2px;
   }
 }
 
 @layer utilities {
   /* Section spacing */
   .section-padding {
-    @apply py-8 sm:py-10 lg:py-12;
+    @apply py-12 sm:py-16 lg:py-20;
   }
 
   /* Section container */
@@ -95,19 +103,19 @@
     @apply text-brand-muted;
   }
 
-  /* Gold button */
+  /* Gold button — high-contrast navy text on gold for WCAG AAA */
   .btn-gold {
-    @apply inline-flex items-center justify-center px-5 sm:px-6 py-3 bg-brand-gold text-white font-semibold rounded-lg shadow-btn hover:bg-vwGold-hover transition-all duration-200 text-sm whitespace-nowrap;
+    @apply inline-flex items-center justify-center px-5 sm:px-6 py-3 bg-brand-gold text-brand-navy font-bold rounded-lg shadow-btn hover:bg-vwGold-light active:scale-[0.99] transition-all duration-200 text-sm whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2;
   }
 
   /* Navy ghost button */
   .btn-navy-ghost {
-    @apply inline-flex items-center justify-center px-5 sm:px-6 py-3 border border-brand-navy text-brand-navy font-semibold rounded-lg hover:bg-brand-navy hover:text-white transition-all duration-200 text-sm whitespace-nowrap;
+    @apply inline-flex items-center justify-center px-5 sm:px-6 py-3 border border-brand-navy text-brand-navy font-semibold rounded-lg hover:bg-brand-navy hover:text-white active:scale-[0.99] transition-all duration-200 text-sm whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2;
   }
 
   /* Link button */
   .btn-link {
-    @apply inline-flex items-center space-x-1.5 text-brand-navy font-semibold text-sm hover:text-brand-gold transition-colors;
+    @apply inline-flex items-center space-x-1.5 text-brand-navy font-semibold text-sm hover:text-brand-goldText transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 rounded;
   }
 
   /* No horizontal scroll */
@@ -158,6 +166,17 @@ input, textarea, select {
   will-change: transform;
 }
 
-.reviews-marquee-wrapper:hover .reviews-marquee-track {
+.reviews-marquee-wrapper:hover .reviews-marquee-track,
+.reviews-marquee-wrapper:focus-within .reviews-marquee-track,
+.reviews-marquee-paused .reviews-marquee-track {
   animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-marquee-track {
+    animation: none;
+  }
+  .animate-fadeIn {
+    animation: none;
+  }
 }

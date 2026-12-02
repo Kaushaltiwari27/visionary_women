@@ -85,10 +85,12 @@ export const GallerySection: React.FC = () => {
         {/* Gallery Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
           {currentList.map((photo, idx) => (
-            <div
+            <button
               key={photo.src}
+              type="button"
               onClick={() => setSelectedPhotoIndex(idx)}
-              className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-brand-border cursor-pointer shadow-card hover:shadow-card-hover transition-all duration-300"
+              aria-label={`View photo: ${photo.title || 'Visionary Women event'}`}
+              className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-brand-border cursor-pointer shadow-card hover:shadow-card-hover transition-all duration-300 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2"
             >
               <img
                 src={photo.src}
@@ -106,12 +108,12 @@ export const GallerySection: React.FC = () => {
               {/* Category tag */}
               {photo.category && (
                 <div className="absolute bottom-2 left-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <span className="text-[10px] font-semibold text-white bg-brand-navy/70 px-2 py-0.5 rounded-full capitalize backdrop-blur-sm">
+                  <span className="text-[10px] font-semibold text-white bg-brand-navy/80 px-2 py-0.5 rounded-full capitalize backdrop-blur-sm">
                     {photo.category}
                   </span>
                 </div>
               )}
-            </div>
+            </button>
           ))}
         </div>
 
@@ -138,23 +140,35 @@ export const GallerySection: React.FC = () => {
       </div>
 
       {/* Lightbox */}
-      {selectedPhoto && (
+      {selectedPhoto && selectedPhotoIndex !== null && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Photo lightbox"
           className="fixed inset-0 z-50 bg-brand-text/90 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn"
           onClick={() => setSelectedPhotoIndex(null)}
         >
+          {/* Counter */}
+          <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-lg bg-black/55 text-white text-xs font-medium">
+            {selectedPhotoIndex + 1} / {filteredPhotos.length}
+          </div>
+
           {/* Close */}
           <button
+            type="button"
             onClick={() => setSelectedPhotoIndex(null)}
-            className="absolute top-4 right-4 z-10 p-2 rounded-lg bg-black/50 hover:bg-black/70 text-white transition-colors"
+            aria-label="Close lightbox"
+            className="absolute top-4 right-4 z-10 p-2 rounded-lg bg-black/55 hover:bg-black/75 text-white transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
 
           {/* Prev */}
           <button
+            type="button"
             onClick={handlePrev}
-            className="absolute left-3 sm:left-4 z-10 p-2.5 rounded-lg bg-black/50 hover:bg-black/70 text-white transition-colors"
+            aria-label="Previous photo"
+            className="absolute left-3 sm:left-4 z-10 p-2.5 rounded-lg bg-black/55 hover:bg-black/75 text-white transition-colors"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -163,22 +177,24 @@ export const GallerySection: React.FC = () => {
           <div className="max-w-4xl max-h-[85vh] overflow-hidden rounded-xl shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <img
               src={selectedPhoto.src}
-              alt={selectedPhoto.title || ''}
+              alt={selectedPhoto.title || 'Visionary Women event photo'}
               className="max-w-full max-h-[85vh] object-contain"
             />
           </div>
 
           {/* Next */}
           <button
+            type="button"
             onClick={handleNext}
-            className="absolute right-3 sm:right-4 z-10 p-2.5 rounded-lg bg-black/50 hover:bg-black/70 text-white transition-colors"
+            aria-label="Next photo"
+            className="absolute right-3 sm:right-4 z-10 p-2.5 rounded-lg bg-black/55 hover:bg-black/75 text-white transition-colors"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
 
           {/* Caption */}
           {selectedPhoto.caption && (
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/60 backdrop-blur-sm text-white text-xs px-4 py-2 rounded-lg">
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/65 backdrop-blur-sm text-white text-xs px-4 py-2 rounded-lg">
               {selectedPhoto.caption}
             </div>
           )}

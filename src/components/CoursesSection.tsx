@@ -188,9 +188,15 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
         </div>
 
         {/* Clean Segmented Filter Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6 border-b border-brand-border">
+        <div
+          role="tablist"
+          aria-label="Course tracks"
+          className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6 border-b border-brand-border"
+        >
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTrack === 'all'}
             onClick={() => {
               setActiveTrack('all');
               setExpandedId(null);
@@ -207,6 +213,8 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
             <button
               key={group.id}
               type="button"
+              role="tab"
+              aria-selected={activeTrack === group.id}
               onClick={() => {
                 setActiveTrack(group.id);
                 setExpandedId(null);
@@ -242,7 +250,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
                   type="button"
                   onClick={() => toggleCourse(course.id)}
                   aria-expanded={isOpen}
-                  className="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-3 sm:gap-5 text-left cursor-pointer group focus:outline-none"
+                  className="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-3 sm:gap-5 text-left cursor-pointer group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-inset"
                 >
                   {/* Left: Course Icon + Title + Quick Meta */}
                   <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
@@ -251,7 +259,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
                       <div className="flex flex-wrap items-center gap-2">
                         <h3
                           className={`text-sm sm:text-base font-semibold leading-snug transition-colors duration-200 ${
-                            isOpen ? 'text-brand-gold' : 'text-brand-navy group-hover:text-brand-gold'
+                            isOpen ? 'text-brand-goldText' : 'text-brand-navy group-hover:text-brand-goldText'
                           }`}
                         >
                           {course.title}
@@ -310,7 +318,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
                     <span
                       className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-200 ${
                         isOpen
-                          ? 'bg-brand-gold text-white'
+                          ? 'bg-brand-gold text-brand-navy'
                           : 'bg-brand-bgAlt text-brand-navy group-hover:bg-brand-navy group-hover:text-white'
                       }`}
                     >

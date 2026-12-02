@@ -13,6 +13,7 @@ export const BrandIntro: React.FC<BrandIntroProps> = ({ onOpenContact }) => {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
       gsap.fromTo('.about-heading', { y: 40, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.about-heading', start: 'top 85%' } });
@@ -25,7 +26,7 @@ export const BrandIntro: React.FC<BrandIntroProps> = ({ onOpenContact }) => {
   }, []);
 
   return (
-    <section ref={sectionRef} id="about" className="section-padding bg-brand-bgAlt scroll-mt-20">
+    <section ref={sectionRef} id="about" className="section-padding bg-brand-bgAlt scroll-mt-20 border-t border-brand-border">
       <div className="section-container">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 xl:gap-16 items-start">
 

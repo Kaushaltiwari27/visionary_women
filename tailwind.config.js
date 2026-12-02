@@ -11,6 +11,8 @@ export default {
         brand: {
           navy: '#172D55',
           gold: '#D9A62E',
+          goldText: '#9A6B0C',
+          goldDisplay: '#B38216',
           text: '#172033',
           muted: '#5F6673',
           bg: '#FFFFFF',

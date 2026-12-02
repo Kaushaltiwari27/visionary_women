@@ -21,6 +21,7 @@ export const WomenEmpowerment: React.FC<WomenEmpowermentProps> = ({ onOpenContac
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
       gsap.fromTo('.emp-heading', { y: 30, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.emp-heading', start: 'top 85%' } });
@@ -33,7 +34,7 @@ export const WomenEmpowerment: React.FC<WomenEmpowermentProps> = ({ onOpenContac
   }, []);
 
   return (
-    <section ref={sectionRef} id="empowerment" className="section-padding bg-brand-bgAlt scroll-mt-20">
+    <section ref={sectionRef} id="empowerment" className="section-padding bg-brand-bgAlt scroll-mt-20 border-t border-brand-border">
       <div className="section-container">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 xl:gap-16 items-center">
 
@@ -65,7 +66,7 @@ export const WomenEmpowerment: React.FC<WomenEmpowermentProps> = ({ onOpenContac
                   className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
                   onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                 />
-                <div className="absolute inset-0 bg-brand-navy/60 flex items-end p-2 sm:p-3">
+                <div className="absolute inset-0 bg-brand-navy/75 flex items-end p-2.5 sm:p-3.5">
                   <span className="text-white text-xs font-semibold italic leading-snug">
                     "We Rise by Lifting Others"
                   </span>

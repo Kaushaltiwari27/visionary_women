@@ -9,6 +9,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('');
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -16,10 +17,41 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
+  // Track active section for desktop nav highlight
+  useEffect(() => {
+    const sectionIds = ['about', 'services', 'courses', 'empowerment', 'team', 'reviews'];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px' }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  // Lock body scroll & handle Escape when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    if (!mobileMenuOpen) return () => { document.body.style.overflow = ''; };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [mobileMenuOpen]);
 
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
@@ -44,10 +76,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-t-[3px] border-t-brand-gold ${
           isScrolled
             ? 'bg-white shadow-[0_1px_12px_rgba(23,32,51,0.08)] border-b border-brand-border'
-            : 'bg-white/95 backdrop-blur-sm'
+            : 'bg-white/95 backdrop-blur-sm border-b border-transparent'
         }`}
       >
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -76,19 +108,26 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
 
             {/* Desktop Nav Links */}
             <div className="hidden lg:flex items-center space-x-0.5 xl:space-x-1">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.id ? `#${link.id}` : '/'}
-                  onClick={(e) => link.id
-                    ? scrollToSection(e, link.id)
-                    : (e.preventDefault(), window.scrollTo({ top: 0, behavior: 'smooth' }))
-                  }
-                  className="px-2.5 xl:px-3.5 py-2 text-[13px] xl:text-sm font-medium text-brand-muted hover:text-brand-navy transition-colors rounded-lg hover:bg-brand-bgAlt whitespace-nowrap"
-                >
-                  {link.name}
-                </a>
-              ))}
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <a
+                    key={link.name}
+                    href={link.id ? `#${link.id}` : '/'}
+                    onClick={(e) => link.id
+                      ? scrollToSection(e, link.id)
+                      : (e.preventDefault(), window.scrollTo({ top: 0, behavior: 'smooth' }))
+                    }
+                    className={`px-2.5 xl:px-3.5 py-2 text-[13px] xl:text-sm font-medium transition-colors rounded-lg whitespace-nowrap ${
+                      isActive
+                        ? 'text-brand-navy bg-brand-bgAlt font-semibold'
+                        : 'text-brand-muted hover:text-brand-navy hover:bg-brand-bgAlt'
+                    }`}
+                  >
+                    {link.name}
+                  </a>
+                );
+              })}
             </div>
 
             {/* Desktop CTA */}
@@ -119,9 +158,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                 <Phone className="w-4 h-4" />
               </a>
               <button
+                type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="p-2 rounded-lg text-brand-text hover:bg-brand-bgAlt transition-colors"
-                aria-label="Toggle menu"
+                aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-menu"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
@@ -132,7 +174,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
 
       {/* Mobile Menu — full overlay */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-40 bg-white flex flex-col animate-fadeIn pt-16">
+        <div
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+          className="lg:hidden fixed inset-0 z-40 bg-white flex flex-col animate-fadeIn pt-16"
+        >
           <div className="flex-1 overflow-y-auto px-4 py-6 space-y-1">
             {navLinks.map((link) => (
               <a

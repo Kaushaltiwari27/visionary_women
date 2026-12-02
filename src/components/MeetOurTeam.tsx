@@ -86,7 +86,7 @@ export const MeetOurTeam: React.FC = () => {
           type="button"
           onClick={() => toggleMember(member.id)}
           aria-expanded={isOpen}
-          className="w-full p-4 sm:p-5 lg:p-6 flex items-center justify-between gap-4 text-left cursor-pointer group focus:outline-none"
+          className="w-full p-4 sm:p-5 lg:p-6 flex items-center justify-between gap-4 text-left cursor-pointer group rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-inset"
         >
           <div className="flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-5 min-w-0 flex-1 text-center sm:text-left">
             {member.image ? (
@@ -105,7 +105,7 @@ export const MeetOurTeam: React.FC = () => {
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                 <h3
                   className={`text-base sm:text-lg font-bold leading-snug transition-colors ${
-                    isOpen ? 'text-brand-gold' : 'text-brand-navy group-hover:text-brand-gold'
+                    isOpen ? 'text-brand-goldText' : 'text-brand-navy group-hover:text-brand-goldText'
                   }`}
                 >
                   {member.name}
@@ -133,7 +133,7 @@ export const MeetOurTeam: React.FC = () => {
           <span
             className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-200 self-start sm:self-center ${
               isOpen
-                ? 'bg-brand-gold text-white'
+                ? 'bg-brand-gold text-brand-navy'
                 : 'bg-brand-bgAlt text-brand-navy group-hover:bg-brand-navy group-hover:text-white'
             }`}
           >
@@ -208,7 +208,7 @@ export const MeetOurTeam: React.FC = () => {
                   href={member.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-lg bg-brand-navy text-white text-xs font-semibold hover:bg-brand-gold transition-colors"
+                  className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-lg bg-brand-navy text-white text-xs font-semibold hover:bg-brand-gold hover:text-brand-navy transition-colors"
                 >
                   <Linkedin className="w-3.5 h-3.5" />
                   <span>LinkedIn Profile</span>

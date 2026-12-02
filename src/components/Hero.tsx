@@ -10,6 +10,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
   const heroRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
       tl.fromTo('.hero-label', { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 })
@@ -24,21 +25,18 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
   return (
     <section
       ref={heroRef}
-      className="relative pt-24 pb-8 sm:pt-28 sm:pb-10 lg:pt-32 lg:pb-12 bg-white overflow-hidden flex items-center"
+      className="relative pt-24 pb-12 sm:pt-28 sm:pb-14 lg:pt-32 lg:pb-16 bg-white overflow-hidden flex items-center"
     >
-      {/* Gold top accent */}
-      <div className="absolute top-0 left-0 right-0 h-[3px] bg-brand-gold opacity-80" />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-6 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
 
           {/* Left: Text */}
           <div className="lg:col-span-6 space-y-5 sm:space-y-6 text-center lg:text-left order-1">
 
             {/* Label */}
-            <div className="hero-label inline-flex items-center justify-center lg:justify-start space-x-2 w-full">
+            <div className="hero-label inline-flex items-center justify-center lg:justify-start space-x-2.5">
               <span className="w-6 sm:w-8 h-[2px] bg-brand-gold flex-shrink-0" />
-              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] text-brand-muted text-center lg:text-left">
+              <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] text-brand-muted">
                 Women-Led Professional Services · Surat &amp; Pune
               </span>
             </div>
@@ -46,7 +44,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
             {/* Headline */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold text-brand-navy leading-[1.1] tracking-tight">
               <span className="hero-line block">Professional Services.</span>
-              <span className="hero-line block text-brand-gold">Built Around</span>
+              <span className="hero-line block text-brand-goldDisplay">Built Around</span>
               <span className="hero-line block">People.</span>
             </h1>
 

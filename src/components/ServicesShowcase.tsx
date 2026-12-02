@@ -38,6 +38,7 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({ onOpenContac
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '.service-row',
@@ -59,7 +60,7 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({ onOpenContac
     <section
       ref={sectionRef}
       id="services"
-      className="section-padding bg-brand-bgAlt scroll-mt-20"
+      className="section-padding bg-brand-bgAlt scroll-mt-20 border-t border-brand-border"
     >
       <div className="section-container">
 
@@ -102,7 +103,7 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({ onOpenContac
                   type="button"
                   onClick={() => toggleService(service.id)}
                   aria-expanded={isOpen}
-                  className="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none"
+                  className="group w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-inset"
                 >
                   <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
                     <div
@@ -116,7 +117,7 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({ onOpenContac
                     </div>
                     <h3
                       className={`text-sm sm:text-base font-semibold leading-snug transition-colors duration-200 ${
-                        isOpen ? 'text-brand-gold' : 'text-brand-navy'
+                        isOpen ? 'text-brand-goldText' : 'text-brand-navy group-hover:text-brand-goldText'
                       }`}
                     >
                       {service.title}
@@ -126,7 +127,7 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({ onOpenContac
                   <span
                     className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-200 ${
                       isOpen
-                        ? 'bg-brand-gold text-white'
+                        ? 'bg-brand-gold text-brand-navy'
                         : 'bg-brand-bgAlt text-brand-navy group-hover:bg-brand-navy group-hover:text-white'
                     }`}
                   >

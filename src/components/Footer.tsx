@@ -38,17 +38,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
                 <div className="font-bold text-white tracking-wide text-sm flex items-start">
                   VISIONARY WOMEN<sup className="text-[9px] font-bold text-brand-gold ml-0.5 leading-none">™</sup>
                 </div>
-                <div className="text-xs text-white/50 mt-0.5 font-medium">Professional Services</div>
+                <div className="text-xs text-white/75 mt-0.5 font-medium">Professional Services</div>
               </div>
             </div>
 
-            <p className="text-sm text-white/60 leading-relaxed">
+            <p className="text-sm text-white/80 leading-relaxed">
               A women-led professional services firm providing accounting, taxation, compliance,
               and financial advisory services to businesses, while creating flexible opportunities
               for qualified women professionals.
             </p>
 
-            <div className="text-xs text-white/40 italic font-medium">
+            <div className="text-xs text-white/70 italic font-medium">
               "{BRAND_INFO.tagline}"
             </div>
 
@@ -73,7 +73,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
                     rel="noopener noreferrer"
                     title={`${item.label}: ${item.description}`}
                     aria-label={item.label}
-                    className="inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-brand-gold text-white/80 hover:text-white text-xs font-medium transition-all"
+                    className="inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-brand-gold text-white/90 hover:text-brand-navy text-xs font-medium transition-all"
                   >
                     <Icon className="w-3.5 h-3.5 flex-shrink-0" />
                     <span>{item.label}</span>
@@ -86,19 +86,19 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
             <div className="space-y-2 pt-1">
               <a
                 href={`tel:${BRAND_INFO.phone}`}
-                className="flex items-center space-x-2 text-xs text-white/60 hover:text-brand-gold transition-colors"
+                className="flex items-center space-x-2 text-xs text-white/80 hover:text-brand-gold transition-colors"
               >
                 <Phone className="w-3.5 h-3.5" />
                 <span>{BRAND_INFO.phone}</span>
               </a>
               <a
                 href={`mailto:${BRAND_INFO.email}`}
-                className="flex items-center space-x-2 text-xs text-white/60 hover:text-brand-gold transition-colors"
+                className="flex items-center space-x-2 text-xs text-white/80 hover:text-brand-gold transition-colors"
               >
                 <Mail className="w-3.5 h-3.5" />
                 <span>{BRAND_INFO.email}</span>
               </a>
-              <div className="flex items-start space-x-2 text-xs text-white/60">
+              <div className="flex items-start space-x-2 text-xs text-white/75">
                 <MapPin className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />
                 <span>Surat | Pune · {BRAND_INFO.address}</span>
               </div>
@@ -107,7 +107,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
 
           {/* Quick Links */}
           <div className="lg:col-span-2 space-y-4">
-            <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-white/40">
+            <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-white/70">
               Quick Links
             </h4>
             <ul className="space-y-2.5 text-sm">
@@ -124,7 +124,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
                 <li key={link.label}>
                   <button
                     onClick={() => link.id ? scrollTo(link.id) : scrollToTop()}
-                    className="text-white/60 hover:text-white transition-colors text-left text-sm"
+                    className="text-white/80 hover:text-white transition-colors text-left text-sm"
                   >
                     {link.label}
                   </button>
@@ -135,7 +135,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
 
           {/* Services */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-white/40">
+            <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-white/70">
               Services
             </h4>
             <ul className="space-y-2.5 text-sm">
@@ -143,7 +143,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
                 <li key={s.id}>
                   <button
                     onClick={() => scrollTo('services')}
-                    className="text-white/60 hover:text-white transition-colors text-left"
+                    className="text-white/80 hover:text-white transition-colors text-left"
                   >
                     {s.category}
                   </button>
@@ -154,7 +154,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
 
           {/* Community & Programs */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-white/40">
+            <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-white/70">
               Programs & Community
             </h4>
             <ul className="space-y-2.5 text-xs">
@@ -164,7 +164,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center space-x-1.5 text-white/65 hover:text-brand-gold transition-colors"
+                    className="inline-flex items-center space-x-1.5 text-white/80 hover:text-brand-gold transition-colors"
                   >
                     <ExternalLink className="w-3 h-3 flex-shrink-0" />
                     <span>{link.label}</span>
@@ -175,13 +175,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
             <div className="pt-2 space-y-2">
               <button
                 onClick={() => onOpenContact?.('business')}
-                className="w-full py-2.5 px-4 rounded-lg bg-brand-gold hover:bg-vwGold-hover text-white text-xs font-semibold transition-colors text-center"
+                className="w-full py-2.5 px-4 rounded-lg bg-brand-gold hover:bg-vwGold-light text-brand-navy text-xs font-bold transition-colors text-center"
               >
                 Business Enquiry
               </button>
               <button
                 onClick={() => onOpenContact?.('professional')}
-                className="w-full py-2.5 px-4 rounded-lg border border-white/20 hover:border-white/40 text-white/70 hover:text-white text-xs font-semibold transition-all text-center"
+                className="w-full py-2.5 px-4 rounded-lg border border-white/30 hover:border-white/60 text-white/85 hover:text-white text-xs font-semibold transition-all text-center"
               >
                 Join Our Network
               </button>
@@ -191,7 +191,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
             <span>© {new Date().getFullYear()} Visionary Women™. All rights reserved.</span>
             <span className="hidden sm:inline">·</span>
@@ -199,7 +199,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
           </div>
           <button
             onClick={scrollToTop}
-            className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white/60 hover:text-white transition-all flex items-center space-x-1.5 text-xs"
+            className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white/80 hover:text-white transition-all flex items-center space-x-1.5 text-xs"
             title="Back to top"
           >
             <ArrowUp className="w-3.5 h-3.5" />

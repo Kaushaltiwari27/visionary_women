@@ -9,6 +9,7 @@ export const VisionMission: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '.vm-card',
@@ -35,7 +36,7 @@ export const VisionMission: React.FC = () => {
     <section
       ref={sectionRef}
       id="vision"
-      className="section-padding bg-white scroll-mt-20"
+      className="section-padding bg-white scroll-mt-20 border-t border-brand-border"
     >
       <div className="section-container">
 

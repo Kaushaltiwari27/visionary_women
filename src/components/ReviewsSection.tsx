@@ -1,5 +1,5 @@
-import React from 'react';
-import { Star, ExternalLink, Quote } from 'lucide-react';
+import React, { useState } from 'react';
+import { Star, ExternalLink, Quote, Pause, Play } from 'lucide-react';
 import { GOOGLE_REVIEWS, GOOGLE_REVIEWS_META, GoogleReview } from '../data/reviews';
 
 const getInitials = (name: string) =>
@@ -86,11 +86,12 @@ const ReviewMarqueeCard: React.FC<{ review: GoogleReview }> = ({ review }) => (
 );
 
 export const ReviewsSection: React.FC = () => {
+  const [isPaused, setIsPaused] = useState(false);
   // Duplicate array once for seamless infinite horizontal loop
   const marqueeItems = [...GOOGLE_REVIEWS, ...GOOGLE_REVIEWS];
 
   return (
-    <section id="reviews" className="section-padding bg-white scroll-mt-20 border-t border-brand-border/60 overflow-hidden">
+    <section id="reviews" className="section-padding bg-white scroll-mt-20 border-t border-brand-border overflow-hidden">
       <div className="section-container">
         {/* Header + Google Summary */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
@@ -139,7 +140,7 @@ export const ReviewsSection: React.FC = () => {
       </div>
 
       {/* Single-Line Continuous Horizontal Marquee */}
-      <div className="relative reviews-marquee-wrapper py-2">
+      <div className={`relative reviews-marquee-wrapper py-2 ${isPaused ? 'reviews-marquee-paused' : ''}`}>
         {/* Left & Right Edge Fades */}
         <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-24 bg-gradient-to-r from-white to-transparent z-10" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-24 bg-gradient-to-l from-white to-transparent z-10" />
@@ -151,8 +152,8 @@ export const ReviewsSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Subtle Bottom Action */}
-      <div className="section-container mt-8 text-center">
+      {/* Subtle Bottom Action & Marquee Pause Control */}
+      <div className="section-container mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
         <a
           href={GOOGLE_REVIEWS_META.googleUrl}
           target="_blank"
@@ -162,6 +163,16 @@ export const ReviewsSection: React.FC = () => {
           <span>Read all {GOOGLE_REVIEWS_META.totalReviews} reviews on Google</span>
           <ExternalLink className="w-4 h-4" />
         </a>
+        <span className="hidden sm:inline text-brand-border">·</span>
+        <button
+          type="button"
+          onClick={() => setIsPaused((p) => !p)}
+          aria-pressed={isPaused}
+          className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-brand-border text-xs font-medium text-brand-muted hover:text-brand-navy hover:border-brand-navy transition-colors"
+        >
+          {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+          <span>{isPaused ? 'Resume Reviews' : 'Pause Reviews'}</span>
+        </button>
       </div>
     </section>
   );
