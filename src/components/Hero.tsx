@@ -87,7 +87,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
 
           {/* Right: Seamless Hero Video */}
           <div className="hero-image lg:col-span-6 flex justify-center items-center order-2">
-            <div className="relative w-full max-w-[340px] sm:max-w-[440px] md:max-w-[500px] lg:max-w-[540px] xl:max-w-[580px] aspect-square overflow-hidden mx-auto">
+            <div className="relative w-full max-w-[300px] sm:max-w-[380px] md:max-w-[420px] lg:max-w-[430px] xl:max-w-[460px] aspect-square overflow-hidden mx-auto">
               <video
                 src="/assets/hero-showcase.mp4"
                 autoPlay
@@ -96,7 +96,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
                 playsInline
                 preload="auto"
                 aria-label="Visionary Women showcase video"
-                className="w-full h-full object-cover object-[50%_63%] scale-[1.25] mix-blend-multiply"
+                className="w-full h-full object-cover object-[50%_62%] mix-blend-multiply"
               />
             </div>
           </div>
