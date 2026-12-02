@@ -92,8 +92,11 @@ export const MeetOurTeam: React.FC = () => {
             {member.image ? (
               <img
                 src={member.image}
-                alt={member.name}
+                alt={`${member.name}, ${member.role} at Visionary Women (${member.location})`}
+                width={128}
+                height={128}
                 loading="lazy"
+                decoding="async"
                 className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-2xl object-cover object-top flex-shrink-0 border-2 border-brand-gold/40 bg-brand-bgAlt shadow-sm"
               />
             ) : (
@@ -209,7 +212,7 @@ export const MeetOurTeam: React.FC = () => {
                   href={member.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center space-x-1.5 min-h-[44px] px-4 py-2.5 rounded-lg bg-brand-navy text-white text-xs font-semibold hover:bg-brand-gold hover:text-brand-navy transition-colors"
+                  className="inline-flex items-center space-x-1.5 min-h-[48px] px-4 py-2.5 rounded-lg bg-brand-navy text-white text-xs font-semibold hover:bg-brand-gold hover:text-brand-navy transition-colors"
                 >
                   <Linkedin className="w-3.5 h-3.5" />
                   <span>LinkedIn Profile</span>

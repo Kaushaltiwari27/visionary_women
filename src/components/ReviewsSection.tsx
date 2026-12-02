@@ -168,7 +168,7 @@ export const ReviewsSection: React.FC = () => {
           type="button"
           onClick={() => setIsPaused((p) => !p)}
           aria-pressed={isPaused}
-          className="inline-flex items-center space-x-1.5 min-h-[44px] px-4 py-2 rounded-lg border border-brand-border text-xs font-medium text-brand-muted hover:text-brand-navy hover:border-brand-navy transition-colors"
+          className="inline-flex items-center space-x-1.5 min-h-[48px] px-4 py-2 rounded-lg border border-brand-border text-xs font-medium text-brand-muted hover:text-brand-navy hover:border-brand-navy transition-colors"
         >
           {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
           <span>{isPaused ? 'Resume Reviews' : 'Pause Reviews'}</span>

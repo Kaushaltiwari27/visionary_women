@@ -59,7 +59,7 @@ export const GallerySection: React.FC = () => {
             <button
               type="button"
               onClick={() => { setActiveCategory('all'); setVisibleCount(8); }}
-              className={`min-h-[44px] px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap border ${
+              className={`min-h-[48px] px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap border ${
                 activeCategory === 'all'
                   ? 'bg-brand-navy text-white border-brand-navy'
                   : 'border-brand-border text-brand-muted hover:border-brand-navy hover:text-brand-navy bg-white'
@@ -72,7 +72,7 @@ export const GallerySection: React.FC = () => {
                 type="button"
                 key={cat}
                 onClick={() => { setActiveCategory(cat); setVisibleCount(8); }}
-                className={`min-h-[44px] px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap border capitalize ${
+                className={`min-h-[48px] px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap border capitalize ${
                   activeCategory === cat
                     ? 'bg-brand-navy text-white border-brand-navy'
                     : 'border-brand-border text-brand-muted hover:border-brand-navy hover:text-brand-navy bg-white'
@@ -96,9 +96,12 @@ export const GallerySection: React.FC = () => {
             >
               <img
                 src={photo.src}
-                alt={photo.title || 'Visionary Women event'}
+                alt={`${photo.title || 'Visionary Women event'} — ${photo.location}`}
+                width={400}
+                height={300}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
+                decoding="async"
                 onError={(e) => {
                   (e.target as HTMLImageElement).style.display = 'none';
                 }}
@@ -160,7 +163,7 @@ export const GallerySection: React.FC = () => {
             type="button"
             onClick={() => setSelectedPhotoIndex(null)}
             aria-label="Close lightbox"
-            className="absolute top-4 right-4 z-10 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-black/55 hover:bg-black/75 text-white transition-colors"
+            className="absolute top-4 right-4 z-10 min-w-[48px] min-h-[48px] flex items-center justify-center rounded-lg bg-black/55 hover:bg-black/75 text-white transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -170,7 +173,7 @@ export const GallerySection: React.FC = () => {
             type="button"
             onClick={handlePrev}
             aria-label="Previous photo"
-            className="absolute left-3 sm:left-4 z-10 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-black/55 hover:bg-black/75 text-white transition-colors"
+            className="absolute left-3 sm:left-4 z-10 min-w-[48px] min-h-[48px] flex items-center justify-center rounded-lg bg-black/55 hover:bg-black/75 text-white transition-colors"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -179,7 +182,9 @@ export const GallerySection: React.FC = () => {
           <div className="max-w-4xl max-h-[85vh] overflow-hidden rounded-xl shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <img
               src={selectedPhoto.src}
-              alt={selectedPhoto.title || 'Visionary Women event photo'}
+              alt={`${selectedPhoto.title || 'Visionary Women event photo'} — ${selectedPhoto.location}`}
+              width={1200}
+              height={900}
               className="max-w-full max-h-[85vh] object-contain"
             />
           </div>
@@ -189,7 +194,7 @@ export const GallerySection: React.FC = () => {
             type="button"
             onClick={handleNext}
             aria-label="Next photo"
-            className="absolute right-3 sm:right-4 z-10 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-black/55 hover:bg-black/75 text-white transition-colors"
+            className="absolute right-3 sm:right-4 z-10 min-w-[48px] min-h-[48px] flex items-center justify-center rounded-lg bg-black/55 hover:bg-black/75 text-white transition-colors"
           >
             <ChevronRight className="w-5 h-5" />
           </button>

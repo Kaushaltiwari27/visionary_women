@@ -201,7 +201,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
               setActiveTrack('all');
               setExpandedId(null);
             }}
-            className={`min-h-[44px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+            className={`min-h-[48px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
               activeTrack === 'all'
                 ? 'bg-brand-navy text-white shadow-sm'
                 : 'text-brand-muted hover:text-brand-navy hover:bg-brand-bgAlt'
@@ -219,7 +219,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
                 setActiveTrack(group.id);
                 setExpandedId(null);
               }}
-              className={`min-h-[44px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+              className={`min-h-[48px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
                 activeTrack === group.id
                   ? 'bg-brand-navy text-white shadow-sm'
                   : 'text-brand-muted hover:text-brand-navy hover:bg-brand-bgAlt'
@@ -387,7 +387,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
                       <a
                         href={course.pdfUrl}
                         download={course.pdfFileName}
-                        className="inline-flex items-center justify-center space-x-2 min-h-[44px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-brand-border bg-white text-brand-navy hover:border-brand-navy hover:bg-brand-bgAlt transition-colors w-full sm:w-auto"
+                        className="inline-flex items-center justify-center space-x-2 min-h-[48px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-brand-border bg-white text-brand-navy hover:border-brand-navy hover:bg-brand-bgAlt transition-colors w-full sm:w-auto"
                       >
                         <Download className="w-4 h-4" />
                         <span>Download Outline (PDF)</span>

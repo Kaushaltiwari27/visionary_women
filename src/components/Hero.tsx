@@ -31,7 +31,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
 
           {/* Left: Text */}
-          <div className="lg:col-span-6 space-y-5 sm:space-y-6 text-center lg:text-left order-1">
+          <div className="lg:col-span-6 space-y-5 sm:space-y-6 text-center lg:text-left order-2 lg:order-1">
 
             {/* Label */}
             <div className="hero-label inline-flex items-center justify-center lg:justify-start space-x-2.5">
@@ -49,7 +49,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
             </h1>
 
             {/* Description */}
-            <p className="hero-desc text-sm sm:text-base lg:text-lg text-brand-muted leading-relaxed max-w-xl mx-auto lg:mx-0">
+            <p className="hero-desc text-base lg:text-lg text-brand-muted leading-relaxed max-w-xl mx-auto lg:mx-0">
               Visionary Women provides accounting, taxation, compliance, and financial advisory
               services to businesses, while creating flexible professional opportunities for
               qualified women.
@@ -84,16 +84,18 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
           </div>
 
           {/* Right: Seamless Hero Video */}
-          <div className="hero-image lg:col-span-6 flex justify-center items-center order-2">
+          <div className="hero-image lg:col-span-6 flex justify-center items-center order-1 lg:order-2">
             <div className="relative w-full max-w-[290px] sm:max-w-[350px] md:max-w-[380px] lg:max-w-[400px] xl:max-w-[420px] aspect-[4/5] overflow-hidden mx-auto">
               <video
                 src="/assets/hero-showcase.mp4"
+                width={420}
+                height={525}
                 autoPlay
                 loop
                 muted
                 playsInline
                 preload="metadata"
-                aria-label="Visionary Women showcase video"
+                aria-label="Visionary Women women-led accounting, taxation, and advisory services showcase"
                 className="w-full h-full object-cover object-[50%_62%] mix-blend-multiply"
               />
             </div>

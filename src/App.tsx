@@ -9,6 +9,7 @@ import { WomenEmpowerment } from './components/WomenEmpowerment';
 import { MeetOurTeam } from './components/MeetOurTeam';
 import { GallerySection } from './components/GallerySection';
 import { ReviewsSection } from './components/ReviewsSection';
+import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
@@ -30,7 +31,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-brand-text font-sans antialiased overflow-x-clip pb-16 lg:pb-0">
+    <div className="min-h-screen bg-white text-brand-text font-sans antialiased overflow-x-clip">
       {/* Skip to main content for keyboard/screen-reader users */}
       <a
         href="#main-content"
@@ -70,6 +71,9 @@ export function App() {
 
         {/* Google Reviews */}
         <ReviewsSection />
+
+        {/* FAQ & Comparison (AEO / GEO) */}
+        <FaqSection />
 
         {/* Contact */}
         <ContactSection

@@ -70,7 +70,7 @@ export const BRAND_INFO = {
       "Published Author & Thought Leader on Tax Guru",
       "Pioneer in remote-first women financial empowerment in India"
     ],
-    image: "/assets/founder-crispee-morakhiya.png",
+    image: "/assets/founder-crispee-morakhiya.webp",
     linkedinUrl: "https://www.linkedin.com/in/vw1809/"
   }
 };
@@ -84,7 +84,7 @@ export const CO_FOUNDERS_DATA: CoFounderItem[] = [
     focusArea: "Helping Knowledge Building Online",
     location: "Warwick, UK",
     linkedinUrl: "https://www.linkedin.com/in/itisha-baid-48313961",
-    image: "/assets/cofounder-itisha-baid.jpg",
+    image: "/assets/cofounder-itisha-baid.webp",
     badges: ["Chartered Accountant (ICAI)", "QuickBooks & Xero Certified", "Automation & Excel Trainer"],
     summary:
       "Chartered Accountant, QuickBooks & Xero Certified Advisor, and automation trainer dedicated to empowering finance professionals through structured online knowledge building, offshore accounting, and mentorship.",
@@ -103,7 +103,7 @@ export const CO_FOUNDERS_DATA: CoFounderItem[] = [
     focusArea: "Helping Company Law Compliances",
     location: "Pune, India",
     linkedinUrl: "https://www.linkedin.com/in/meenakshi-sharma-716a66bb/",
-    image: "/assets/cofounder-meenakshi-sharma.jpg",
+    image: "/assets/cofounder-meenakshi-sharma.webp",
     badges: ["Practicing Company Secretary (ACS)", "M.Com & PGDBA", "11+ Years Experience"],
     summary:
       "Practicing Company Secretary with over 11 years of experience leading end-to-end corporate secretarial compliance, governance systems, and regulatory filings for listed and unlisted entities.",

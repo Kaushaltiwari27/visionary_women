@@ -1,4 +1,4 @@
-export interface MemoryPhoto {
+﻿export interface MemoryPhoto {
   id: string;
   src: string;
   title: string;
@@ -10,7 +10,7 @@ export interface MemoryPhoto {
 export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   {
     id: "mem-1",
-    src: "/assets/memories/IMG20250719105458.jpg",
+    src: "/assets/memories/IMG20250719105458.webp",
     title: "Pune Professional Summit & Keynote",
     category: "events",
     location: "Pune Executive Hub",
@@ -18,7 +18,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-2",
-    src: "/assets/memories/IMG20250719151818.jpg",
+    src: "/assets/memories/IMG20250719151818.webp",
     title: "Women Leadership Panel Discussion",
     category: "community",
     location: "Conference Hall",
@@ -26,7 +26,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-3",
-    src: "/assets/memories/MONIKA___SWATI___1_.jpeg",
+    src: "/assets/memories/MONIKA___SWATI___1_.webp",
     title: "Executive Members Spotlight: Monika & Swati",
     category: "team",
     location: "Pune Operations Hub",
@@ -34,7 +34,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-4",
-    src: "/assets/memories/IMG20250719152302.jpg",
+    src: "/assets/memories/IMG20250719152302.webp",
     title: "Strategic Financial Advisory Workshop",
     category: "workshops",
     location: "Seminar Room A",
@@ -42,7 +42,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-5",
-    src: "/assets/memories/IMG20250719152400.jpg",
+    src: "/assets/memories/IMG20250719152400.webp",
     title: "Visionary Women Community Assembly",
     category: "community",
     location: "Pune Chapter",
@@ -50,7 +50,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-6",
-    src: "/assets/memories/IMG20250719152720.jpg",
+    src: "/assets/memories/IMG20250719152720.webp",
     title: "Institutional Collaboration Dialogue",
     category: "events",
     location: "Convention Hall",
@@ -58,7 +58,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-7",
-    src: "/assets/memories/IMG20250719152826.jpg",
+    src: "/assets/memories/IMG20250719152826.webp",
     title: "Career Returnee Mentorship Session",
     category: "workshops",
     location: "Interactive Suite",
@@ -66,7 +66,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-8",
-    src: "/assets/memories/IMG20250719152929.jpg",
+    src: "/assets/memories/IMG20250719152929.webp",
     title: "National Milestone Celebration",
     category: "events",
     location: "Grand Ballroom",
@@ -74,7 +74,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-9",
-    src: "/assets/memories/MONIKA___SWATI___2_.jpeg",
+    src: "/assets/memories/MONIKA___SWATI___2_.webp",
     title: "Professional Fellowship & Co-Leadership",
     category: "team",
     location: "Corporate Suite",
@@ -82,7 +82,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-10",
-    src: "/assets/memories/IMG20250719153200.jpg",
+    src: "/assets/memories/IMG20250719153200.webp",
     title: "Taxation & Regulatory Masterclass",
     category: "workshops",
     location: "Training Center",
@@ -90,7 +90,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-11",
-    src: "/assets/memories/IMG20250719153341.jpg",
+    src: "/assets/memories/IMG20250719153341.webp",
     title: "Peer Networking & Best Practice Exchange",
     category: "community",
     location: "Networking Lounge",
@@ -98,7 +98,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-12",
-    src: "/assets/memories/IMG20250719153527.jpg",
+    src: "/assets/memories/IMG20250719153527.webp",
     title: "Women in Board Leadership Forum",
     category: "events",
     location: "Executive Boardroom",
@@ -106,7 +106,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-13",
-    src: "/assets/memories/IMG20250718135705.jpg",
+    src: "/assets/memories/IMG20250718135705.webp",
     title: "Surat & Pune Joint Delegate Session",
     category: "events",
     location: "Inter-City Summit",
@@ -114,7 +114,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-14",
-    src: "/assets/memories/IMG20250718151556.jpg",
+    src: "/assets/memories/IMG20250718151556.webp",
     title: "Annual Governance Review",
     category: "workshops",
     location: "Pune Auditorium",
@@ -122,7 +122,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-15",
-    src: "/assets/memories/MONIKA___SWATI___3_.jpeg",
+    src: "/assets/memories/MONIKA___SWATI___3_.webp",
     title: "Practice Leads in Focus",
     category: "team",
     location: "Advisory Wing",
@@ -130,7 +130,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-16",
-    src: "/assets/memories/IMG20250720144657.jpg",
+    src: "/assets/memories/IMG20250720144657.webp",
     title: "Closing Plenary & Leadership Address",
     category: "events",
     location: "Main Stage",
@@ -138,7 +138,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-17",
-    src: "/assets/memories/IMG20250720144903.jpg",
+    src: "/assets/memories/IMG20250720144903.webp",
     title: "Fellowship & Recognition Awards",
     category: "community",
     location: "Honors Banquet",
@@ -146,7 +146,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-18",
-    src: "/assets/memories/IMG20250720145038.jpg",
+    src: "/assets/memories/IMG20250720145038.webp",
     title: "Delegates Assembly & Future Horizons",
     category: "community",
     location: "Convention Hall",
@@ -154,7 +154,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-19",
-    src: "/assets/memories/MONIKA___SWATI___4_.jpeg",
+    src: "/assets/memories/MONIKA___SWATI___4_.webp",
     title: "Collaborative Practice Synergy",
     category: "team",
     location: "Client Operations Desk",
@@ -162,7 +162,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-20",
-    src: "/assets/memories/IMG20250720145150.jpg",
+    src: "/assets/memories/IMG20250720145150.webp",
     title: "Community Commemoration & Group Portrait",
     category: "community",
     location: "Convention Pavilion",
@@ -170,7 +170,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-21",
-    src: "/assets/memories/IMG-20250717-WA0073.jpg",
+    src: "/assets/memories/IMG-20250717-WA0073.webp",
     title: "Pre-Summit Strategic Briefing",
     category: "workshops",
     location: "Briefing Suite",
@@ -178,7 +178,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-22",
-    src: "/assets/memories/IMG-20250719-WA0008.jpg",
+    src: "/assets/memories/IMG-20250719-WA0008.webp",
     title: "Interactive Roundtable Dialogue",
     category: "community",
     location: "Discussion Terrace",
@@ -186,7 +186,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-23",
-    src: "/assets/memories/IMG-20250719-WA0157.jpg",
+    src: "/assets/memories/IMG-20250719-WA0157.webp",
     title: "Technical Excellence Workshop",
     category: "workshops",
     location: "Pune Learning Center",
@@ -194,7 +194,7 @@ export const MEMORIES_PHOTOS: MemoryPhoto[] = [
   },
   {
     id: "mem-24",
-    src: "/assets/memories/IMG20250305141415.jpg",
+    src: "/assets/memories/IMG20250305141415.webp",
     title: "Spring Advisory Symposium",
     category: "events",
     location: "Conference Pavilion",

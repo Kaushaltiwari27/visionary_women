@@ -60,7 +60,7 @@ export const SkillBridgePopup: React.FC = () => {
           type="button"
           onClick={() => setIsOpen(false)}
           aria-label="Close discount popup"
-          className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white flex items-center justify-center transition-colors"
+          className="absolute top-3 right-3 min-w-[48px] min-h-[48px] rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white flex items-center justify-center transition-colors"
         >
           <X className="w-4 h-4" />
         </button>

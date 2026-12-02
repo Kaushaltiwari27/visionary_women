@@ -16,7 +16,7 @@ export const WhatsAppButton: React.FC = () => {
       rel="noopener noreferrer"
       onMouseEnter={() => setShowTooltip(true)}
       onMouseLeave={() => setShowTooltip(false)}
-      className="fixed bottom-[76px] right-3.5 sm:bottom-[80px] sm:right-5 lg:bottom-6 lg:right-6 z-40 group min-w-[44px] min-h-[44px]"
+      className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 group min-w-[48px] min-h-[48px]"
       aria-label="Chat on WhatsApp"
     >
       {showTooltip && (

@@ -44,9 +44,12 @@ export const WomenEmpowerment: React.FC<WomenEmpowermentProps> = ({ onOpenContac
               {/* Main photo */}
               <div className="col-span-2 h-44 sm:h-56 md:h-64 rounded-2xl overflow-hidden shadow-card">
                 <img
-                  src="/assets/memories/IMG20250719105458.jpg"
-                  alt="Visionary Women professionals"
+                  src="/assets/memories/IMG20250719105458.webp"
+                  alt="Visionary Women Chartered Accountants and professionals at Pune summit"
+                  width={960}
+                  height={1280}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
                   onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                 />
@@ -54,18 +57,24 @@ export const WomenEmpowerment: React.FC<WomenEmpowermentProps> = ({ onOpenContac
               {/* Secondary photos */}
               <div className="h-28 sm:h-36 md:h-44 rounded-xl overflow-hidden shadow-card">
                 <img
-                  src="/assets/memories/MONIKA___SWATI___1_.jpeg"
-                  alt="Women professionals network"
+                  src="/assets/memories/MONIKA___SWATI___1_.webp"
+                  alt="Visionary Women network members Monika and Swati collaborating on client compliance"
+                  width={960}
+                  height={1280}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
                   onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                 />
               </div>
               <div className="h-28 sm:h-36 md:h-44 rounded-xl overflow-hidden shadow-card relative">
                 <img
-                  src="/assets/memories/IMG20250719151818.jpg"
-                  alt="Women leadership panel"
+                  src="/assets/memories/IMG20250719151818.webp"
+                  alt="Women leadership panel discussing flexible remote finance careers"
+                  width={1280}
+                  height={960}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
                   onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                 />
@@ -107,7 +116,7 @@ export const WomenEmpowerment: React.FC<WomenEmpowermentProps> = ({ onOpenContac
                     <pillar.icon className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <h4 className="text-xs sm:text-sm font-semibold text-brand-navy">{pillar.title}</h4>
+                    <h3 className="text-xs sm:text-sm font-semibold text-brand-navy">{pillar.title}</h3>
                     <p className="text-[11px] sm:text-xs text-brand-muted mt-0.5 leading-relaxed">{pillar.desc}</p>
                   </div>
                 </div>

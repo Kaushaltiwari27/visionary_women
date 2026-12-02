@@ -116,7 +116,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
   };
 
   const ic = (field: string) =>
-    `w-full min-h-[44px] border rounded-lg px-3.5 sm:px-4 py-2.5 text-sm text-brand-text placeholder-brand-muted/50 focus:outline-none focus:ring-2 transition-all bg-white ${
+    `w-full min-h-[48px] border rounded-lg px-3.5 sm:px-4 py-2.5 text-base sm:text-sm text-brand-text placeholder-brand-muted/50 focus:outline-none focus:ring-2 transition-all bg-white ${
       errors[field] ? 'border-red-400 focus:ring-red-200' : 'border-brand-border focus:border-brand-navy focus:ring-brand-navy/10'
     }`;
   const lc = 'block text-xs font-semibold text-brand-text mb-1.5 uppercase tracking-[0.08em]';
@@ -145,7 +145,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
               role="tab"
               aria-selected={formType === 'business'}
               onClick={() => { setFormType('business'); setSubmitError(null); }}
-              className={`min-h-[44px] flex items-center justify-center space-x-1.5 sm:space-x-2 px-3 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex-1 sm:flex-none whitespace-nowrap ${
+              className={`min-h-[48px] flex items-center justify-center space-x-1.5 sm:space-x-2 px-3 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex-1 sm:flex-none whitespace-nowrap ${
                 formType === 'business' ? 'bg-brand-navy text-white shadow-sm' : 'text-brand-muted hover:text-brand-text'
               }`}
             >
@@ -157,7 +157,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
               role="tab"
               aria-selected={formType === 'professional'}
               onClick={() => { setFormType('professional'); setSubmitError(null); }}
-              className={`min-h-[44px] flex items-center justify-center space-x-1.5 sm:space-x-2 px-3 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex-1 sm:flex-none whitespace-nowrap ${
+              className={`min-h-[48px] flex items-center justify-center space-x-1.5 sm:space-x-2 px-3 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex-1 sm:flex-none whitespace-nowrap ${
                 formType === 'professional' ? 'bg-brand-gold text-brand-navy shadow-sm' : 'text-brand-muted hover:text-brand-text'
               }`}
             >
@@ -396,7 +396,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center space-x-1.5 min-h-[44px] px-3.5 py-2 rounded-lg border border-brand-border bg-brand-bgAlt hover:border-brand-navy hover:bg-brand-navy hover:text-white text-brand-navy text-xs font-medium transition-all"
+                      className="inline-flex items-center space-x-1.5 min-h-[48px] px-3.5 py-2 rounded-lg border border-brand-border bg-brand-bgAlt hover:border-brand-navy hover:bg-brand-navy hover:text-white text-brand-navy text-xs font-medium transition-all"
                     >
                       <Icon className="w-3.5 h-3.5 flex-shrink-0" />
                       <span>{item.label}</span>
