@@ -30,10 +30,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
       <div className="absolute top-0 left-0 right-0 h-[3px] bg-brand-gold opacity-80" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 xl:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-8 items-center">
 
           {/* Left: Text */}
-          <div className="space-y-5 sm:space-y-6 text-center lg:text-left order-1">
+          <div className="lg:col-span-6 space-y-5 sm:space-y-6 text-center lg:text-left order-1">
 
             {/* Label */}
             <div className="hero-label inline-flex items-center justify-center lg:justify-start space-x-2 w-full">
@@ -86,8 +86,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
           </div>
 
           {/* Right: Seamless Hero Video */}
-          <div className="hero-image flex justify-center lg:justify-end items-center order-2">
-            <div className="relative w-full max-w-[320px] sm:max-w-[420px] md:max-w-[460px] lg:max-w-[500px] xl:max-w-[540px] mx-auto lg:mx-0">
+          <div className="hero-image lg:col-span-6 flex justify-center items-center order-2">
+            <div className="relative w-full max-w-[300px] sm:max-w-[360px] md:max-w-[400px] lg:max-w-[440px] xl:max-w-[480px] mx-auto">
               <video
                 src="/assets/hero-showcase.mp4"
                 autoPlay
@@ -96,7 +96,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
                 playsInline
                 preload="auto"
                 aria-label="Visionary Women showcase video"
-                className="w-full h-auto max-h-[68vh] object-contain mix-blend-multiply"
+                className="w-full h-auto max-h-[500px] object-contain mix-blend-multiply rounded-2xl"
               />
             </div>
           </div>
