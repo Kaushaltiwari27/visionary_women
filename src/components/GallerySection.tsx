@@ -44,7 +44,7 @@ export const GallerySection: React.FC = () => {
       <div className="section-container">
 
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-5">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-5">
           <div className="space-y-2">
             <span className="section-label">Our Community</span>
             <h2 className="section-heading">Events & Gatherings</h2>
@@ -146,7 +146,7 @@ export const GallerySection: React.FC = () => {
           {/* Close */}
           <button
             onClick={() => setSelectedPhotoIndex(null)}
-            className="absolute top-4 right-4 p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
+            className="absolute top-4 right-4 z-10 p-2 rounded-lg bg-black/50 hover:bg-black/70 text-white transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -154,7 +154,7 @@ export const GallerySection: React.FC = () => {
           {/* Prev */}
           <button
             onClick={handlePrev}
-            className="absolute left-4 p-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
+            className="absolute left-3 sm:left-4 z-10 p-2.5 rounded-lg bg-black/50 hover:bg-black/70 text-white transition-colors"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -171,7 +171,7 @@ export const GallerySection: React.FC = () => {
           {/* Next */}
           <button
             onClick={handleNext}
-            className="absolute right-4 p-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
+            className="absolute right-3 sm:right-4 z-10 p-2.5 rounded-lg bg-black/50 hover:bg-black/70 text-white transition-colors"
           >
             <ChevronRight className="w-5 h-5" />
           </button>

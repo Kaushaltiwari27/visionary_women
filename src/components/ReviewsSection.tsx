@@ -32,7 +32,7 @@ const GoogleBadgeIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-
 );
 
 const ReviewMarqueeCard: React.FC<{ review: GoogleReview }> = ({ review }) => (
-  <article className="w-[310px] sm:w-[370px] flex-shrink-0 card-base p-5 sm:p-6 flex flex-col justify-between bg-white hover:border-brand-gold/50 hover:shadow-card-hover transition-all duration-300 select-none">
+  <article className="w-[280px] sm:w-[360px] flex-shrink-0 card-base p-5 sm:p-6 flex flex-col justify-between bg-white hover:border-brand-gold/50 hover:shadow-card-hover transition-all duration-300 select-none">
     <div>
       {/* Reviewer Header */}
       <div className="flex items-start justify-between gap-3 mb-3">
@@ -103,7 +103,7 @@ export const ReviewsSection: React.FC = () => {
           </div>
 
           {/* Google Rating Summary Card */}
-          <div className="card-base p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-brand-bgAlt flex-shrink-0">
+          <div className="card-base p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-brand-bgAlt flex-shrink-0 w-full lg:w-auto">
             <div className="flex items-center space-x-3">
               <div className="w-11 h-11 rounded-xl bg-white border border-brand-border flex items-center justify-center shadow-sm">
                 <GoogleBadgeIcon className="w-6 h-6" />

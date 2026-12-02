@@ -27,7 +27,7 @@ export const BrandIntro: React.FC<BrandIntroProps> = ({ onOpenContact }) => {
   return (
     <section ref={sectionRef} id="about" className="section-padding bg-brand-bgAlt scroll-mt-20">
       <div className="section-container">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 xl:gap-16 items-start">
 
           {/* Left: Narrative */}
           <div className="space-y-5 sm:space-y-6">
@@ -54,10 +54,21 @@ export const BrandIntro: React.FC<BrandIntroProps> = ({ onOpenContact }) => {
               </p>
             </div>
             <div className="about-para">
-              <button onClick={() => onOpenContact('business')} className="btn-link">
+              <a
+                href="#team"
+                onClick={(e) => {
+                  e.preventDefault();
+                  const teamEl = document.getElementById('team');
+                  if (teamEl) {
+                    const offset = teamEl.getBoundingClientRect().top + window.pageYOffset - 72;
+                    window.scrollTo({ top: offset, behavior: 'smooth' });
+                  }
+                }}
+                className="btn-link"
+              >
                 <span>Speak with our team</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </a>
             </div>
           </div>
 
@@ -65,8 +76,8 @@ export const BrandIntro: React.FC<BrandIntroProps> = ({ onOpenContact }) => {
           <div className="about-cards grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 sm:gap-5">
 
             {/* For Businesses */}
-            <div className="about-card card-base card-hover p-5 sm:p-6 lg:p-7">
-              <div className="flex items-start space-x-4">
+            <div className="about-card card-base card-hover p-4 sm:p-6 lg:p-7 h-full">
+              <div className="flex items-start gap-3.5 sm:gap-4">
                 <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-brand-navy/8 border border-brand-navy/15 text-brand-navy flex items-center justify-center flex-shrink-0">
                   <Building2 className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
@@ -89,8 +100,8 @@ export const BrandIntro: React.FC<BrandIntroProps> = ({ onOpenContact }) => {
             </div>
 
             {/* For Women */}
-            <div className="about-card card-base card-hover p-5 sm:p-6 lg:p-7">
-              <div className="flex items-start space-x-4">
+            <div className="about-card card-base card-hover p-4 sm:p-6 lg:p-7 h-full">
+              <div className="flex items-start gap-3.5 sm:gap-4">
                 <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-brand-gold/10 border border-brand-gold/20 text-brand-gold flex items-center justify-center flex-shrink-0">
                   <HeartHandshake className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>

@@ -21,8 +21,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
     <footer className="bg-brand-navy text-white">
 
       {/* Main Footer */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-10 border-b border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-white/10">
 
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
@@ -115,10 +115,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
                 { label: 'Home', id: '' },
                 { label: 'About', id: 'about' },
                 { label: 'Services', id: 'services' },
-                { label: 'For Businesses', id: 'for-businesses' },
+                { label: 'Courses', id: 'courses' },
                 { label: 'For Women', id: 'empowerment' },
-                { label: 'Google Reviews', id: 'reviews' },
                 { label: 'Our Team', id: 'team' },
+                { label: 'Reviews', id: 'reviews' },
                 { label: 'Contact', id: 'contact' },
               ].map((link) => (
                 <li key={link.label}>

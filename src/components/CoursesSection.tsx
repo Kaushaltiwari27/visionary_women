@@ -164,17 +164,25 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
             href="https://untitled-ssqjogx.gamma.site/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 px-4 py-3 rounded-xl bg-brand-bgAlt border border-brand-border hover:border-brand-gold/60 hover:shadow-sm transition-all self-start lg:self-auto group"
+            className="relative inline-flex items-center gap-3.5 px-4 sm:px-5 py-3.5 rounded-2xl bg-gradient-to-r from-brand-navy via-[#1d3a6e] to-brand-navy text-white border-2 border-brand-gold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 self-start lg:self-auto group overflow-hidden"
           >
-            <div className="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0">
-              <BadgePercent className="w-5 h-5" />
+            <div className="relative w-11 h-11 rounded-xl bg-gradient-to-br from-brand-gold to-amber-400 text-brand-navy flex items-center justify-center flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
+              <BadgePercent className="w-6 h-6 stroke-[2.25]" />
+              <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-emerald-400 text-brand-navy flex items-center justify-center shadow-sm">
+                <Sparkles className="w-3 h-3" />
+              </span>
             </div>
             <div className="text-xs leading-snug">
-              <div className="font-bold text-brand-navy group-hover:text-brand-gold transition-colors inline-flex items-center gap-1.5">
-                <span>SkillBridge Network Benefit</span>
-                <ExternalLink className="w-3 h-3 opacity-60 group-hover:opacity-100" />
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-bold text-white group-hover:text-brand-gold transition-colors inline-flex items-center gap-1.5 text-sm">
+                  <span>SkillBridge Membership</span>
+                  <ExternalLink className="w-3.5 h-3.5 opacity-80 group-hover:opacity-100" />
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-400 text-brand-navy text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
+                  50% OFF
+                </span>
               </div>
-              <div className="text-brand-muted">50% OFF on eligible courses · 30-day recordings</div>
+              <div className="text-white/80 mt-0.5">50% OFF on eligible courses · 30-day recordings</div>
             </div>
           </a>
         </div>
@@ -270,8 +278,9 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
                           {course.price}
                         </span>
                         {course.priceNote && (
-                          <span className="text-[11px] font-semibold text-emerald-700">
-                            50% OFF SkillBridge
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-700">
+                            <BadgePercent className="w-3 h-3" />
+                            <span>50% OFF SkillBridge</span>
                           </span>
                         )}
                       </div>
@@ -291,8 +300,9 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
                         {course.price}
                       </span>
                       {course.priceNote && (
-                        <span className="text-[11px] font-semibold text-emerald-700 mt-1 whitespace-nowrap">
-                          {course.priceNote}
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-700 mt-1.5 whitespace-nowrap">
+                          <BadgePercent className="w-3 h-3 flex-shrink-0" />
+                          <span>{course.priceNote}</span>
                         </span>
                       )}
                     </div>

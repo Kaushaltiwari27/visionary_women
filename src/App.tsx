@@ -5,7 +5,6 @@ import { BrandIntro } from './components/BrandIntro';
 import { VisionMission } from './components/VisionMission';
 import { ServicesShowcase } from './components/ServicesShowcase';
 import { CoursesSection } from './components/CoursesSection';
-import { ForBusinesses } from './components/ForBusinesses';
 import { WomenEmpowerment } from './components/WomenEmpowerment';
 import { MeetOurTeam } from './components/MeetOurTeam';
 import { GallerySection } from './components/GallerySection';
@@ -48,9 +47,6 @@ export function App() {
 
         {/* Courses */}
         <CoursesSection onOpenContact={handleOpenContact} />
-
-        {/* For Businesses */}
-        <ForBusinesses onOpenContact={handleOpenContact} />
 
         {/* For Women Professionals */}
         <WomenEmpowerment onOpenContact={handleOpenContact} />

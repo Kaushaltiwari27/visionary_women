@@ -35,11 +35,11 @@ export const WomenEmpowerment: React.FC<WomenEmpowermentProps> = ({ onOpenContac
   return (
     <section ref={sectionRef} id="empowerment" className="section-padding bg-brand-bgAlt scroll-mt-20">
       <div className="section-container">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 xl:gap-16 items-center">
 
           {/* Photos — stack on mobile, left on desktop */}
           <div className="order-2 lg:order-1">
-            <div className="emp-photo grid grid-cols-2 gap-2 sm:gap-3 max-w-sm sm:max-w-lg mx-auto lg:mx-0">
+            <div className="emp-photo grid grid-cols-2 gap-2.5 sm:gap-3.5 max-w-md sm:max-w-xl lg:max-w-none mx-auto lg:mx-0">
               {/* Main photo */}
               <div className="col-span-2 h-44 sm:h-56 md:h-64 rounded-2xl overflow-hidden shadow-card">
                 <img
@@ -96,22 +96,22 @@ export const WomenEmpowerment: React.FC<WomenEmpowermentProps> = ({ onOpenContac
             </p>
 
             {/* Four pillars */}
-            <div className="emp-pillars grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
+            <div className="emp-pillars grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
               {PILLARS.map((pillar, idx) => (
-                <div key={idx} className="emp-pillar card-base p-3 sm:p-4 flex items-start space-x-3 hover:shadow-card-hover transition-all duration-200">
+                <div key={idx} className="emp-pillar card-base p-3.5 sm:p-4 flex items-start space-x-3 hover:shadow-card-hover transition-all duration-200 h-full">
                   <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-brand-gold/10 border border-brand-gold/20 text-brand-gold flex items-center justify-center flex-shrink-0">
-                    <pillar.icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    <pillar.icon className="w-4 h-4" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <h4 className="text-xs sm:text-sm font-semibold text-brand-navy">{pillar.title}</h4>
-                    <p className="text-xs text-brand-muted mt-0.5 leading-relaxed hidden sm:block">{pillar.desc}</p>
+                    <p className="text-[11px] sm:text-xs text-brand-muted mt-0.5 leading-relaxed">{pillar.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
 
             {/* CTAs */}
-            <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row sm:flex-nowrap items-stretch sm:items-center gap-3 pt-1">
               <button
                 onClick={() => onOpenContact('professional')}
                 className="btn-gold flex items-center justify-center space-x-2 w-full sm:w-auto"

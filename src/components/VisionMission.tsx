@@ -43,51 +43,51 @@ export const VisionMission: React.FC = () => {
         <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-10 space-y-3">
           <span className="section-label">Our Purpose</span>
           <h2 className="vm-heading section-heading">
-            Vision & Mission
+            Vision &amp; Mission
           </h2>
-          <p className="text-brand-muted leading-relaxed">
+          <p className="text-sm sm:text-base text-brand-muted leading-relaxed">
             We exist to connect skilled women professionals with meaningful work,
             and to deliver reliable professional services to businesses that need them.
           </p>
         </div>
 
         {/* Two Cards */}
-        <div className="vm-grid grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto">
+        <div className="vm-grid grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
 
           {/* Mission */}
-          <div className="vm-card card-base p-8 sm:p-10 space-y-5 hover:shadow-card-hover transition-all duration-300">
-            <div className="w-12 h-12 rounded-xl bg-brand-navy text-white flex items-center justify-center">
+          <div className="vm-card card-base p-6 sm:p-8 flex flex-col space-y-5 hover:shadow-card-hover transition-all duration-300 h-full">
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-brand-navy text-white flex items-center justify-center flex-shrink-0">
               <Target className="w-5 h-5" />
             </div>
             <div className="space-y-1">
               <span className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-muted">
                 Our Mission
               </span>
-              <h3 className="text-xl font-bold text-brand-navy">
+              <h3 className="text-lg sm:text-xl font-bold text-brand-navy">
                 Deliver professional services. Create opportunities.
               </h3>
             </div>
             <div className="accent-line" />
-            <blockquote className="text-brand-muted leading-relaxed border-l-2 border-brand-gold pl-4 py-1 text-sm italic">
+            <blockquote className="text-brand-muted leading-relaxed border-l-2 border-brand-gold pl-4 py-1 text-sm italic mt-auto">
               "To empower women professionals and deliver exceptional outsourced solutions to businesses through flexible, remote work opportunities."
             </blockquote>
           </div>
 
           {/* Vision */}
-          <div className="vm-card card-base p-8 sm:p-10 space-y-5 hover:shadow-card-hover transition-all duration-300">
-            <div className="w-12 h-12 rounded-xl bg-brand-gold text-white flex items-center justify-center">
+          <div className="vm-card card-base p-6 sm:p-8 flex flex-col space-y-5 hover:shadow-card-hover transition-all duration-300 h-full">
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-brand-gold text-white flex items-center justify-center flex-shrink-0">
               <Eye className="w-5 h-5" />
             </div>
             <div className="space-y-1">
               <span className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-muted">
                 Our Vision
               </span>
-              <h3 className="text-xl font-bold text-brand-navy">
+              <h3 className="text-lg sm:text-xl font-bold text-brand-navy">
                 Flexible work. Uncompromising standards. Led by women.
               </h3>
             </div>
             <div className="accent-line" />
-            <blockquote className="text-brand-muted leading-relaxed border-l-2 border-brand-navy pl-4 py-1 text-sm italic">
+            <blockquote className="text-brand-muted leading-relaxed border-l-2 border-brand-navy pl-4 py-1 text-sm italic mt-auto">
               "To build a recognized, women-led platform where qualified professionals can access equal opportunities while balancing personal and professional responsibilities."
             </blockquote>
           </div>

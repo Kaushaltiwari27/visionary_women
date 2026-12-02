@@ -34,7 +34,7 @@ export const ForBusinesses: React.FC<ForBusinessesProps> = ({ onOpenContact }) =
   return (
     <section ref={sectionRef} id="for-businesses" className="section-padding bg-white scroll-mt-20 border-t border-brand-border">
       <div className="section-container">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 xl:gap-16 items-center">
 
           {/* Left: Text */}
           <div className="space-y-5 sm:space-y-6">
@@ -53,7 +53,7 @@ export const ForBusinesses: React.FC<ForBusinessesProps> = ({ onOpenContact }) =
             </p>
             <button
               onClick={() => onOpenContact('business')}
-              className="btn-gold flex items-center justify-center sm:justify-start space-x-2 w-full sm:w-auto"
+              className="btn-gold flex items-center justify-center space-x-2 w-full sm:w-auto"
             >
               <span>Discuss Your Requirements</span>
               <ArrowRight className="w-4 h-4" />

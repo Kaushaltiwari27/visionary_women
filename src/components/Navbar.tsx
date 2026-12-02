@@ -36,8 +36,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
     { name: 'About', id: 'about' },
     { name: 'Services', id: 'services' },
     { name: 'Courses', id: 'courses' },
-    { name: 'For Businesses', id: 'for-businesses' },
     { name: 'For Women', id: 'empowerment' },
+    { name: 'Our Team', id: 'team' },
     { name: 'Reviews', id: 'reviews' },
   ];
 
@@ -75,7 +75,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
             </a>
 
             {/* Desktop Nav Links */}
-            <div className="hidden lg:flex items-center space-x-1">
+            <div className="hidden lg:flex items-center space-x-0.5 xl:space-x-1">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
@@ -84,7 +84,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                     ? scrollToSection(e, link.id)
                     : (e.preventDefault(), window.scrollTo({ top: 0, behavior: 'smooth' }))
                   }
-                  className="px-3.5 py-2 text-sm font-medium text-brand-muted hover:text-brand-navy transition-colors rounded-lg hover:bg-brand-bgAlt whitespace-nowrap"
+                  className="px-2.5 xl:px-3.5 py-2 text-[13px] xl:text-sm font-medium text-brand-muted hover:text-brand-navy transition-colors rounded-lg hover:bg-brand-bgAlt whitespace-nowrap"
                 >
                   {link.name}
                 </a>

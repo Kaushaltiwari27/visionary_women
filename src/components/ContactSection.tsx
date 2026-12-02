@@ -99,7 +99,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
             <button
               type="button"
               onClick={() => setFormType('business')}
-              className={`flex items-center justify-center space-x-2 px-4 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex-1 sm:flex-none ${
+              className={`flex items-center justify-center space-x-1.5 sm:space-x-2 px-3 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex-1 sm:flex-none whitespace-nowrap ${
                 formType === 'business' ? 'bg-brand-navy text-white shadow-sm' : 'text-brand-muted hover:text-brand-text'
               }`}
             >
@@ -109,7 +109,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
             <button
               type="button"
               onClick={() => setFormType('professional')}
-              className={`flex items-center justify-center space-x-2 px-4 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex-1 sm:flex-none ${
+              className={`flex items-center justify-center space-x-1.5 sm:space-x-2 px-3 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex-1 sm:flex-none whitespace-nowrap ${
                 formType === 'professional' ? 'bg-brand-gold text-white shadow-sm' : 'text-brand-muted hover:text-brand-text'
               }`}
             >
@@ -119,7 +119,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-14 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 xl:gap-12 items-start">
 
           {/* Form */}
           <div className="lg:col-span-7 card-base p-5 sm:p-7 lg:p-8">
@@ -216,8 +216,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
                       <option value="">Select an option...</option>
                       {[
                         'WhatsApp Community (Free for females: verified member entry only)',
-                        'Network Wings - Females (Request Details)',
-                        'SkillBridge - All (Request Details)',
+                        'Network Wings (Females, Request Details)',
+                        'SkillBridge (All, Request Details)',
                         'LeadHer (Free: for women entrepreneurs)',
                         'Courses Update (Free for All)',
                         'Semi Qualified Females (Free)',
@@ -266,10 +266,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
           {/* Contact Info */}
           <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4">
             {[
-              { icon: Phone, color: 'bg-brand-navy', label: 'Phone', value: BRAND_INFO.phone, href: `tel:${BRAND_INFO.phone}`, sub: 'Mon–Sat, 9:30 AM – 6:30 PM' },
+              { icon: Phone, color: 'bg-brand-navy', label: 'Phone', value: BRAND_INFO.phone, href: `tel:${BRAND_INFO.phone}`, sub: 'Mon to Sat, 9:30 AM to 6:30 PM' },
               { icon: Mail, color: 'bg-brand-gold', label: 'Email', value: BRAND_INFO.email, href: `mailto:${BRAND_INFO.email}`, sub: 'Response within 24 hours' },
             ].map((item) => (
-              <div key={item.label} className="card-base p-4 sm:p-5 flex items-start space-x-3 sm:space-x-4 hover:shadow-card-hover transition-all">
+              <div key={item.label} className="card-base p-4 sm:p-5 flex items-start space-x-3 sm:space-x-4 hover:shadow-card-hover transition-all h-full">
                 <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg ${item.color} text-white flex items-center justify-center flex-shrink-0`}>
                   <item.icon className="w-4 h-4" />
                 </div>
@@ -295,7 +295,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
             <div className="card-base p-4 sm:p-5 flex items-center space-x-3 sm:col-span-2 lg:col-span-1">
               <Clock className="w-4 h-4 text-brand-gold flex-shrink-0" />
               <div className="text-xs text-brand-muted">
-                <strong className="text-brand-text">Hours:</strong>{' '}Mon to Sat, 9:30 AM – 6:30 PM IST
+                <strong className="text-brand-text">Hours:</strong>{' '}Mon to Sat, 9:30 AM to 6:30 PM IST
               </div>
             </div>
 

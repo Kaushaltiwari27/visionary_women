@@ -124,14 +124,16 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({ onOpenContac
                   </div>
 
                   <span
-                    className={`flex-shrink-0 transition-colors duration-200 ${
-                      isOpen ? 'text-brand-gold' : 'text-brand-muted'
+                    className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-200 ${
+                      isOpen
+                        ? 'bg-brand-gold text-white'
+                        : 'bg-brand-bgAlt text-brand-navy group-hover:bg-brand-navy group-hover:text-white'
                     }`}
                   >
                     {isOpen ? (
-                      <Minus className="w-4 h-4 sm:w-5 sm:h-5" />
+                      <Minus className="w-4 h-4" />
                     ) : (
-                      <Plus className="w-4 h-4 sm:w-5 sm:h-5" />
+                      <Plus className="w-4 h-4" />
                     )}
                   </span>
                 </button>
@@ -189,7 +191,7 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({ onOpenContac
                       <button
                         type="button"
                         onClick={() => onOpenContact('business', service.title)}
-                        className="btn-gold inline-flex items-center justify-center space-x-2 text-xs sm:text-sm py-2.5 px-5 self-start sm:self-auto"
+                        className="btn-gold inline-flex items-center justify-center space-x-2 text-xs sm:text-sm py-2.5 px-5 w-full sm:w-auto"
                       >
                         <span>Enquire About This Service</span>
                         <ArrowRight className="w-4 h-4" />

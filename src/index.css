@@ -53,7 +53,7 @@
 @layer utilities {
   /* Section spacing */
   .section-padding {
-    @apply py-10 sm:py-12 lg:py-16;
+    @apply py-8 sm:py-10 lg:py-12;
   }
 
   /* Section container */
@@ -97,12 +97,12 @@
 
   /* Gold button */
   .btn-gold {
-    @apply inline-flex items-center justify-center px-6 py-3 bg-brand-gold text-white font-semibold rounded-lg shadow-btn hover:bg-vwGold-hover transition-all duration-200 text-sm;
+    @apply inline-flex items-center justify-center px-5 sm:px-6 py-3 bg-brand-gold text-white font-semibold rounded-lg shadow-btn hover:bg-vwGold-hover transition-all duration-200 text-sm whitespace-nowrap;
   }
 
   /* Navy ghost button */
   .btn-navy-ghost {
-    @apply inline-flex items-center justify-center px-6 py-3 border border-brand-navy text-brand-navy font-semibold rounded-lg hover:bg-brand-navy hover:text-white transition-all duration-200 text-sm;
+    @apply inline-flex items-center justify-center px-5 sm:px-6 py-3 border border-brand-navy text-brand-navy font-semibold rounded-lg hover:bg-brand-navy hover:text-white transition-all duration-200 text-sm whitespace-nowrap;
   }
 
   /* Link button */
