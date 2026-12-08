@@ -44,41 +44,41 @@ export const WomenEmpowerment: React.FC<WomenEmpowermentProps> = ({ onOpenContac
               {/* Main photo */}
               <div className="col-span-2 h-44 sm:h-56 md:h-64 rounded-2xl overflow-hidden shadow-card">
                 <img
-                  src="/assets/memories/IMG20250719105458.webp"
-                  alt="Visionary Women Chartered Accountants and professionals at Pune summit"
-                  width={960}
-                  height={1280}
+                  src="/assets/memories/vw-09.webp"
+                  alt="CA Crispee Morakhiya honored on stage at Tally MSME Honours 2025 representing Visionary Women"
+                  width={1600}
+                  height={1068}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
+                  className="w-full h-full object-cover object-[50%_28%] hover:scale-105 transition-transform duration-700"
                   onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                 />
               </div>
               {/* Secondary photos */}
               <div className="h-28 sm:h-36 md:h-44 rounded-xl overflow-hidden shadow-card">
                 <img
-                  src="/assets/memories/MONIKA___SWATI___1_.webp"
-                  alt="Visionary Women network members Monika and Swati collaborating on client compliance"
-                  width={960}
-                  height={1280}
+                  src="/assets/memories/vw-15.webp"
+                  alt="Visionary Women core advisory and leadership team in executive lounge"
+                  width={1589}
+                  height={1154}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
+                  className="w-full h-full object-cover object-[50%_22%] hover:scale-105 transition-transform duration-700"
                   onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                 />
               </div>
               <div className="h-28 sm:h-36 md:h-44 rounded-xl overflow-hidden shadow-card relative">
                 <img
-                  src="/assets/memories/IMG20250719151818.webp"
-                  alt="Women leadership panel discussing flexible remote finance careers"
-                  width={1280}
-                  height={960}
+                  src="/assets/memories/vw-04.webp"
+                  alt="Visionary Women Chartered Accountants and delegates at ICAI AI Innovation Summit 2025"
+                  width={1600}
+                  height={1200}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
+                  className="w-full h-full object-cover object-[50%_25%] hover:scale-105 transition-transform duration-700"
                   onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                 />
-                <div className="absolute inset-0 bg-brand-navy/75 flex items-end p-2.5 sm:p-3.5">
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-brand-navy/25 to-transparent flex items-end p-2.5 sm:p-3.5">
                   <span className="text-white text-xs font-semibold italic leading-snug">
                     "We Rise by Lifting Others"
                   </span>

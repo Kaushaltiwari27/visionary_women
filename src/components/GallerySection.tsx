@@ -99,6 +99,7 @@ export const GallerySection: React.FC = () => {
                 alt={`${photo.title || 'Visionary Women event'} — ${photo.location}`}
                 width={400}
                 height={300}
+                style={{ objectPosition: photo.objectPosition || '50% 20%' }}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
                 decoding="async"
