@@ -4,8 +4,11 @@
  * structured tabs within the same Google Spreadsheet.
  */
 
+const SPREADSHEET_ID = '1z3DSd5inuLNYTEfvaueYwkXn1I66x8JGgio3VXTz0-c';
+
 const SHEET_CONFIG = {
   business: {
+    gid: 0,
     name: 'Business Enquiries',
     prefix: 'BUS',
     headerColor: '#1E3A5F', // Brand Navy
@@ -23,6 +26,7 @@ const SHEET_CONFIG = {
     columnWidths: [130, 175, 180, 220, 150, 200, 220, 360, 110],
   },
   professional: {
+    gid: 1001,
     name: 'Network Applications',
     prefix: 'NET',
     headerColor: '#B8860B', // Brand Gold
@@ -41,8 +45,28 @@ const SHEET_CONFIG = {
   },
 };
 
+function getTargetSpreadsheet() {
+  return SPREADSHEET_ID
+    ? SpreadsheetApp.openById(SPREADSHEET_ID)
+    : SpreadsheetApp.getActiveSpreadsheet();
+}
+
 function getOrCreateStructuredSheet(spreadsheet, config) {
-  let sheet = spreadsheet.getSheetByName(config.name);
+  let sheet = null;
+
+  if (typeof config.gid === 'number') {
+    const sheets = spreadsheet.getSheets();
+    for (let i = 0; i < sheets.length; i++) {
+      if (sheets[i].getSheetId() === config.gid) {
+        sheet = sheets[i];
+        break;
+      }
+    }
+  }
+
+  if (!sheet) {
+    sheet = spreadsheet.getSheetByName(config.name);
+  }
   if (!sheet) {
     sheet = spreadsheet.insertSheet(config.name);
   }
@@ -87,7 +111,7 @@ function buildJsonResponse(payload) {
  * and inspect the structured headers before any form is submitted.
  */
 function setupSheets() {
-  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+  const spreadsheet = getTargetSpreadsheet();
   getOrCreateStructuredSheet(spreadsheet, SHEET_CONFIG.business);
   getOrCreateStructuredSheet(spreadsheet, SHEET_CONFIG.professional);
 }
@@ -136,7 +160,7 @@ function doPost(e) {
     }
 
     const config = SHEET_CONFIG[formType];
-    const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+    const spreadsheet = getTargetSpreadsheet();
     const sheet = getOrCreateStructuredSheet(spreadsheet, config);
 
     const nextSeq = sheet.getLastRow(); // Row 1 is header, so lastRow equals next 1-based sequence
@@ -182,7 +206,7 @@ function doPost(e) {
       ok: true,
       submissionId: submissionId,
       submittedAt: submittedAt,
-      sheetName: config.name,
+      sheetName: sheet.getName(),
     });
   } catch (err) {
     return buildJsonResponse({

@@ -14,7 +14,7 @@ type FormData = {
 };
 
 const DEFAULT_GOOGLE_SHEETS_URL =
-  'https://script.google.com/macros/s/AKfycbw7hJa0FVomk8LwzCyeVZGYXQI44plDqrNFqVLicTxMuKqj7hKMHpn3kfyqUS0Pw7eX/exec';
+  'https://script.google.com/macros/s/AKfycbwMVtkqDnRBfM0AgIcBsaWaiPPamdsFEk8axrXLRXLE9tuz8Ba5xj7IQ3NSD8ObaaJU/exec';
 
 export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'business', initialService = '', triggerKey = 0 }) => {
   const [formType, setFormType] = useState<string>(initialMode);

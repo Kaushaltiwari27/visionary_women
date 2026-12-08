@@ -1,9 +1,9 @@
 # Google Sheets Setup Guide (Both Forms)
 
-This project saves both website forms (**Business Enquiry** and **Join Our Network**) into two separate, structured tabs inside a single Google Sheet:
+This project saves both website forms (**Business Enquiry** and **Join Our Network**) into two separate tabs inside the Google Sheet (`1z3DSd5inuLNYTEfvaueYwkXn1I66x8JGgio3VXTz0-c`):
 
-1. **`Business Enquiries`** — `Submission ID` (`BUS-0001`), `Submitted At (IST)`, `Full Name`, `Email Address`, `Phone Number`, `Company / Firm Name`, `Service Required`, `Message`, `Status`
-2. **`Network Applications`** — `Submission ID` (`NET-0001`), `Submitted At (IST)`, `Full Name`, `Email Address`, `Phone Number`, `Qualification`, `Community / Program`, `Message`, `Status`
+1. **`Business Enquiries` (`gid=0`)** — `Submission ID` (`BUS-0001`), `Submitted At (IST)`, `Full Name`, `Email Address`, `Phone Number`, `Company / Firm Name`, `Service Required`, `Message`, `Status`
+2. **`Network Applications` (`gid=1001`)** — `Submission ID` (`NET-0001`), `Submitted At (IST)`, `Full Name`, `Email Address`, `Phone Number`, `Qualification`, `Community / Program`, `Message`, `Status`
 
 ## Step-by-Step Setup
 
