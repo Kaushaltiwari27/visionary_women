@@ -64,7 +64,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
     e.preventDefault();
     if (!validate()) return;
 
-    const sheetsUrl = import.meta.env.VITE_GOOGLE_SHEETS_URL?.trim() || DEFAULT_GOOGLE_SHEETS_URL;
+    const rawEnvUrl = import.meta.env.VITE_GOOGLE_SHEETS_URL?.trim() || '';
+    const sheetsUrl = rawEnvUrl.startsWith('https://')
+      ? rawEnvUrl
+      : rawEnvUrl && !rawEnvUrl.includes('/')
+      ? `https://script.google.com/macros/s/${rawEnvUrl}/exec`
+      : DEFAULT_GOOGLE_SHEETS_URL;
 
     setIsSubmitting(true);
     setSubmitError(null);
