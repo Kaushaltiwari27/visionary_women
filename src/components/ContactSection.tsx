@@ -72,6 +72,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
     try {
       const response = await fetch(sheetsUrl, {
         method: 'POST',
+        credentials: 'omit',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           formType,
@@ -88,7 +89,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
 
       const result = await response.json().catch(() => null);
       if (!response.ok || (result && result.ok === false)) {
-        throw new Error(result?.error || 'Could not save your submission. Please try again.');
+        throw new Error(
+          result?.error || `Could not save your submission (HTTP ${response.status}). Please try again.`
+        );
       }
 
       setSubmissionMeta({
