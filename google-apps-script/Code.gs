@@ -150,12 +150,12 @@ function doPost(e) {
     const name = String(body.name || '').trim();
     const email = String(body.email || '').trim();
     const phone = String(body.phone || '').trim();
-    const message = String(body.message || '').trim();
+    const message = String(body.message || '').trim() || '-';
 
-    if (!name || !email || !phone || !message) {
+    if (!name || !email || !phone) {
       return buildJsonResponse({
         ok: false,
-        error: 'Missing required fields (name, email, phone, message).',
+        error: 'Missing required fields (name, email, phone).',
       });
     }
 

@@ -55,7 +55,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
     if (!formData.name.trim()) errs.name = 'Name is required';
     if (!formData.email.trim() || !/\S+@\S+\.\S+/.test(formData.email)) errs.email = 'Valid email required';
     if (!formData.phone.trim() || !/^[0-9+ \-]{8,15}$/.test(formData.phone.trim())) errs.phone = 'Valid phone number required';
-    if (!formData.message.trim()) errs.message = 'Please include a message';
+    if (formType === 'business') {
+      if (!formData.service.trim()) errs.service = 'Please select a service';
+    } else {
+      if (!formData.qualification.trim()) errs.qualification = 'Qualification is required';
+      if (!formData.expertise.trim()) errs.expertise = 'Please select a community or program';
+    }
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
@@ -88,7 +93,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
           service: formType === 'business' ? formData.service.trim() : '',
           qualification: formType === 'professional' ? formData.qualification.trim() : '',
           expertise: formType === 'professional' ? formData.expertise.trim() : '',
-          message: formData.message.trim(),
+          message: formData.message.trim() || '-',
         }),
       });
 
@@ -152,7 +157,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
               type="button"
               role="tab"
               aria-selected={formType === 'business'}
-              onClick={() => { setFormType('business'); setSubmitError(null); }}
+              onClick={() => { setFormType('business'); setSubmitError(null); setErrors({}); }}
               className={`min-h-[48px] flex items-center justify-center space-x-1.5 sm:space-x-2 px-3 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex-1 sm:flex-none whitespace-nowrap ${
                 formType === 'business' ? 'bg-brand-navy text-white shadow-sm' : 'text-brand-muted hover:text-brand-text'
               }`}
@@ -164,7 +169,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
               type="button"
               role="tab"
               aria-selected={formType === 'professional'}
-              onClick={() => { setFormType('professional'); setSubmitError(null); }}
+              onClick={() => { setFormType('professional'); setSubmitError(null); setErrors({}); }}
               className={`min-h-[48px] flex items-center justify-center space-x-1.5 sm:space-x-2 px-3 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex-1 sm:flex-none whitespace-nowrap ${
                 formType === 'professional' ? 'bg-brand-gold text-brand-navy shadow-sm' : 'text-brand-muted hover:text-brand-text'
               }`}
@@ -263,26 +268,51 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
                     </div>
                   ) : (
                     <div>
-                      <label htmlFor="contact-qualification" className={lc}>Qualification</label>
-                      <input id="contact-qualification" type="text" value={formData.qualification} onChange={(e) => updateField('qualification', e.target.value)} placeholder="e.g. CA / CS / CMA" className={ic('qualification')} />
+                      <label htmlFor="contact-qualification" className={lc}>Qualification *</label>
+                      <input
+                        id="contact-qualification"
+                        type="text"
+                        value={formData.qualification}
+                        onChange={(e) => updateField('qualification', e.target.value)}
+                        placeholder="e.g. CA / CS / CMA"
+                        aria-invalid={Boolean(errors.qualification)}
+                        aria-describedby={errors.qualification ? 'contact-qualification-error' : undefined}
+                        className={ic('qualification')}
+                      />
+                      {errors.qualification && <p id="contact-qualification-error" className="text-xs text-red-600 mt-1">{errors.qualification}</p>}
                     </div>
                   )}
                 </div>
 
                 {formType === 'business' ? (
                   <div>
-                    <label htmlFor="contact-service" className={lc}>Service Required</label>
-                    <select id="contact-service" value={formData.service} onChange={(e) => updateField('service', e.target.value)} className={ic('service')}>
+                    <label htmlFor="contact-service" className={lc}>Service Required *</label>
+                    <select
+                      id="contact-service"
+                      value={formData.service}
+                      onChange={(e) => updateField('service', e.target.value)}
+                      aria-invalid={Boolean(errors.service)}
+                      aria-describedby={errors.service ? 'contact-service-error' : undefined}
+                      className={ic('service')}
+                    >
                       <option value="">Select a service...</option>
                       {['Accounting & Bookkeeping', 'Taxation & GST', 'Corporate Compliance', 'Auditing', 'Financial Advisory / Virtual CFO', 'Legal & Regulatory', 'Branding & Digital', 'Multiple Services', 'Other'].map((s) => (
                         <option key={s} value={s}>{s}</option>
                       ))}
                     </select>
+                    {errors.service && <p id="contact-service-error" className="text-xs text-red-600 mt-1">{errors.service}</p>}
                   </div>
                 ) : (
                   <div>
-                    <label htmlFor="contact-program" className={lc}>Community / Program</label>
-                    <select id="contact-program" value={formData.expertise} onChange={(e) => updateField('expertise', e.target.value)} className={ic('expertise')}>
+                    <label htmlFor="contact-program" className={lc}>Community / Program *</label>
+                    <select
+                      id="contact-program"
+                      value={formData.expertise}
+                      onChange={(e) => updateField('expertise', e.target.value)}
+                      aria-invalid={Boolean(errors.expertise)}
+                      aria-describedby={errors.expertise ? 'contact-program-error' : undefined}
+                      className={ic('expertise')}
+                    >
                       <option value="">Select an option...</option>
                       {[
                         'WhatsApp Community (Free for females: verified member entry only)',
@@ -295,22 +325,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
                         <option key={opt} value={opt}>{opt}</option>
                       ))}
                     </select>
+                    {errors.expertise && <p id="contact-program-error" className="text-xs text-red-600 mt-1">{errors.expertise}</p>}
                   </div>
                 )}
 
                 <div>
-                  <label htmlFor="contact-message" className={lc}>Message *</label>
+                  <label htmlFor="contact-message" className={lc}>Message</label>
                   <textarea
                     id="contact-message"
                     rows={4}
                     value={formData.message}
                     onChange={(e) => updateField('message', e.target.value)}
-                    placeholder={formType === 'business' ? 'Briefly describe what you need help with...' : 'Tell us about your background and what kind of work you are looking for...'}
-                    aria-invalid={Boolean(errors.message)}
-                    aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                    placeholder={formType === 'business' ? 'Briefly describe what you need help with (optional)...' : 'Tell us about your background and what kind of work you are looking for (optional)...'}
                     className={ic('message')}
                   />
-                  {errors.message && <p id="contact-message-error" className="text-xs text-red-600 mt-1">{errors.message}</p>}
                 </div>
 
                 {submitError && (
