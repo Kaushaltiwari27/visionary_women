@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowRight, Phone } from 'lucide-react';
+import { Menu, X, ArrowRight, Phone, Briefcase, GraduationCap, Send } from 'lucide-react';
 import { BRAND_INFO } from '../data/content';
 
 interface NavbarProps {
@@ -206,7 +206,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
           </div>
 
           {/* Mobile CTA section */}
-          <div className="px-4 pb-4 pt-4 border-t border-brand-border space-y-3">
+          <div className="px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 border-t border-brand-border space-y-3">
             <button
               type="button"
               onClick={() => { setMobileMenuOpen(false); onOpenContact('business'); }}
@@ -231,6 +231,64 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
           </div>
         </div>
       )}
+
+      {/* Mobile Thumb-Zone Bottom Navigation Bar with iOS Safe-Area Padding */}
+      <nav
+        aria-label="Mobile quick navigation"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-brand-border shadow-[0_-4px_20px_rgba(23,32,51,0.08)] pb-[env(safe-area-inset-bottom)]"
+      >
+        <div className="grid grid-cols-4 items-center px-2 py-1.5 gap-1">
+          <button
+            type="button"
+            onClick={(e) => scrollToSection(e, 'services')}
+            className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium transition-colors ${
+              activeSection === 'services'
+                ? 'text-brand-navy bg-brand-bgAlt font-semibold'
+                : 'text-brand-muted hover:text-brand-navy'
+            }`}
+          >
+            <Briefcase className="w-4 h-4" />
+            <span>Services</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={(e) => scrollToSection(e, 'courses')}
+            className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium transition-colors ${
+              activeSection === 'courses'
+                ? 'text-brand-navy bg-brand-bgAlt font-semibold'
+                : 'text-brand-muted hover:text-brand-navy'
+            }`}
+          >
+            <GraduationCap className="w-4 h-4" />
+            <span>Courses</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => { setMobileMenuOpen(false); onOpenContact('business'); }}
+            className="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl bg-brand-gold text-brand-navy text-[11px] font-bold shadow-sm active:scale-[0.98] transition-transform"
+          >
+            <Send className="w-4 h-4" />
+            <span>Enquire</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-menu"
+            className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium transition-colors ${
+              mobileMenuOpen
+                ? 'text-brand-navy bg-brand-bgAlt font-semibold'
+                : 'text-brand-muted hover:text-brand-navy'
+            }`}
+          >
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            <span>{mobileMenuOpen ? 'Close' : 'Menu'}</span>
+          </button>
+        </div>
+      </nav>
     </>
   );
 };

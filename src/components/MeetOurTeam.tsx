@@ -145,83 +145,90 @@ export const MeetOurTeam: React.FC = () => {
           </span>
         </button>
 
-        {/* Dropdown Full Details */}
-        {isOpen && (
-          <div className="border-t border-brand-border px-4 sm:px-6 py-5 sm:py-6 space-y-5 animate-fadeIn">
-            {/* Badges */}
-            <div className="flex flex-wrap gap-2">
-              {member.badges.map((badge) => (
-                <span
-                  key={badge}
-                  className="px-3 py-1 rounded-full bg-brand-bgAlt border border-brand-border text-xs font-medium text-brand-navy"
-                >
-                  {badge}
-                </span>
-              ))}
-            </div>
-
-            {/* Quote or Summary */}
-            {member.quote ? (
-              <div className="space-y-3">
-                <div className="flex items-start gap-2.5">
-                  <Quote className="w-5 h-5 text-brand-gold flex-shrink-0 mt-0.5 opacity-70" />
-                  <blockquote className="text-sm text-brand-text leading-relaxed">
-                    "{member.quote}"
-                  </blockquote>
-                </div>
-                {member.visionQuote && (
-                  <div className="bg-brand-bgAlt rounded-xl p-3.5 border border-brand-border text-xs sm:text-sm text-brand-muted">
-                    <span className="font-semibold text-brand-navy">Vision: </span>
-                    "{member.visionQuote}"
-                  </div>
-                )}
-              </div>
-            ) : (
-              <p className="text-sm text-brand-text leading-relaxed">
-                {member.summary}
-              </p>
-            )}
-
-            {/* Profile & Expertise Highlights */}
-            <div className="space-y-2.5">
-              <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-brand-muted">
-                Profile &amp; Expertise
-              </h4>
-              <div className="grid grid-cols-1 gap-2.5">
-                {member.highlights.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-start space-x-2.5 p-3 bg-brand-bgAlt rounded-lg text-xs sm:text-sm text-brand-muted"
+        {/* Dropdown Full Details (Smooth CSS Height Transition) */}
+        <div
+          aria-hidden={!isOpen}
+          className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+            isOpen ? 'grid-rows-[1fr] opacity-100 visible' : 'grid-rows-[0fr] opacity-0 invisible'
+          }`}
+        >
+          <div className="overflow-hidden">
+            <div className="border-t border-brand-border px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+              {/* Badges */}
+              <div className="flex flex-wrap gap-2">
+                {member.badges.map((badge) => (
+                  <span
+                    key={badge}
+                    className="px-3 py-1 rounded-full bg-brand-bgAlt border border-brand-border text-xs font-medium text-brand-navy"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </div>
+                    {badge}
+                  </span>
                 ))}
               </div>
-            </div>
 
-            {/* Footer: Location + LinkedIn */}
-            <div className="pt-3 border-t border-brand-border flex flex-wrap items-center justify-between gap-3">
-              <span className="inline-flex items-center space-x-1.5 text-xs font-medium text-brand-navy">
-                <MapPin className="w-3.5 h-3.5 text-brand-gold" />
-                <span>{member.location}</span>
-              </span>
-
-              {member.linkedinUrl && (
-                <a
-                  href={member.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center space-x-1.5 min-h-[48px] px-4 py-2.5 rounded-lg bg-brand-navy text-white text-xs font-semibold hover:bg-brand-gold hover:text-brand-navy transition-colors"
-                >
-                  <Linkedin className="w-3.5 h-3.5" />
-                  <span>LinkedIn Profile</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
+              {/* Quote or Summary */}
+              {member.quote ? (
+                <div className="space-y-3">
+                  <div className="flex items-start gap-2.5">
+                    <Quote className="w-5 h-5 text-brand-gold flex-shrink-0 mt-0.5 opacity-70" />
+                    <blockquote className="text-sm text-brand-text leading-relaxed">
+                      "{member.quote}"
+                    </blockquote>
+                  </div>
+                  {member.visionQuote && (
+                    <div className="bg-brand-bgAlt rounded-xl p-3.5 border border-brand-border text-xs sm:text-sm text-brand-muted">
+                      <span className="font-semibold text-brand-navy">Vision: </span>
+                      "{member.visionQuote}"
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <p className="text-sm text-brand-text leading-relaxed">
+                  {member.summary}
+                </p>
               )}
+
+              {/* Profile & Expertise Highlights */}
+              <div className="space-y-2.5">
+                <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-brand-muted">
+                  Profile &amp; Expertise
+                </h4>
+                <div className="grid grid-cols-1 gap-2.5">
+                  {member.highlights.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-start space-x-2.5 p-3 bg-brand-bgAlt rounded-lg text-xs sm:text-sm text-brand-muted"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Footer: Location + LinkedIn */}
+              <div className="pt-3 border-t border-brand-border flex flex-wrap items-center justify-between gap-3">
+                <span className="inline-flex items-center space-x-1.5 text-xs font-medium text-brand-navy">
+                  <MapPin className="w-3.5 h-3.5 text-brand-gold" />
+                  <span>{member.location}</span>
+                </span>
+
+                {member.linkedinUrl && (
+                  <a
+                    href={member.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center space-x-1.5 min-h-[48px] px-4 py-2.5 rounded-lg bg-brand-navy text-white text-xs font-semibold hover:bg-brand-gold hover:text-brand-navy transition-colors"
+                  >
+                    <Linkedin className="w-3.5 h-3.5" />
+                    <span>LinkedIn Profile</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                )}
+              </div>
             </div>
           </div>
-        )}
+        </div>
       </div>
     );
   };

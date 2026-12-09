@@ -16,11 +16,11 @@ export const BrandIntro: React.FC<BrandIntroProps> = ({ onOpenContact }) => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
       gsap.fromTo('.about-heading', { y: 40, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.about-heading', start: 'top 85%' } });
+        { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', immediateRender: false, scrollTrigger: { trigger: '.about-heading', start: 'top 85%' } });
       gsap.fromTo('.about-para', { y: 24, opacity: 0 },
-        { y: 0, opacity: 1, stagger: 0.18, duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: '.about-paras', start: 'top 82%' } });
+        { y: 0, opacity: 1, stagger: 0.18, duration: 0.8, ease: 'power2.out', immediateRender: false, scrollTrigger: { trigger: '.about-paras', start: 'top 82%' } });
       gsap.fromTo('.about-card', { y: 32, opacity: 0 },
-        { y: 0, opacity: 1, stagger: 0.18, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.about-cards', start: 'top 82%' } });
+        { y: 0, opacity: 1, stagger: 0.18, duration: 0.8, ease: 'power3.out', immediateRender: false, scrollTrigger: { trigger: '.about-cards', start: 'top 82%' } });
     }, sectionRef);
     return () => ctx.revert();
   }, []);

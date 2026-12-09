@@ -15,7 +15,7 @@ export const VisionMission: React.FC = () => {
         '.vm-card',
         { y: 40, opacity: 0 },
         {
-          y: 0, opacity: 1, stagger: 0.2, duration: 0.9, ease: 'power3.out',
+          y: 0, opacity: 1, stagger: 0.2, duration: 0.9, ease: 'power3.out', immediateRender: false,
           scrollTrigger: { trigger: '.vm-grid', start: 'top 82%' }
         }
       );
@@ -23,7 +23,7 @@ export const VisionMission: React.FC = () => {
         '.vm-heading',
         { y: 30, opacity: 0 },
         {
-          y: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
+          y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', immediateRender: false,
           scrollTrigger: { trigger: '.vm-heading', start: 'top 85%' }
         }
       );

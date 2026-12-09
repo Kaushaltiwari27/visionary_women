@@ -44,7 +44,7 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({ onOpenContac
         '.service-row',
         { y: 20, opacity: 0 },
         {
-          y: 0, opacity: 1, stagger: 0.07, duration: 0.7, ease: 'power3.out',
+          y: 0, opacity: 1, stagger: 0.07, duration: 0.7, ease: 'power3.out', immediateRender: false,
           scrollTrigger: { trigger: '.services-list', start: 'top 84%' }
         }
       );
@@ -139,67 +139,74 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({ onOpenContac
                   </span>
                 </button>
 
-                {/* Inline Expanded Details */}
-                {isOpen && (
-                  <div className="border-t border-brand-border px-4 sm:px-6 py-5 sm:py-6 space-y-5 animate-fadeIn">
-                    <p className="text-sm text-brand-muted leading-relaxed">
-                      {service.shortDesc}
-                    </p>
+                {/* Inline Expanded Details (Smooth CSS Height Transition) */}
+                <div
+                  aria-hidden={!isOpen}
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                    isOpen ? 'grid-rows-[1fr] opacity-100 visible' : 'grid-rows-[0fr] opacity-0 invisible'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="border-t border-brand-border px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+                      <p className="text-sm text-brand-muted leading-relaxed">
+                        {service.shortDesc}
+                      </p>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                      {/* Scope of Services */}
-                      <div className="space-y-2.5">
-                        <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-brand-text">
-                          Scope of Services
-                        </h4>
-                        <div className="space-y-2">
-                          {service.features.map((item, idx) => (
-                            <div
-                              key={idx}
-                              className="flex items-start space-x-2.5 p-2.5 bg-brand-bgAlt rounded-lg text-xs sm:text-sm text-brand-muted"
-                            >
-                              <CheckCircle className="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5" />
-                              <span>{item}</span>
-                            </div>
-                          ))}
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        {/* Scope of Services */}
+                        <div className="space-y-2.5">
+                          <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-brand-text">
+                            Scope of Services
+                          </h4>
+                          <div className="space-y-2">
+                            {service.features.map((item, idx) => (
+                              <div
+                                key={idx}
+                                className="flex items-start space-x-2.5 p-2.5 bg-brand-bgAlt rounded-lg text-xs sm:text-sm text-brand-muted"
+                              >
+                                <CheckCircle className="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5" />
+                                <span>{item}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Deliverables */}
+                        <div className="space-y-2.5">
+                          <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-brand-text">
+                            What We Deliver
+                          </h4>
+                          <div className="space-y-2">
+                            {service.deliverables.map((item, idx) => (
+                              <div
+                                key={idx}
+                                className="flex items-start space-x-2.5 p-2.5 bg-brand-bgAlt rounded-lg text-xs sm:text-sm text-brand-muted"
+                              >
+                                <span className="w-1.5 h-1.5 rounded-full bg-brand-navy flex-shrink-0 mt-2" />
+                                <span>{item}</span>
+                              </div>
+                            ))}
+                          </div>
                         </div>
                       </div>
 
-                      {/* Deliverables */}
-                      <div className="space-y-2.5">
-                        <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-brand-text">
-                          What We Deliver
-                        </h4>
-                        <div className="space-y-2">
-                          {service.deliverables.map((item, idx) => (
-                            <div
-                              key={idx}
-                              className="flex items-start space-x-2.5 p-2.5 bg-brand-bgAlt rounded-lg text-xs sm:text-sm text-brand-muted"
-                            >
-                              <span className="w-1.5 h-1.5 rounded-full bg-brand-navy flex-shrink-0 mt-2" />
-                              <span>{item}</span>
-                            </div>
-                          ))}
-                        </div>
+                      {/* Inline CTA */}
+                      <div className="pt-3 border-t border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <span className="text-xs text-brand-muted">
+                          Need help with {service.title}?
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => onOpenContact('business', service.title)}
+                          className="btn-gold inline-flex items-center justify-center space-x-2 text-xs sm:text-sm py-2.5 px-5 w-full sm:w-auto"
+                        >
+                          <span>Enquire About This Service</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </button>
                       </div>
-                    </div>
-
-                    {/* Inline CTA */}
-                    <div className="pt-3 border-t border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <span className="text-xs text-brand-muted">
-                        Need help with {service.title}?
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => onOpenContact('business', service.title)}
-                        className="btn-gold inline-flex items-center justify-center space-x-2 text-xs sm:text-sm py-2.5 px-5 w-full sm:w-auto"
-                      >
-                        <span>Enquire About This Service</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
                     </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

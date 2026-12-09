@@ -61,7 +61,24 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
       if (!formData.expertise.trim()) errs.expertise = 'Please select a community or program';
     }
     setErrors(errs);
-    return Object.keys(errs).length === 0;
+    const errorKeys = Object.keys(errs);
+    if (errorKeys.length > 0) {
+      const fieldIdMap: Record<string, string> = {
+        name: 'contact-name',
+        email: 'contact-email',
+        phone: 'contact-phone',
+        qualification: 'contact-qualification',
+        service: 'contact-service',
+        expertise: 'contact-program',
+      };
+      const firstInvalidEl = document.getElementById(fieldIdMap[errorKeys[0]]);
+      if (firstInvalidEl) {
+        firstInvalidEl.focus({ preventScroll: true });
+        firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      return false;
+    }
+    return true;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -218,6 +235,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
                     <input
                       id="contact-name"
                       type="text"
+                      autoComplete="name"
                       value={formData.name}
                       onChange={(e) => updateField('name', e.target.value)}
                       placeholder="Your full name"
@@ -232,6 +250,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
                     <input
                       id="contact-email"
                       type="email"
+                      autoComplete="email"
                       value={formData.email}
                       onChange={(e) => updateField('email', e.target.value)}
                       placeholder="your@email.com"
@@ -249,6 +268,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
                     <input
                       id="contact-phone"
                       type="tel"
+                      autoComplete="tel"
                       value={formData.phone}
                       onChange={(e) => updateField('phone', e.target.value)}
                       placeholder="+91 94089 67987"
@@ -261,7 +281,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
                   {formType === 'business' ? (
                     <div>
                       <label htmlFor="contact-company" className={lc}>Company / Firm Name</label>
-                      <input id="contact-company" type="text" value={formData.company} onChange={(e) => updateField('company', e.target.value)} placeholder="Your company name" className={ic('company')} />
+                      <input id="contact-company" type="text" autoComplete="organization" value={formData.company} onChange={(e) => updateField('company', e.target.value)} placeholder="Your company name" className={ic('company')} />
                     </div>
                   ) : (
                     <div>

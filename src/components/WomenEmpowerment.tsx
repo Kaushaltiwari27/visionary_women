@@ -24,11 +24,11 @@ export const WomenEmpowerment: React.FC<WomenEmpowermentProps> = ({ onOpenContac
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
       gsap.fromTo('.emp-heading', { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.emp-heading', start: 'top 85%' } });
+        { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', immediateRender: false, scrollTrigger: { trigger: '.emp-heading', start: 'top 85%' } });
       gsap.fromTo('.emp-pillar', { y: 24, opacity: 0 },
-        { y: 0, opacity: 1, stagger: 0.1, duration: 0.7, ease: 'power2.out', scrollTrigger: { trigger: '.emp-pillars', start: 'top 82%' } });
+        { y: 0, opacity: 1, stagger: 0.1, duration: 0.7, ease: 'power2.out', immediateRender: false, scrollTrigger: { trigger: '.emp-pillars', start: 'top 82%' } });
       gsap.fromTo('.emp-photo', { opacity: 0, scale: 0.97 },
-        { opacity: 1, scale: 1, duration: 1.0, ease: 'power2.out', scrollTrigger: { trigger: '.emp-photo', start: 'top 85%' } });
+        { opacity: 1, scale: 1, duration: 1.0, ease: 'power2.out', immediateRender: false, scrollTrigger: { trigger: '.emp-photo', start: 'top 85%' } });
     }, sectionRef);
     return () => ctx.revert();
   }, []);

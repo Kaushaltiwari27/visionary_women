@@ -13,7 +13,10 @@ import {
   Calculator,
   Video,
   BadgePercent,
-  ExternalLink
+  ExternalLink,
+  Search,
+  X,
+  ChevronsUpDown
 } from 'lucide-react';
 import { COURSE_SECTIONS, CourseItem } from '../data/courses';
 
@@ -122,13 +125,14 @@ interface CourseWithTrack extends CourseItem {
 
 export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact }) => {
   const [activeTrack, setActiveTrack] = useState<string>('all');
-  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [expandedIds, setExpandedIds] = useState<string[]>([]);
 
   const allCourses: CourseWithTrack[] = COURSE_SECTIONS.flatMap((group) =>
     group.courses.map((course) => ({ ...course, trackTitle: group.title }))
   );
 
-  const visibleCourses =
+  const trackFilteredCourses =
     activeTrack === 'all'
       ? allCourses
       : allCourses.filter((c) => {
@@ -136,8 +140,31 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
           return group?.courses.some((gc) => gc.id === c.id);
         });
 
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const visibleCourses = normalizedQuery
+    ? trackFilteredCourses.filter(
+        (c) =>
+          c.title.toLowerCase().includes(normalizedQuery) ||
+          c.subtitle.toLowerCase().includes(normalizedQuery) ||
+          c.trackTitle.toLowerCase().includes(normalizedQuery)
+      )
+    : trackFilteredCourses;
+
+  const allVisibleExpanded =
+    visibleCourses.length > 0 && visibleCourses.every((c) => expandedIds.includes(c.id));
+
   const toggleCourse = (id: string) => {
-    setExpandedId((prev) => (prev === id ? null : id));
+    setExpandedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const toggleExpandAll = () => {
+    if (allVisibleExpanded) {
+      setExpandedIds([]);
+    } else {
+      setExpandedIds(visibleCourses.map((c) => c.id));
+    }
   };
 
   return (
@@ -191,7 +218,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
         <div
           role="tablist"
           aria-label="Course tracks"
-          className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6 border-b border-brand-border"
+          className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-4 border-b border-brand-border"
         >
           <button
             type="button"
@@ -199,7 +226,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
             aria-selected={activeTrack === 'all'}
             onClick={() => {
               setActiveTrack('all');
-              setExpandedId(null);
+              setExpandedIds([]);
             }}
             className={`min-h-[48px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
               activeTrack === 'all'
@@ -217,7 +244,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
               aria-selected={activeTrack === group.id}
               onClick={() => {
                 setActiveTrack(group.id);
-                setExpandedId(null);
+                setExpandedIds([]);
               }}
               className={`min-h-[48px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
                 activeTrack === group.id
@@ -230,10 +257,66 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
           ))}
         </div>
 
+        {/* Quick Search + Expand/Collapse All Bar */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-6">
+          <div className="relative flex-1 max-w-md">
+            <Search className="w-4 h-4 text-brand-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search courses (e.g. GST, QuickBooks, AI, Python)..."
+              aria-label="Search courses"
+              className="w-full min-h-[44px] pl-10 pr-10 py-2 rounded-xl border border-brand-border bg-brand-bgAlt/60 text-sm text-brand-text placeholder-brand-muted/70 focus:bg-white focus:border-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-navy/10 transition-all"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-brand-muted hover:text-brand-navy hover:bg-brand-border/40 transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          <div className="flex items-center justify-between sm:justify-end gap-3">
+            <span className="text-xs text-brand-muted font-medium">
+              Showing {visibleCourses.length} of {trackFilteredCourses.length}
+            </span>
+            {visibleCourses.length > 0 && (
+              <button
+                type="button"
+                onClick={toggleExpandAll}
+                className="inline-flex items-center space-x-1.5 min-h-[44px] px-3.5 py-2 rounded-xl border border-brand-border bg-white text-xs font-semibold text-brand-navy hover:border-brand-navy hover:bg-brand-bgAlt transition-colors whitespace-nowrap"
+              >
+                <ChevronsUpDown className="w-3.5 h-3.5 text-brand-goldText" />
+                <span>{allVisibleExpanded ? 'Collapse All' : 'Expand All'}</span>
+              </button>
+            )}
+          </div>
+        </div>
+
         {/* Courses Accordion List */}
+        {visibleCourses.length === 0 ? (
+          <div className="text-center py-12 px-4 rounded-2xl border border-dashed border-brand-border bg-brand-bgAlt/50 space-y-3">
+            <Search className="w-7 h-7 mx-auto text-brand-muted/50" />
+            <p className="text-sm font-medium text-brand-text">
+              No courses found matching &ldquo;{searchQuery}&rdquo;
+            </p>
+            <button
+              type="button"
+              onClick={() => { setSearchQuery(''); setActiveTrack('all'); }}
+              className="btn-navy-ghost text-xs py-2 px-4"
+            >
+              Reset Filters
+            </button>
+          </div>
+        ) : (
         <div className="space-y-3">
           {visibleCourses.map((course) => {
-            const isOpen = expandedId === course.id;
+            const isOpen = expandedIds.includes(course.id);
             const isPriceOnRequest = course.price.toLowerCase().includes('request');
 
             return (
@@ -327,86 +410,94 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
                   </div>
                 </button>
 
-                {/* Inline Expanded Details */}
-                {isOpen && (
-                  <div className="border-t border-brand-border px-4 sm:px-6 py-5 sm:py-6 space-y-5 animate-fadeIn">
-                    {/* Subtitle + Mobile SkillBridge Note */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <p className="text-sm text-brand-muted leading-relaxed">
-                        {course.subtitle}
-                      </p>
-                      {course.priceNote && (
-                        <span className="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 self-start sm:self-auto whitespace-nowrap sm:hidden">
-                          {course.priceNote}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Meta: Duration, Mode, Recordings */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-brand-bgAlt rounded-xl p-3.5 border border-brand-border/60">
-                      <div className="flex items-center space-x-2 text-xs sm:text-sm text-brand-text font-medium">
-                        <Clock className="w-4 h-4 text-brand-gold flex-shrink-0" />
-                        <span>{course.duration}</span>
+                {/* Inline Expanded Details (Smooth CSS Height Transition) */}
+                <div
+                  aria-hidden={!isOpen}
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                    isOpen ? 'grid-rows-[1fr] opacity-100 visible' : 'grid-rows-[0fr] opacity-0 invisible'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="border-t border-brand-border px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+                      {/* Subtitle + Mobile SkillBridge Note */}
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <p className="text-sm text-brand-muted leading-relaxed">
+                          {course.subtitle}
+                        </p>
+                        {course.priceNote && (
+                          <span className="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 self-start sm:self-auto whitespace-nowrap sm:hidden">
+                            {course.priceNote}
+                          </span>
+                        )}
                       </div>
-                      <div className="flex items-center space-x-2 text-xs sm:text-sm text-brand-muted">
-                        <Monitor className="w-4 h-4 text-brand-navy flex-shrink-0" />
-                        <span>{course.mode}</span>
-                      </div>
-                      <div className="flex items-center space-x-2 text-xs sm:text-sm text-brand-muted">
-                        <Video className="w-4 h-4 text-brand-gold flex-shrink-0" />
-                        <span>30-Day Recording Access</span>
-                      </div>
-                    </div>
 
-                    {/* What You'll Learn */}
-                    <div className="space-y-2.5">
-                      <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-brand-text">
-                        What You&apos;ll Learn
-                      </h4>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                        {course.highlights.map((item, idx) => (
-                          <div
-                            key={idx}
-                            className="flex items-start space-x-2.5 p-3 bg-brand-bgAlt rounded-lg text-xs sm:text-sm text-brand-muted"
-                          >
-                            <CheckCircle2 className="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5" />
-                            <span>{item}</span>
-                          </div>
-                        ))}
+                      {/* Meta: Duration, Mode, Recordings */}
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-brand-bgAlt rounded-xl p-3.5 border border-brand-border/60">
+                        <div className="flex items-center space-x-2 text-xs sm:text-sm text-brand-text font-medium">
+                          <Clock className="w-4 h-4 text-brand-gold flex-shrink-0" />
+                          <span>{course.duration}</span>
+                        </div>
+                        <div className="flex items-center space-x-2 text-xs sm:text-sm text-brand-muted">
+                          <Monitor className="w-4 h-4 text-brand-navy flex-shrink-0" />
+                          <span>{course.mode}</span>
+                        </div>
+                        <div className="flex items-center space-x-2 text-xs sm:text-sm text-brand-muted">
+                          <Video className="w-4 h-4 text-brand-gold flex-shrink-0" />
+                          <span>30-Day Recording Access</span>
+                        </div>
                       </div>
-                    </div>
 
-                    {/* Certification */}
-                    <div className="flex items-center space-x-2.5 text-xs sm:text-sm text-brand-muted bg-brand-bgAlt px-3.5 py-2.5 rounded-lg border border-brand-border/60">
-                      <Award className="w-4 h-4 text-brand-gold flex-shrink-0" />
-                      <span>{course.certification}</span>
-                    </div>
+                      {/* What You'll Learn */}
+                      <div className="space-y-2.5">
+                        <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-brand-text">
+                          What You&apos;ll Learn
+                        </h4>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                          {course.highlights.map((item, idx) => (
+                            <div
+                              key={idx}
+                              className="flex items-start space-x-2.5 p-3 bg-brand-bgAlt rounded-lg text-xs sm:text-sm text-brand-muted"
+                            >
+                              <CheckCircle2 className="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5" />
+                              <span>{item}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
 
-                    {/* Actions */}
-                    <div className="pt-3 border-t border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <a
-                        href={course.pdfUrl}
-                        download={course.pdfFileName}
-                        className="inline-flex items-center justify-center space-x-2 min-h-[48px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-brand-border bg-white text-brand-navy hover:border-brand-navy hover:bg-brand-bgAlt transition-colors w-full sm:w-auto"
-                      >
-                        <Download className="w-4 h-4" />
-                        <span>Download Outline (PDF)</span>
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => onOpenContact('course', course.title)}
-                        className="btn-gold inline-flex items-center justify-center space-x-2 text-xs sm:text-sm py-2.5 px-5 w-full sm:w-auto"
-                      >
-                        <Send className="w-4 h-4" />
-                        <span>Enroll / Enquire Now</span>
-                      </button>
+                      {/* Certification */}
+                      <div className="flex items-center space-x-2.5 text-xs sm:text-sm text-brand-muted bg-brand-bgAlt px-3.5 py-2.5 rounded-lg border border-brand-border/60">
+                        <Award className="w-4 h-4 text-brand-gold flex-shrink-0" />
+                        <span>{course.certification}</span>
+                      </div>
+
+                      {/* Actions */}
+                      <div className="pt-3 border-t border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <a
+                          href={course.pdfUrl}
+                          download={course.pdfFileName}
+                          className="inline-flex items-center justify-center space-x-2 min-h-[48px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-brand-border bg-white text-brand-navy hover:border-brand-navy hover:bg-brand-bgAlt transition-colors w-full sm:w-auto"
+                        >
+                          <Download className="w-4 h-4" />
+                          <span>Download Outline (PDF)</span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => onOpenContact('course', course.title)}
+                          className="btn-gold inline-flex items-center justify-center space-x-2 text-xs sm:text-sm py-2.5 px-5 w-full sm:w-auto"
+                        >
+                          <Send className="w-4 h-4" />
+                          <span>Enroll / Enquire Now</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}
         </div>
+        )}
       </div>
     </section>
   );
