@@ -50,6 +50,38 @@ const FAQ_ITEMS: FaqItem[] = [
     linkText: 'Open the enquiry form',
     linkTarget: 'contact',
   },
+  {
+    id: 'faq-networking-wings',
+    question: 'What is Networking Wings, and who can join the community?',
+    answer:
+      'Networking Wings is Visionary Women’s structured professional networking community where women entrepreneurs, business owners, freelancers, consultants, and finance professionals connect, collaborate, and share genuine leads. You do not need an established practice to join—women starting their practice or exploring entrepreneurship are also welcome, subject to membership criteria.',
+    linkText: 'Request Networking Wings details',
+    linkTarget: 'contact',
+  },
+  {
+    id: 'faq-networking-meetings',
+    question: 'How do Networking Wings meetings and referrals work?',
+    answer:
+      'Meetings are held twice a month and include member introductions, feature presentations, knowledge-sharing sessions, guest interactions, and referral exchanges. Members also conduct one-to-one meetings to understand each other’s services and ideal clients, with introductions, referrals, and participation tracked on a monthly leaderboard. Location-specific leads are offered first to members in that city or region.',
+    linkText: 'Connect with our team',
+    linkTarget: 'contact',
+  },
+  {
+    id: 'faq-networking-categories',
+    question: 'How does category exclusivity work in Networking Wings?',
+    answer:
+      'To ensure fair opportunities, only two members are admitted per business or professional category on a first-come, first-served basis, and each member registers under and promotes one category only. Open categories include Virtual CFO, Direct & Indirect Taxes, Transfer Pricing, US & NRI Taxation, FEMA, Company Secretary, Internal Audit, Valuation, ESG, and more—and new niches can be requested if not listed.',
+    linkText: 'Inquire about open categories',
+    linkTarget: 'contact',
+  },
+  {
+    id: 'faq-networking-guidelines',
+    question: 'Can guests attend Networking Wings meetings, and what are the group guidelines?',
+    answer:
+      'Yes, members can invite guests to meetings subject to the group’s guest policy, helping prospective women professionals experience the community before joining. To keep the platform purposeful and productive, members are expected to keep their video camera on during meetings, join on time (within 10 minutes), and keep group messages strictly focused on networking and referrals.',
+    linkText: 'Request a guest invite',
+    linkTarget: 'contact',
+  },
 ];
 
 const COMPARISON_ROWS = [
