@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Minus, ArrowRight, ShieldCheck, Calendar } from 'lucide-react';
+import { Plus, Minus, ArrowRight } from 'lucide-react';
 
 interface FaqItem {
   id: string;
@@ -242,21 +242,6 @@ export const FaqSection: React.FC = () => {
                 </article>
               );
             })}
-          </div>
-
-          {/* E-E-A-T Trust & Freshness Footer */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-brand-border text-xs text-brand-muted">
-            <div className="flex items-center space-x-2">
-              <ShieldCheck className="w-4 h-4 text-brand-gold flex-shrink-0" />
-              <span>
-                Reviewed by <strong className="text-brand-navy">CA Crispee Morakhiya</strong> · Rated{' '}
-                <strong className="text-brand-navy">4.9★</strong> across 108 Google Reviews
-              </span>
-            </div>
-            <div className="flex items-center space-x-1.5">
-              <Calendar className="w-3.5 h-3.5 text-brand-gold flex-shrink-0" />
-              <time dateTime="2026-12-02">Last updated: December 2, 2026</time>
-            </div>
           </div>
         </div>
       </div>
