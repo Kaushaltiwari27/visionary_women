@@ -10,7 +10,6 @@ import {
   Minus,
   Sparkles,
   FileSpreadsheet,
-  Calculator,
   Video,
   BadgePercent,
   ExternalLink,
@@ -96,10 +95,10 @@ const getCourseIcon = (courseId: string) => {
         </div>
       );
 
-    case 'computation-of-income':
+    case 'us-accounting':
       return (
-        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-brand-navy/8 border border-brand-navy/20 text-brand-navy flex items-center justify-center flex-shrink-0">
-          <Calculator className="w-5 h-5" />
+        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-sky-50 border border-sky-200 text-brand-navy flex items-center justify-center flex-shrink-0">
+          <span className="text-[11px] font-extrabold tracking-tight text-brand-navy">US</span>
         </div>
       );
 
@@ -473,14 +472,18 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
 
                       {/* Actions */}
                       <div className="pt-3 border-t border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <a
-                          href={course.pdfUrl}
-                          download={course.pdfFileName}
-                          className="inline-flex items-center justify-center space-x-2 min-h-[48px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-brand-border bg-white text-brand-navy hover:border-brand-navy hover:bg-brand-bgAlt transition-colors w-full sm:w-auto"
-                        >
-                          <Download className="w-4 h-4" />
-                          <span>Download Outline (PDF)</span>
-                        </a>
+                        {course.pdfUrl ? (
+                          <a
+                            href={course.pdfUrl}
+                            download={course.pdfFileName}
+                            className="inline-flex items-center justify-center space-x-2 min-h-[48px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-brand-border bg-white text-brand-navy hover:border-brand-navy hover:bg-brand-bgAlt transition-colors w-full sm:w-auto"
+                          >
+                            <Download className="w-4 h-4" />
+                            <span>Download Outline (PDF)</span>
+                          </a>
+                        ) : (
+                          <span />
+                        )}
                         <button
                           type="button"
                           onClick={() => onOpenContact('course', course.title)}

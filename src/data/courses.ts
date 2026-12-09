@@ -8,8 +8,8 @@ export interface CourseItem {
   priceNote?: string;
   highlights: string[];
   certification: string;
-  pdfUrl: string;
-  pdfFileName: string;
+  pdfUrl?: string;
+  pdfFileName?: string;
   badge?: string;
 }
 
@@ -54,7 +54,7 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
         subtitle: 'Turn Everyday Finance Work into Smarter Workflows',
         duration: '8 Hours (4 × 2h or 2 × 4h)',
         mode: 'Online on Zoho Meetings',
-        price: 'Price on Request',
+        price: '₹5,000',
         badge: 'Certificate Course',
         highlights: [
           'Build your own prompting engine for trial balances, GST & MIS',
@@ -72,7 +72,7 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
         subtitle: 'From Excel-Based Work to Intelligent Finance Automation',
         duration: '6 Hours (Standard / Weekend)',
         mode: 'Online on Zoho Meetings',
-        price: 'Price on Request',
+        price: '₹1,499',
         badge: 'Level 1',
         highlights: [
           'Finance libraries: Pandas, NumPy, OpenPyXL, PDFPlumber, PyMuPDF & Streamlit',
@@ -131,6 +131,22 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
         pdfUrl: '/courses/mastering-xero-accounting.pdf',
         pdfFileName: 'Course_Outline_Xero.pdf',
       },
+      {
+        id: 'us-accounting',
+        title: 'Course on US Accounting',
+        subtitle: 'Practical US GAAP Bookkeeping, Month-End Close & Reporting',
+        duration: 'Online · Practical Training',
+        mode: 'Online on Zoho Meetings',
+        price: '₹3,500',
+        badge: 'Offshore Ready',
+        highlights: [
+          'US GAAP fundamentals, Chart of Accounts & accrual accounting',
+          'Accounts Receivable, Accounts Payable, payroll & sales tax workflows',
+          'Bank & credit card reconciliations and month-end close checklists',
+          'US financial statements, reporting packages & offshore client readiness',
+        ],
+        certification: 'Certificate of participation from Team Visionary Women',
+      },
     ],
   },
   {
@@ -174,7 +190,7 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
         subtitle: 'Ensure Compliance and Accuracy with Operational Efficiency',
         duration: '8 Hours (4 sessions × 2 hrs)',
         mode: 'Online · 100% Practical',
-        price: 'Price on Request',
+        price: '₹999',
         badge: 'Certificate Course',
         highlights: [
           'Trading account check-up: GSTR-1 turnover match, ITC & closing stock',
@@ -185,24 +201,6 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
         certification: 'Certificate of participation from Team Visionary Women',
         pdfUrl: '/courses/accounts-finalization.pdf',
         pdfFileName: 'Course_Outline_Accounts_Finalization.pdf',
-      },
-      {
-        id: 'computation-of-income',
-        title: 'Course on Computation of Income',
-        subtitle: 'Direct Taxes, Five Heads of Income & Tax Regime Comparison',
-        duration: '12 Hours (6 sessions × 2 hrs)',
-        mode: 'Online · 100% Practical',
-        price: 'Price on Request',
-        badge: 'Certificate Course',
-        highlights: [
-          'Residential status & all 5 heads: Salary, House Property, Business, CG, IFOS',
-          'Sec 44AD/44ADA, Capital Gains exemptions (54/54EC) & Clubbing',
-          'Chapter VI-A deductions (80C, 80D, 80G, 80GG, 80TTB) & loss set-off',
-          'Old vs New Regime, 87A rebate, 234A/B/C interest & ITR e-filing',
-        ],
-        certification: 'Certificate of participation from Team Visionary Women',
-        pdfUrl: '/courses/computation-of-income.pdf',
-        pdfFileName: 'Course_Outline_Computation_of_Income.pdf',
       },
       {
         id: 'gst-essentials-3-days',
