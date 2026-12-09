@@ -55,6 +55,7 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
         duration: '8 Hours (4 × 2h or 2 × 4h)',
         mode: 'Online on Zoho Meetings',
         price: '₹5,000',
+        priceNote: 'SkillBridge Member (50% OFF): ₹2,500',
         badge: 'Certificate Course',
         highlights: [
           'Build your own prompting engine for trial balances, GST & MIS',
@@ -73,6 +74,7 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
         duration: '6 Hours (Standard / Weekend)',
         mode: 'Online on Zoho Meetings',
         price: '₹1,499',
+        priceNote: 'SkillBridge Member (50% OFF): ₹750',
         badge: 'Level 1',
         highlights: [
           'Finance libraries: Pandas, NumPy, OpenPyXL, PDFPlumber, PyMuPDF & Streamlit',
@@ -138,6 +140,7 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
         duration: 'Online · Practical Training',
         mode: 'Online on Zoho Meetings',
         price: '₹3,500',
+        priceNote: 'SkillBridge Member (50% OFF): ₹1,750',
         badge: 'Offshore Ready',
         highlights: [
           'US GAAP fundamentals, Chart of Accounts & accrual accounting',
@@ -191,6 +194,7 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
         duration: '8 Hours (4 sessions × 2 hrs)',
         mode: 'Online · 100% Practical',
         price: '₹999',
+        priceNote: 'SkillBridge Member (50% OFF): ₹500',
         badge: 'Certificate Course',
         highlights: [
           'Trading account check-up: GSTR-1 turnover match, ITC & closing stock',
