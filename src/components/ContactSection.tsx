@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, Mail, MapPin, Send, CheckCircle2, Building2, UserCheck, Clock, ShieldCheck, Linkedin, Youtube, MessageCircle, Star, Loader2 } from 'lucide-react';
-import { BRAND_INFO, SOCIAL_LINKS } from '../data/content';
+import { Send, CheckCircle2, Building2, UserCheck, ShieldCheck, Loader2 } from 'lucide-react';
 
 interface ContactSectionProps {
   initialMode?: string;
@@ -180,10 +179,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 xl:gap-12 items-start">
-
-          {/* Form */}
-          <div className="lg:col-span-7 card-base p-5 sm:p-7 lg:p-8">
+        {/* Form */}
+        <div className="w-full card-base p-5 sm:p-7 lg:p-8">
             {isSubmitted ? (
               <div className="py-10 sm:py-12 text-center space-y-5">
                 <div className="w-14 h-14 rounded-full bg-brand-gold/10 border border-brand-gold/20 text-brand-gold flex items-center justify-center mx-auto">
@@ -372,77 +369,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
                   <span>Your information is kept strictly confidential.</span>
                 </div>
               </form>
-            )}
-          </div>
-
-          {/* Contact Info */}
-          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4">
-            {[
-              { icon: Phone, color: 'bg-brand-navy', label: 'Phone', value: BRAND_INFO.phone, href: `tel:${BRAND_INFO.phone}`, sub: 'Mon to Sat, 9:30 AM to 6:30 PM' },
-              { icon: Mail, color: 'bg-brand-gold', label: 'Email', value: BRAND_INFO.email, href: `mailto:${BRAND_INFO.email}`, sub: 'Response within 24 hours' },
-            ].map((item) => (
-              <div key={item.label} className="card-base p-4 sm:p-5 flex items-start space-x-3 sm:space-x-4 hover:shadow-card-hover transition-all h-full">
-                <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg ${item.color} text-white flex items-center justify-center flex-shrink-0`}>
-                  <item.icon className="w-4 h-4" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-xs font-semibold uppercase tracking-[0.1em] text-brand-muted mb-1">{item.label}</div>
-                  <a href={item.href} className="text-xs sm:text-sm font-semibold text-brand-navy hover:text-brand-gold transition-colors break-all">{item.value}</a>
-                  <p className="text-xs text-brand-muted mt-0.5">{item.sub}</p>
-                </div>
-              </div>
-            ))}
-
-            <div className="card-base p-4 sm:p-5 flex items-start space-x-3 sm:space-x-4 hover:shadow-card-hover transition-all sm:col-span-2 lg:col-span-1">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-brand-bgAlt border border-brand-border text-brand-navy flex items-center justify-center flex-shrink-0">
-                <MapPin className="w-4 h-4" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-xs font-semibold uppercase tracking-[0.1em] text-brand-muted mb-1">Office · Surat | Pune</div>
-                <div className="text-xs sm:text-sm text-brand-text leading-relaxed">{BRAND_INFO.address}</div>
-                <p className="text-xs text-brand-muted mt-0.5">Pan-India services available</p>
-              </div>
-            </div>
-
-            <div className="card-base p-4 sm:p-5 flex items-center space-x-3 sm:col-span-2 lg:col-span-1">
-              <Clock className="w-4 h-4 text-brand-gold flex-shrink-0" />
-              <div className="text-xs text-brand-muted">
-                <strong className="text-brand-text">Hours:</strong>{' '}Mon to Sat, 9:30 AM to 6:30 PM IST
-              </div>
-            </div>
-
-            {/* Clean Official Social Channels */}
-            <div className="card-base p-4 sm:p-5 sm:col-span-2 lg:col-span-1 space-y-3">
-              <div className="text-xs font-semibold uppercase tracking-[0.1em] text-brand-muted">
-                Official Channels
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {SOCIAL_LINKS.map((item) => {
-                  const Icon =
-                    item.platform === 'linkedin'
-                      ? Linkedin
-                      : item.platform === 'youtube'
-                      ? Youtube
-                      : item.platform === 'whatsapp'
-                      ? MessageCircle
-                      : Star;
-                  return (
-                    <a
-                      key={item.id}
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center space-x-1.5 min-h-[48px] px-3.5 py-2 rounded-lg border border-brand-border bg-brand-bgAlt hover:border-brand-navy hover:bg-brand-navy hover:text-white text-brand-navy text-xs font-medium transition-all"
-                    >
-                      <Icon className="w-3.5 h-3.5 flex-shrink-0" />
-                      <span>{item.label}</span>
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
+          )}
         </div>
       </div>
     </section>
