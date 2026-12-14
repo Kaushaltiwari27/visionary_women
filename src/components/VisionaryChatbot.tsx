@@ -29,19 +29,15 @@ interface ChatMessage {
 const INITIAL_SUGGESTIONS = [
   'All course PDFs',
   'What services do you offer?',
-  'Courses & fees?',
-  'Who is the founder?',
   'New Dec 2026 Batch',
-  'SkillBridge 50% OFF',
+  'Contact & offices',
 ];
 
 const WELCOME_MESSAGE: ChatMessage = {
   id: 'welcome',
   sender: 'bot',
-  text:
-    `Hello! Welcome to **Visionary Women™**.\n\n` +
-    `Ask me anything from the website—our business services, AI & finance courses, SkillBridge discounts, Networking Wings, leadership team, or office details.`,
-  sourceLabel: 'Visionary AI Guide',
+  text: `Hi! Ask anything in **any language**—I'll bring you the exact answer, course PDF, or direct link.`,
+  sourceLabel: 'Visionary AI',
   followUps: INITIAL_SUGGESTIONS,
 };
 
@@ -268,87 +264,52 @@ export const VisionaryChatbot: React.FC<VisionaryChatbotProps> = ({ onOpenContac
                     <FormattedMessage text={msg.text} />
 
                     {msg.attachments && msg.attachments.length > 0 && (
-                      <div className="space-y-2 pt-1">
-                        {msg.attachments.map((att, idx) =>
-                          att.type === 'pdf' ? (
-                            <div
-                              key={idx}
-                              className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-brand-bgAlt border border-brand-border hover:border-brand-gold/60 transition-colors"
-                            >
-                              <div className="flex items-center gap-2.5 min-w-0">
-                                <div className="w-8 h-8 rounded-lg bg-brand-navy/10 text-brand-navy flex items-center justify-center flex-shrink-0">
-                                  <FileText className="w-4 h-4" />
-                                </div>
-                                <div className="min-w-0">
-                                  <p className="text-xs font-semibold text-brand-navy truncate">
-                                    {att.title}
-                                  </p>
-                                  {att.subtitle && (
-                                    <p className="text-[10px] text-brand-muted truncate">
-                                      {att.subtitle}
-                                    </p>
-                                  )}
-                                </div>
+                      <div className="space-y-1.5 pt-1">
+                        {msg.attachments.map((att, idx) => (
+                          <div
+                            key={idx}
+                            className="flex items-center justify-between gap-2 p-2 rounded-xl bg-brand-bgAlt border border-brand-border hover:border-brand-gold/60 transition-colors"
+                          >
+                            <div className="flex items-center gap-2 min-w-0">
+                              <div className="w-7 h-7 rounded-lg bg-brand-navy/10 text-brand-navy flex items-center justify-center flex-shrink-0">
+                                <FileText className="w-3.5 h-3.5" />
                               </div>
+                              <div className="min-w-0">
+                                <p className="text-xs font-semibold text-brand-navy truncate">
+                                  {att.title}
+                                </p>
+                                {att.subtitle && (
+                                  <p className="text-[10px] text-brand-muted truncate">
+                                    {att.subtitle}
+                                  </p>
+                                )}
+                              </div>
+                            </div>
 
-                              <div className="flex items-center gap-1 flex-shrink-0">
-                                <a
-                                  href={att.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  title="Open PDF"
-                                  aria-label={`Open ${att.title}`}
-                                  className="px-2 py-1 rounded-lg bg-white border border-brand-border hover:border-brand-navy text-[10px] font-semibold text-brand-navy inline-flex items-center gap-1 transition-colors"
-                                >
-                                  <span>Open</span>
-                                  <ExternalLink className="w-2.5 h-2.5" />
-                                </a>
-                                <a
-                                  href={att.url}
-                                  download={att.fileName || true}
-                                  title="Download PDF"
-                                  aria-label={`Download ${att.title}`}
-                                  className="p-1.5 rounded-lg bg-brand-navy hover:bg-[#0f1f3d] text-white inline-flex items-center justify-center transition-colors"
-                                >
-                                  <Download className="w-3 h-3" />
-                                </a>
-                              </div>
+                            <div className="flex items-center gap-1 flex-shrink-0">
+                              <a
+                                href={att.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                title="Open PDF"
+                                aria-label={`Open ${att.title}`}
+                                className="px-2 py-1 rounded-lg bg-white border border-brand-border hover:border-brand-navy text-[10px] font-semibold text-brand-navy inline-flex items-center gap-1 transition-colors"
+                              >
+                                <span>Open</span>
+                                <ExternalLink className="w-2.5 h-2.5" />
+                              </a>
+                              <a
+                                href={att.url}
+                                download={att.fileName || true}
+                                title="Download PDF"
+                                aria-label={`Download ${att.title}`}
+                                className="p-1.5 rounded-lg bg-brand-navy hover:bg-[#0f1f3d] text-white inline-flex items-center justify-center transition-colors"
+                              >
+                                <Download className="w-3 h-3" />
+                              </a>
                             </div>
-                          ) : (
-                            <div
-                              key={idx}
-                              className="rounded-xl bg-brand-bgAlt border border-brand-border p-2 space-y-1.5"
-                            >
-                              <div className="flex items-center justify-between gap-2">
-                                <div className="min-w-0">
-                                  <p className="text-[11px] font-semibold text-brand-navy truncate">
-                                    {att.title}
-                                  </p>
-                                  {att.subtitle && (
-                                    <p className="text-[10px] text-brand-muted truncate">
-                                      {att.subtitle}
-                                    </p>
-                                  )}
-                                </div>
-                                <a
-                                  href={att.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="text-[10px] font-semibold text-brand-navy hover:text-brand-goldText inline-flex items-center gap-0.5 flex-shrink-0"
-                                >
-                                  <span>View</span>
-                                  <ExternalLink className="w-2.5 h-2.5" />
-                                </a>
-                              </div>
-                              <img
-                                src={att.url}
-                                alt={att.title}
-                                className="w-full max-h-40 object-contain rounded-lg bg-white border border-brand-border/60"
-                                loading="lazy"
-                              />
-                            </div>
-                          )
-                        )}
+                          </div>
+                        ))}
                       </div>
                     )}
 

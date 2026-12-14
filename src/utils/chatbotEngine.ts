@@ -2,15 +2,12 @@ import {
   BRAND_INFO,
   CO_FOUNDERS_DATA,
   SERVICES_DATA,
-  BENEFITS_DATA,
   GOALS_DATA,
-  FUTURE_PLAN_DATA,
   SOCIAL_LINKS,
   USEFUL_LINKS,
 } from '../data/content';
 import { COURSE_SECTIONS } from '../data/courses';
-import { GOOGLE_REVIEWS, GOOGLE_REVIEWS_META } from '../data/reviews';
-import { MEMORIES_PHOTOS } from '../data/memories';
+import { GOOGLE_REVIEWS_META } from '../data/reviews';
 
 export interface ChatAction {
   label: string;
@@ -20,7 +17,7 @@ export interface ChatAction {
 }
 
 export interface ChatAttachment {
-  type: 'pdf' | 'image';
+  type: 'pdf';
   title: string;
   url: string;
   fileName?: string;
@@ -128,7 +125,6 @@ const STOP_WORDS = new Set([
   'information',
 ]);
 
-// Hinglish / romanized Indian language normalization to English concepts
 const HINGLISH_MAP: Record<string, string[]> = {
   kaun: ['who'],
   kon: ['who'],
@@ -208,7 +204,6 @@ function isPureLatinOrAscii(text: string): boolean {
   return /^[\x00-\x7F\u00C0-\u024F\s₹]+$/.test(text);
 }
 
-// Free, zero-key public translation helper with fast timeout and graceful fallback
 async function translateText(
   text: string,
   targetLang: string,
@@ -244,58 +239,40 @@ async function translateText(
 function buildKnowledgeBase(): KnowledgeEntry[] {
   const entries: KnowledgeEntry[] = [];
 
-  // 1. Brand Overview & Hero Value Proposition
+  // 1. Brand Overview
   entries.push({
     id: 'about-overview',
     title: 'About Visionary Women™',
-    sourceLabel: 'Brand Overview & Hero',
+    sourceLabel: 'About',
     keywords: [
       'about', 'overview', 'company', 'firm', 'platform', 'tagline', 'rise',
       'lifting', 'who', 'what', 'intro', 'introduction', 'purpose',
       'community', 'network', 'upskill', 'grow', 'women-led', 'people',
     ],
-    boostPhrases: [
-      'what is visionary women',
-      'about visionary women',
-      'who are you',
-      'tell me about visionary women',
-      'what does visionary women do',
-    ],
+    boostPhrases: ['what is visionary women', 'about visionary women', 'who are you'],
     answer:
-      `**${BRAND_INFO.name}** ("*${BRAND_INFO.tagline}*") is a women-led professional services firm and empowerment platform based in **${BRAND_INFO.locations.join(' & ')}**, led by **${BRAND_INFO.founder.name}**.\n\n` +
-      `• **For Businesses:** Accounting, taxation, ROC compliance, auditing, Virtual CFO, RERA/FEMA legal, and corporate branding services.\n` +
-      `• **For Women Professionals:** Flexible, remote-first work opportunities for qualified women CAs, CSs, CMAs, and accountants so they can grow without compromising personal responsibilities.\n` +
-      `• **4 Core Pillars:** Community · Network · Upskill · Grow.\n` +
-      `• **Google Rating:** **${GOOGLE_REVIEWS_META.rating}★** across ${GOOGLE_REVIEWS_META.totalReviews} reviews.`,
+      `**${BRAND_INFO.name}** (*"${BRAND_INFO.tagline}"*) is a women-led professional services firm in **${BRAND_INFO.locations.join(' & ')}**, founded by **${BRAND_INFO.founder.name}**.\n\n` +
+      `We deliver **Accounting, Taxation, ROC, Audit, Virtual CFO & Legal** services to businesses while providing flexible, remote-first work opportunities for qualified women CAs, CSs, and CMAs.`,
     actions: [
+      { label: 'Go to About', targetSection: 'about' },
       { label: 'Explore Services', targetSection: 'services' },
-      { label: 'Meet the Team', targetSection: 'team' },
     ],
-    followUps: ['What services do you offer?', 'Who is the founder?', 'All course PDFs'],
+    followUps: ['What services do you offer?', 'All course PDFs'],
   });
 
   // 2. Founder: CA Crispee Morakhiya
   entries.push({
     id: 'founder-crispee',
     title: BRAND_INFO.founder.name,
-    sourceLabel: 'Meet Our Team · Founder',
+    sourceLabel: 'Founder',
     keywords: [
       'founder', 'crispee', 'morakhiya', 'owner', 'started', 'leader', 'ceo',
-      'icai', 'surat', 'tax', 'guru', 'taxguru', 'chartered', 'accountant', 'cs',
-      'top 4', 'mentor',
+      'icai', 'surat', 'tax', 'guru', 'taxguru', 'chartered', 'accountant', 'cs', 'mentor',
     ],
-    boostPhrases: [
-      'who is the founder',
-      'crispee morakhiya',
-      'about founder',
-      'who started visionary women',
-    ],
+    boostPhrases: ['who is the founder', 'crispee morakhiya', 'about founder'],
     answer:
       `**${BRAND_INFO.founder.name}** — *${BRAND_INFO.founder.title}* (Surat, India)\n\n` +
-      `"${BRAND_INFO.founder.quote}"\n\n` +
-      `**Credentials & Highlights:**\n` +
-      BRAND_INFO.founder.bioDetails.map((b) => `• ${b}`).join('\n') +
-      `\n\n**Vision:** *${BRAND_INFO.founder.visionQuote}*`,
+      `CA & CS qualification background, **ICAI Surat Mentor**, and published **Tax Guru** author leading Visionary Women’s remote-first empowerment platform.`,
     actions: [
       { label: 'View Team Section', targetSection: 'team' },
       { label: 'LinkedIn Profile', url: BRAND_INFO.founder.linkedinUrl },
@@ -307,18 +284,15 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
   entries.push({
     id: 'cofounders-all',
     title: 'Leadership & Co-Founders',
-    sourceLabel: 'Meet Our Team',
+    sourceLabel: 'Team',
     keywords: [
       'team', 'cofounder', 'co-founder', 'cofounders', 'co-founders',
       'leadership', 'itisha', 'baid', 'meenakshi', 'sharma', 'members', 'leaders',
     ],
     boostPhrases: ['meet our team', 'who are the co-founders', 'team members', 'leadership team'],
     answer:
-      `Visionary Women is led by **${BRAND_INFO.founder.name}** (Founder, Surat) and two Co-Founders:\n\n` +
-      CO_FOUNDERS_DATA.map(
-        (cf) =>
-          `• **${cf.name}** (${cf.role} · ${cf.location})\n  *Focus:* ${cf.focusArea}\n  *Credentials:* ${cf.badges.join(', ')}`
-      ).join('\n\n'),
+      `Led by **${BRAND_INFO.founder.name}** (Founder) and Co-Founders:\n` +
+      CO_FOUNDERS_DATA.map((cf) => `• **${cf.name}** (${cf.location}) — ${cf.focusArea}`).join('\n'),
     actions: [{ label: 'Meet Our Team', targetSection: 'team' }],
     followUps: ['Tell me about Itisha Baid', 'Tell me about CS Meenakshi Sharma'],
   });
@@ -327,176 +301,134 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
     entries.push({
       id: `cofounder-${cf.id}`,
       title: cf.name,
-      sourceLabel: `Meet Our Team · ${cf.role}`,
+      sourceLabel: cf.role,
       keywords: [
         ...normalize(cf.name).split(' '),
         ...normalize(cf.location).split(' '),
         ...normalize(cf.badges.join(' ')).split(' '),
         ...normalize(cf.focusArea).split(' '),
-        ...normalize(cf.summary).split(' '),
       ],
       boostPhrases: [cf.name.toLowerCase()],
       answer:
         `**${cf.name}** — *${cf.role}* (${cf.location})\n` +
-        `**Focus:** ${cf.focusArea}\n\n` +
-        `${cf.summary}\n\n` +
-        `**Highlights:**\n` +
-        cf.highlights.map((h) => `• ${h}`).join('\n'),
+        `${cf.summary}`,
       actions: [
-        { label: 'View Team', targetSection: 'team' },
-        { label: 'LinkedIn', url: cf.linkedinUrl },
+        { label: 'View in Team', targetSection: 'team' },
+        { label: 'LinkedIn Profile', url: cf.linkedinUrl },
       ],
-      followUps: ['Who is the founder?', 'What services do you offer?'],
+      followUps: ['Who is the founder?'],
     });
   });
 
-  // 4. All Services Overview + Each Service Vertical
+  // 4. Services Overview + Individual Verticals
   entries.push({
     id: 'services-all',
-    title: 'All 6 Business Service Verticals',
-    sourceLabel: 'Services Showcase',
+    title: 'Business Services',
+    sourceLabel: 'Services',
     keywords: [
       'service', 'services', 'business', 'businesses', 'offer', 'offerings',
       'solutions', 'outsource', 'outsourcing', 'verticals', 'support',
     ],
-    boostPhrases: [
-      'what services',
-      'all services',
-      'services offered',
-      'business services',
-      'how can you help my business',
-    ],
+    boostPhrases: ['what services', 'all services', 'services offered', 'business services'],
     answer:
-      `Visionary Women provides **6 core business service verticals** led by qualified CAs, CSs, and CMAs:\n\n` +
-      SERVICES_DATA.map((s, idx) => `${idx + 1}. **${s.title}** (${s.category}) — ${s.shortDesc}`).join('\n'),
+      `Visionary Women offers **6 core business service verticals** led by qualified CAs, CSs, and CMAs:\n` +
+      SERVICES_DATA.map((s, idx) => `${idx + 1}. **${s.title}**`).join('\n'),
     actions: [
-      { label: 'Explore Services', targetSection: 'services' },
+      { label: 'Explore Services Section', targetSection: 'services' },
       { label: 'Enquire for Business', targetSection: 'contact', contactMode: 'business' },
     ],
-    followUps: ['Tell me about Virtual CFO', 'GST & Tax services?', 'Legal & RERA services?'],
+    followUps: ['Virtual CFO details', 'GST & Tax services'],
   });
 
   SERVICES_DATA.forEach((s) => {
     entries.push({
       id: `service-${s.id}`,
       title: s.title,
-      sourceLabel: `Services · ${s.category}`,
+      sourceLabel: s.category,
       keywords: [
         ...normalize(s.title).split(' '),
         ...normalize(s.category).split(' '),
         ...normalize(s.shortDesc).split(' '),
         ...normalize(s.features.join(' ')).split(' '),
-        ...normalize(s.deliverables.join(' ')).split(' '),
       ],
       boostPhrases: [s.title.toLowerCase(), s.category.toLowerCase()],
       answer:
         `**${s.title}** (*${s.category}*)\n` +
         `${s.shortDesc}\n\n` +
-        `**Key Capabilities:**\n` +
-        s.features.map((f) => `• ${f}`).join('\n') +
-        `\n\n**Deliverables:**\n` +
-        s.deliverables.map((d) => `• ${d}`).join('\n'),
+        `**Includes:** ${s.features.slice(0, 3).join(' · ')}.`,
       actions: [
-        { label: 'View in Services', targetSection: 'services' },
-        { label: 'Request This Service', targetSection: 'contact', contactMode: 'business' },
+        { label: 'View Service Details', targetSection: 'services' },
+        { label: 'Request Service', targetSection: 'contact', contactMode: 'business' },
       ],
-      followUps: ['See all 6 services', 'How do I contact you?'],
+      followUps: ['See all 6 services'],
     });
   });
 
-  // 5. All Course PDFs Directory (Direct PDF access)
+  // 5. All Course PDFs Directory
   entries.push({
     id: 'courses-pdfs-all',
     title: 'All Course Outline PDFs',
-    sourceLabel: 'Courses · Official PDFs',
+    sourceLabel: 'Course PDFs',
     keywords: ['pdf', 'pdfs', 'outline', 'syllabus', 'brochure', 'download', 'course', 'courses'],
-    boostPhrases: [
-      'all course pdf',
-      'all course pdfs',
-      'course pdf',
-      'course pdfs',
-      'syllabus pdf',
-      'download pdf',
-      'course outline',
-    ],
-    answer:
-      `Here are all **${VERIFIED_COURSE_PDFS.length} official course outline PDFs** directly from the Visionary Women website — click **Open** or **Download** on any course below:`,
+    boostPhrases: ['all course pdf', 'all course pdfs', 'course pdf', 'course pdfs', 'syllabus pdf', 'download pdf'],
+    answer: `Here are all **${VERIFIED_COURSE_PDFS.length} official course outline PDFs** — open or download directly:`,
     attachments: VERIFIED_COURSE_PDFS,
-    actions: [
-      { label: 'Browse All Courses', targetSection: 'courses' },
-      { label: 'Register for Sessions', url: USEFUL_LINKS[0]?.url },
-    ],
-    followUps: ['New Dec 2026 Batch details', 'What is SkillBridge 50% OFF?'],
+    actions: [{ label: 'Go to Courses Section', targetSection: 'courses' }],
+    followUps: ['New Dec 2026 Batch', 'SkillBridge 50% OFF'],
   });
 
-  // 6. All Courses Overview + Individual Courses (with direct PDF + QR/Poster attachments!)
+  // 6. All Courses Overview + Individual Courses
   const allCourses = COURSE_SECTIONS.flatMap((sec) =>
-    sec.courses.map((c) => ({ ...c, trackTitle: sec.title, trackLabel: sec.label }))
+    sec.courses.map((c) => ({ ...c, trackTitle: sec.title }))
   );
 
   entries.push({
     id: 'courses-all',
-    title: 'All Practical Training & Certificate Courses',
-    sourceLabel: 'Courses & Training',
+    title: 'Training & Certificate Courses',
+    sourceLabel: 'Courses',
     keywords: [
       'course', 'courses', 'training', 'workshop', 'workshops', 'learn',
       'certificate', 'fees', 'fee', 'price', 'pricing', 'cost', 'zoho', 'online',
       'program', 'programs', 'tracks',
     ],
-    boostPhrases: [
-      'what courses',
-      'all courses',
-      'courses and fees',
-      'training programs',
-      'course fees',
-      'list of courses',
-    ],
+    boostPhrases: ['what courses', 'all courses', 'courses and fees', 'training programs', 'course fees'],
     answer:
-      `Visionary Women offers **${allCourses.length} practical, screen-sharing courses** across 4 tracks (with **50% OFF** for SkillBridge Members):\n\n` +
-      COURSE_SECTIONS.map(
-        (sec) =>
-          `**${sec.title}**\n` +
-          sec.courses.map((c) => `• **${c.title}** — ${c.price} (${c.duration})`).join('\n')
-      ).join('\n\n'),
+      `We offer **${allCourses.length} practical courses** across AI Automation, Cloud Accounting (QBO/Xero/US), Power BI, Accounts Finalization & GST — with **50% OFF** for SkillBridge Members.`,
     actions: [
-      { label: 'Browse Courses', targetSection: 'courses' },
-      { label: 'Register for Sessions', url: USEFUL_LINKS[0]?.url },
+      { label: 'Browse All Courses', targetSection: 'courses' },
+      { label: 'Register Form', url: USEFUL_LINKS[0]?.url },
     ],
-    followUps: ['All course PDFs', 'New Dec 2026 Batch details', 'What is SkillBridge 50% OFF?'],
+    followUps: ['All course PDFs', 'New Dec 2026 Batch'],
   });
 
   allCourses.forEach((c) => {
-    const attachments: ChatAttachment[] = [];
-    if (c.pdfUrl) {
-      attachments.push({
-        type: 'pdf',
-        title: `${c.title} — Course Outline`,
-        url: c.pdfUrl,
-        fileName: c.pdfFileName || `${c.id}.pdf`,
-        subtitle: 'Official Course Outline PDF',
-      });
-    }
+    const attachments: ChatAttachment[] = c.pdfUrl
+      ? [
+          {
+            type: 'pdf',
+            title: `${c.title} — Outline`,
+            url: c.pdfUrl,
+            fileName: c.pdfFileName || `${c.id}.pdf`,
+            subtitle: 'Official Course Outline PDF',
+          },
+        ]
+      : [];
+
+    const actions: ChatAction[] = [
+      { label: 'View in Courses', targetSection: 'courses' },
+      { label: 'Enquire / Register', targetSection: 'contact', contactMode: 'professional' },
+    ];
     if (c.qrImageUrl) {
-      attachments.push({
-        type: 'image',
-        title: 'Batch Registration QR Code',
-        url: c.qrImageUrl,
-        subtitle: 'Scan to register for New Batch',
-      });
+      actions.push({ label: 'Registration QR', url: c.qrImageUrl });
     }
     if (c.posterUrl) {
-      attachments.push({
-        type: 'image',
-        title: 'Batch Poster',
-        url: c.posterUrl,
-        subtitle: c.batchSchedule || c.duration,
-      });
+      actions.push({ label: 'Batch Poster', url: c.posterUrl });
     }
 
     entries.push({
       id: `course-${c.id}`,
       title: c.title,
-      sourceLabel: `Courses · ${c.trackTitle}`,
+      sourceLabel: c.trackTitle,
       keywords: [
         ...normalize(c.title).split(' '),
         ...normalize(c.subtitle).split(' '),
@@ -511,77 +443,57 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
         ...(c.isNewBatch ? ['new batch', 'december batch', 'level 2 batch', 'upcoming batch', 'batch qr'] : []),
       ],
       answer:
-        `**${c.title}**${c.badge ? ` (${c.badge})` : ''}\n` +
-        `${c.subtitle}\n\n` +
-        `• **Duration:** ${c.duration}\n` +
-        `• **Mode:** ${c.mode}\n` +
-        `• **Fee:** **${c.price}**${c.priceNote ? ` — *${c.priceNote}*` : ''}\n` +
-        (c.batchSchedule ? `• **Schedule:** ${c.batchSchedule}\n` : '') +
-        `• **Certification:** ${c.certification}\n\n` +
-        `**What You'll Learn:**\n` +
-        c.highlights.map((h) => `• ${h}`).join('\n'),
+        `**${c.title}**\n` +
+        `• **Fee:** **${c.price}**${c.priceNote ? ` (*${c.priceNote}*)` : ''}\n` +
+        `• **Schedule / Mode:** ${c.duration} · ${c.mode}`,
       attachments: attachments.length > 0 ? attachments : undefined,
-      actions: [
-        { label: 'View Course', targetSection: 'courses' },
-        { label: 'Enquire / Register', targetSection: 'contact', contactMode: 'professional' },
-      ],
-      followUps: ['All course PDFs', 'What is SkillBridge 50% OFF?'],
+      actions,
+      followUps: ['All course PDFs', 'SkillBridge 50% OFF'],
     });
   });
 
-  // Extra verified PDF present in public/courses/computation-of-income.pdf
+  // Extra verified PDF in public/courses/
   entries.push({
     id: 'course-computation-of-income',
     title: 'Course on Computation of Income',
-    sourceLabel: 'Courses · Official PDF',
+    sourceLabel: 'Course PDF',
     keywords: ['computation', 'income', 'tax', 'itr', 'pdf', 'outline', 'syllabus', 'course'],
     boostPhrases: ['computation of income', 'computation of income pdf'],
-    answer:
-      `**Course on Computation of Income**\n` +
-      `Here is the official course outline PDF directly from Visionary Women:`,
+    answer: `**Course on Computation of Income** — open or download the official outline PDF below:`,
     attachments: [
       {
         type: 'pdf',
-        title: 'Computation of Income — Course Outline',
+        title: 'Computation of Income — Outline',
         url: '/courses/computation-of-income.pdf',
         fileName: 'Course_Outline_Computation_of_Income.pdf',
         subtitle: 'Official Course Outline PDF',
       },
     ],
-    actions: [
-      { label: 'View Courses Section', targetSection: 'courses' },
-      { label: 'Enquire About This Course', targetSection: 'contact', contactMode: 'professional' },
-    ],
-    followUps: ['All course PDFs', 'GST Essentials course details'],
+    actions: [{ label: 'Go to Courses Section', targetSection: 'courses' }],
+    followUps: ['All course PDFs'],
   });
 
   // 7. SkillBridge Membership
   entries.push({
     id: 'skillbridge',
     title: 'SkillBridge Membership (50% OFF)',
-    sourceLabel: 'SkillBridge Membership',
-    keywords: [
-      'skillbridge', 'skill', 'bridge', 'discount', '50%', 'membership',
-      'member', 'recordings', '30-day', 'offer', 'off', 'half',
-    ],
+    sourceLabel: 'SkillBridge',
+    keywords: ['skillbridge', 'skill', 'bridge', 'discount', '50%', 'membership', 'member', 'recordings', '30-day', 'offer', 'off'],
     boostPhrases: ['skillbridge', 'skillbridge membership', '50% off', '50% discount'],
     answer:
-      `**SkillBridge Membership** offers:\n\n` +
-      `• **50% OFF** on all eligible online certificate courses (e.g., AI for Finance L1 at ₹400 / L2 at ₹550, Claude AI at ₹2,500, Python at ₹750, QuickBooks/Xero at ₹1,250, Power BI at ₹250, GST at ₹350)\n` +
-      `• **30-day access** to live session recordings on Zoho Meetings\n` +
-      `• Ongoing upskilling & community support from Team Visionary Women.`,
+      `**SkillBridge Membership** gives **50% OFF** on all eligible certificate courses plus **30-day access** to live Zoho Meeting recordings.`,
     actions: [
       { label: 'Get 50% OFF (SkillBridge)', url: SKILLBRIDGE_URL },
       { label: 'View Courses & Prices', targetSection: 'courses' },
     ],
-    followUps: ['All course PDFs', 'What is Networking Wings?'],
+    followUps: ['All course PDFs'],
   });
 
   // 8. Networking Wings
   entries.push({
     id: 'networking-wings',
     title: 'Networking Wings Community',
-    sourceLabel: 'FAQ · Networking Wings',
+    sourceLabel: 'Networking Wings',
     keywords: [
       'networking', 'wings', 'wing', 'community', 'referral', 'referrals',
       'leads', 'lead', 'meetings', 'meeting', 'category', 'exclusivity', 'guest',
@@ -589,170 +501,111 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
     ],
     boostPhrases: ['networking wings', 'wings membership', 'networking meetings', 'category exclusivity'],
     answer:
-      `**Networking Wings** is Visionary Women’s structured professional networking community for women entrepreneurs, freelancers, consultants, and finance professionals.\n\n` +
-      `• **Meetings:** Held **twice a month** (member intros, feature presentations, knowledge sharing, guest interactions & referral exchanges) plus 1-to-1s.\n` +
-      `• **Category Exclusivity:** Maximum **2 members per business/professional category** (first-come, first-served; one category per member).\n` +
-      `• **Lead Priority:** Location-specific leads are offered first to members in that city/region, tracked on a monthly leaderboard.\n` +
-      `• **Guests & Perks:** Members can invite guests (subject to guest policy) and Wing Members get **25% OFF** on eligible batches like AI for Finance Level 2.`,
+      `**Networking Wings** is Visionary Women’s structured referral & networking community (twice-monthly meetings, max 2 members per category, city-priority leads, and 25% OFF on eligible batches).`,
     actions: [
       { label: 'Read Networking FAQs', targetSection: 'faq' },
       { label: 'Request Wings Details', targetSection: 'contact', contactMode: 'professional' },
     ],
-    followUps: ['How can women professionals join?', 'What is SkillBridge Membership?'],
+    followUps: ['How to join as a woman professional?'],
   });
 
   // 9. Women Empowerment & Remote Careers
   entries.push({
     id: 'women-empowerment',
-    title: 'For Women Professionals (Remote Careers)',
-    sourceLabel: 'Women Empowerment',
+    title: 'For Women Professionals',
+    sourceLabel: 'Empowerment',
     keywords: [
       'empowerment', 'career', 'job', 'jobs', 'work', 'flexible', 'remote',
       'restart', 'returnee', 'break', 'join', 'professional', 'freelance',
       'mentorship', 'opportunity', 'opportunities', 'home', 'wfh',
     ],
-    boostPhrases: [
-      'how to join',
-      'join visionary women',
-      'career opportunities',
-      'remote work',
-      'women professionals',
-      'work from home',
-      'restart career',
-    ],
+    boostPhrases: ['how to join', 'join visionary women', 'career opportunities', 'remote work', 'women professionals'],
     answer:
-      `**Continue your career on your own terms** with Visionary Women:\n\n` +
-      `• **Flexible Work Hours:** Work remotely on your schedule without compromising personal responsibilities.\n` +
-      `• **Meaningful Projects:** Real accounting, taxation, and corporate compliance work for Indian & offshore businesses.\n` +
-      `• **Mentorship & Growth:** Guidance from CA Crispee Morakhiya and ICAI/ICSI leaders.\n` +
-      `• **Supportive Community:** Connect with qualified women CAs, CSs, CMAs, and accountants across India—ideal for both practicing professionals and career returnees.`,
+      `Visionary Women connects qualified women CAs, CSs, CMAs, and accountants with **flexible, remote-first projects**, ICAI/ICSI mentorship, and a supportive peer community.`,
     actions: [
-      { label: 'Explore Empowerment', targetSection: 'empowerment' },
+      { label: 'Go to Empowerment Section', targetSection: 'empowerment' },
       { label: 'Join Our Network', targetSection: 'contact', contactMode: 'professional' },
       { label: 'WhatsApp Community', url: USEFUL_LINKS[1]?.url },
     ],
-    followUps: ['What is Networking Wings?', 'All course PDFs'],
+    followUps: ['What is Networking Wings?'],
   });
 
-  // 10. Vision, Mission, Goals & Future Plan
+  // 10. Vision, Mission & Goals
   entries.push({
     id: 'vision-mission-goals',
-    title: 'Vision, Mission, Goals & Future Plan',
-    sourceLabel: 'Vision, Mission & Goals',
-    keywords: [
-      'vision', 'mission', 'purpose', 'goal', 'goals', 'future', 'plan',
-      'roadmap', 'values', 'icai', 'icsi', 'icwai', 'global', 'cfo',
-    ],
+    title: 'Vision, Mission & Goals',
+    sourceLabel: 'Vision & Mission',
+    keywords: ['vision', 'mission', 'purpose', 'goal', 'goals', 'future', 'plan', 'roadmap', 'values', 'icai', 'icsi', 'icwai'],
     boostPhrases: ['vision and mission', 'our mission', 'our vision', 'future plan', 'our goals'],
     answer:
-      `**Mission:** *"To empower women professionals and deliver exceptional outsourced solutions to businesses through flexible, remote work opportunities."*\n\n` +
-      `**Vision:** *"To build a recognized, women-led platform where qualified professionals can access equal opportunities while balancing personal and professional responsibilities."*\n\n` +
-      `**Core Goals:**\n` +
-      GOALS_DATA.map((g) => `• **${g.title}:** ${g.highlight}`).join('\n') +
-      `\n\n**Future Plan:**\n` +
-      FUTURE_PLAN_DATA.map((f) => `• **${f.title}** (${f.tag})`).join('\n'),
+      `**Mission:** Empower women professionals & deliver outsourced solutions via flexible remote work.\n` +
+      `**Core Goals:** ${GOALS_DATA.map((g) => g.title).join(' · ')}.`,
     actions: [{ label: 'View Vision & Mission', targetSection: 'vision' }],
-    followUps: ['Who is the founder?', 'Why choose Visionary Women?'],
+    followUps: ['Who is the founder?'],
   });
 
-  // 11. Why Choose Us / Confidentiality / NDA
+  // 11. Why Choose Us / NDA
   entries.push({
     id: 'why-choose-us-nda',
-    title: 'Why Choose Visionary Women & Confidentiality',
-    sourceLabel: 'Benefits & Trust',
-    keywords: [
-      'why', 'choose', 'benefit', 'benefits', 'trust', 'confidential', 'confidentiality',
-      'nda', 'security', 'secure', 'privacy', 'accurate', 'accuracy', 'reliable',
-      'personalized', 'standards',
-    ],
+    title: 'Confidentiality & Why Choose Us',
+    sourceLabel: 'Trust & NDA',
+    keywords: ['why', 'choose', 'benefit', 'benefits', 'trust', 'confidential', 'confidentiality', 'nda', 'security', 'secure', 'privacy'],
     boostPhrases: ['why choose us', 'why visionary women', 'data security', 'nda', 'confidentiality'],
     answer:
-      `**Why Businesses & Professionals Trust Visionary Women:**\n\n` +
-      BENEFITS_DATA.map((b) => `• **${b.title}:** ${b.description}`).join('\n'),
+      `All client data is protected by **strict NDA-backed confidentiality**, senior CA/CS/CMA oversight, and pan-India/offshore cloud delivery.`,
     actions: [
       { label: 'Explore Services', targetSection: 'services' },
       { label: 'Contact Us', targetSection: 'contact' },
     ],
-    followUps: ['What services do you offer?', 'Client reviews & ratings?'],
   });
 
-  // 12. Events, Awards & Gallery Memories
+  // 12. Events, Awards & Gallery
   entries.push({
     id: 'events-awards-gallery',
-    title: 'Awards, Events & Gallery Highlights',
-    sourceLabel: 'Gallery & Milestones',
-    keywords: [
-      'gallery', 'photos', 'events', 'event', 'award', 'awards', 'tally',
-      'msme', 'honours', '2025', 'icai', 'summit', 'innovation', 'dinner',
-      'memories', 'recognition', 'achievements',
-    ],
+    title: 'Awards, Events & Gallery',
+    sourceLabel: 'Gallery',
+    keywords: ['gallery', 'photos', 'events', 'event', 'award', 'awards', 'tally', 'msme', 'honours', '2025', 'icai', 'summit'],
     boostPhrases: ['tally msme honours', 'icai summit', 'awards and events', 'gallery'],
     answer:
-      `**Key Events & Milestones Featured in Our Gallery:**\n\n` +
-      MEMORIES_PHOTOS.slice(0, 6)
-        .map((m) => `• **${m.title}** (${m.location}): ${m.caption}`)
-        .join('\n'),
-    actions: [{ label: 'View Gallery', targetSection: 'gallery' }],
-    followUps: ['Who is the founder?', 'Google reviews?'],
+      `Highlights include **Tally MSME Honours 2025**, **ICAI AI Innovation Summit 2025**, and our Surat & Pune community milestones.`,
+    actions: [{ label: 'Open Gallery Section', targetSection: 'gallery' }],
   });
 
-  // 13. Reviews & Testimonials
+  // 13. Reviews
   entries.push({
     id: 'reviews-testimonials',
     title: 'Google Reviews & Testimonials',
-    sourceLabel: 'Google Reviews',
-    keywords: [
-      'review', 'reviews', 'rating', 'ratings', 'testimonial', 'testimonials',
-      'feedback', 'google', 'client', 'clients', '4.9', '108', 'stars',
-      'avani', 'khushboo', 'aparna', 'ronak', 'ladan', 'bhargavi', 'piyush', 'pooja',
-    ],
+    sourceLabel: 'Reviews',
+    keywords: ['review', 'reviews', 'rating', 'ratings', 'testimonial', 'testimonials', 'feedback', 'google', '4.9', '108', 'stars'],
     boostPhrases: ['google reviews', 'client reviews', 'what do clients say', 'ratings'],
     answer:
-      `Visionary Women holds a **${GOOGLE_REVIEWS_META.rating}★ rating** across **${GOOGLE_REVIEWS_META.totalReviews} Google Reviews**!\n\n` +
-      `**Client & Member Testimonials:**\n` +
-      GOOGLE_REVIEWS.slice(0, 3)
-        .map((r) => `• **${r.author}** (${r.rating}★): "${r.text.slice(0, 145)}..."`)
-        .join('\n'),
+      `Visionary Women is rated **${GOOGLE_REVIEWS_META.rating}★** across **${GOOGLE_REVIEWS_META.totalReviews} Google Reviews** by businesses, workshop attendees, and women professionals.`,
     actions: [
-      { label: 'Read Reviews', targetSection: 'reviews' },
+      { label: 'Read Reviews Section', targetSection: 'reviews' },
       { label: 'View on Google', url: GOOGLE_REVIEWS_META.googleUrl },
     ],
-    followUps: ['What services do you offer?', 'How can I contact you?'],
   });
 
-  // 14. Contact, Offices, Timings & Social Links
+  // 14. Contact & Offices
   entries.push({
     id: 'contact-offices',
-    title: 'Contact Details & Office Locations',
-    sourceLabel: 'Contact & Footer',
+    title: 'Contact & Office Locations',
+    sourceLabel: 'Contact',
     keywords: [
       'contact', 'phone', 'number', 'call', 'email', 'mail', 'address',
       'office', 'offices', 'location', 'locations', 'surat', 'pune',
-      'piplod', 'homeland', 'timings', 'hours', 'whatsapp', 'youtube',
-      'linkedin', 'reach', 'connect', '395007',
+      'piplod', 'homeland', 'timings', 'hours', 'whatsapp', 'youtube', 'linkedin', '395007',
     ],
-    boostPhrases: [
-      'contact details',
-      'phone number',
-      'office address',
-      'where is office',
-      'contact number',
-      'email address',
-      'surat office',
-      'pune office',
-    ],
+    boostPhrases: ['contact details', 'phone number', 'office address', 'where is office', 'contact number', 'email address', 'surat office', 'pune office'],
     answer:
-      `**Contact Visionary Women:**\n\n` +
-      `• **Phone / WhatsApp:** [${BRAND_INFO.phone}](tel:+919408967987) *(Mon–Sat, 9:30 AM – 6:30 PM IST)*\n` +
-      `• **Email:** ${BRAND_INFO.email} *(24-hour response)*\n` +
-      `• **Surat Office:** ${BRAND_INFO.address}\n` +
-      `• **Presence:** Physical offices in **${BRAND_INFO.locations.join(' & ')}**, serving clients pan-India & globally.\n` +
-      `• **Socials:** ${SOCIAL_LINKS.map((s) => s.label).join(' · ')}`,
+      `• **Phone / WhatsApp:** [${BRAND_INFO.phone}](tel:+919408967987) (Mon–Sat, 9:30 AM – 6:30 PM IST)\n` +
+      `• **Email:** ${BRAND_INFO.email}\n` +
+      `• **Surat Office:** ${BRAND_INFO.address} (also serving from **Pune**)`,
     actions: [
       { label: 'Open Contact Form', targetSection: 'contact' },
-      { label: 'YouTube Channel', url: SOCIAL_LINKS.find((s) => s.id === 'youtube')?.url },
+      { label: 'YouTube', url: SOCIAL_LINKS.find((s) => s.id === 'youtube')?.url },
+      { label: 'LinkedIn', url: SOCIAL_LINKS.find((s) => s.id === 'linkedin')?.url },
     ],
-    followUps: ['What services do you offer?', 'All course PDFs'],
   });
 
   return entries;
@@ -760,7 +613,6 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
 
 const KNOWLEDGE_BASE = buildKnowledgeBase();
 
-// Precompute IDF weights across the crawled corpus
 const DOC_FREQ = new Map<string, number>();
 for (const entry of KNOWLEDGE_BASE) {
   const uniqueTerms = new Set([
@@ -798,19 +650,16 @@ function retrieveBestEntry(englishOrNormalizedQuery: string): { entry: Knowledge
   for (const entry of KNOWLEDGE_BASE) {
     let score = 0;
 
-    // 1. Exact phrase boost
     for (const phrase of entry.boostPhrases) {
       if (normalized.includes(phrase)) {
         score += 18;
       }
     }
 
-    // 2. If user explicitly asks for PDF, boost entries that have real PDF attachments
     if (wantsPdf && entry.attachments?.some((a) => a.type === 'pdf')) {
       score += 6;
     }
 
-    // 3. IDF-weighted token matching against title & keywords
     const titleNorm = normalize(entry.title);
     const titleTokens = new Set(titleNorm.split(' '));
     const kwSet = new Set(entry.keywords);
@@ -850,33 +699,25 @@ export async function getChatbotReply(rawQuery: string): Promise<ChatResponse> {
 
   if (!normalizedRaw) {
     return {
-      text: 'Please type a question about Visionary Women—such as our services, courses, course PDFs, fees, founder, SkillBridge, Networking Wings, or contact details.',
-      followUps: ['All course PDFs', 'What services do you offer?', 'Who is the founder?'],
+      text: 'Ask about any Visionary Women service, course PDF, team member, or office detail.',
+      followUps: ['All course PDFs', 'What services do you offer?'],
     };
   }
 
   if (GREETINGS.has(normalizedRaw)) {
     return {
-      text:
-        `Hello! Welcome to **${BRAND_INFO.name}** (*${BRAND_INFO.tagline}*). 👋\n\n` +
-        `Ask me anything in **any language**—I'll bring you exact details, direct **course outline PDFs**, contact info, or section links straight from the website.`,
-      followUps: [
-        'All course PDFs',
-        'What services do you offer?',
-        'New Dec 2026 Batch',
-        'Who is the founder?',
-      ],
+      text: `Hello! Ask me anything in **any language**—I'll bring you the exact answer, course PDF, or direct section link.`,
+      followUps: ['All course PDFs', 'What services do you offer?', 'New Dec 2026 Batch'],
     };
   }
 
   if (THANKS.has(normalizedRaw)) {
     return {
-      text: `You're welcome! Let me know if you need any other details or course PDFs from Visionary Women, or reach us at **${BRAND_INFO.phone}**.`,
+      text: `You're welcome! Need anything else?`,
       actions: [{ label: 'Contact Us', targetSection: 'contact' }],
     };
   }
 
-  // Multilingual step: detect & translate non-English input to English for accurate retrieval
   let queryForRetrieval = trimmed;
   let userLang = 'en';
 
@@ -906,23 +747,19 @@ export async function getChatbotReply(rawQuery: string): Promise<ChatResponse> {
     };
   } else {
     response = {
-      text:
-        `I couldn't find an exact match for *"${trimmed}"* on the Visionary Women website, but here is what I can bring you directly:\n\n` +
-        `• **Course PDFs & Details:** AI for Finance, Claude AI, Python, QuickBooks, Xero, Power BI, Accounts Finalization, GST, Computation of Income\n` +
-        `• **Services:** Accounting, GST & Tax, ROC Compliance, Virtual CFO, Legal/RERA, Branding\n` +
-        `• **Community & Team:** SkillBridge (50% OFF), Networking Wings, CA Crispee Morakhiya, Surat & Pune offices (${BRAND_INFO.phone})`,
-      sourceLabel: 'Website Directory',
+      text: `I couldn't find an exact match for *"${trimmed}"*. Jump directly to a section below:`,
+      sourceLabel: 'Quick Redirects',
       detectedLang: userLang,
       actions: [
-        { label: 'Explore Services', targetSection: 'services' },
-        { label: 'Browse Courses', targetSection: 'courses' },
-        { label: 'Contact Team', targetSection: 'contact' },
+        { label: 'Services', targetSection: 'services' },
+        { label: 'Courses', targetSection: 'courses' },
+        { label: 'Team', targetSection: 'team' },
+        { label: 'Contact', targetSection: 'contact' },
       ],
-      followUps: ['All course PDFs', 'What services do you offer?', 'Contact & office address'],
+      followUps: ['All course PDFs', 'Contact details'],
     };
   }
 
-  // Translate grounded text back into user's native script/language if non-English script
   if (userLang !== 'en' && !isPureLatinOrAscii(trimmed)) {
     const translatedBack = await translateText(response.text, userLang, 'en');
     if (translatedBack?.translated) {
