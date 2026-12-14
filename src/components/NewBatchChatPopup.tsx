@@ -14,8 +14,8 @@ interface NewBatchChatPopupProps {
   onOpenScanner: () => void;
 }
 
-// Active until end of 29 Dec 2026 (IST)
-const BATCH_END_MS = new Date('2026-12-29T23:59:59+05:30').getTime();
+// Active only until 21 Dec 2026, 7:00 PM (IST) — disappears completely from the site after that
+const BATCH_END_MS = new Date('2026-12-21T19:00:00+05:30').getTime();
 
 interface TimeLeft {
   days: number;
@@ -151,7 +151,7 @@ export const NewBatchChatPopup: React.FC<NewBatchChatPopupProps> = ({
                   <Clock className="w-3 h-3" />
                   <span>Batch Countdown</span>
                 </span>
-                <span>Ends Dec 29, 2026</span>
+                <span>Starts Dec 21 · 7:00 PM</span>
               </div>
               <div className="grid grid-cols-4 gap-1.5 text-center">
                 <div className="bg-white/10 rounded-lg py-1">
