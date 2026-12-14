@@ -143,7 +143,7 @@ export const VisionaryChatbot: React.FC<VisionaryChatbotProps> = ({ onOpenContac
     }
   };
 
-  const sendMessage = (queryText: string) => {
+  const sendMessage = async (queryText: string) => {
     const trimmed = queryText.trim();
     if (!trimmed || isTyping) return;
 
@@ -157,8 +157,8 @@ export const VisionaryChatbot: React.FC<VisionaryChatbotProps> = ({ onOpenContac
     setInput('');
     setIsTyping(true);
 
-    window.setTimeout(() => {
-      const reply = getChatbotReply(trimmed);
+    try {
+      const reply = await getChatbotReply(trimmed);
       const botMsg: ChatMessage = {
         id: `bot-${Date.now()}`,
         sender: 'bot',
@@ -168,8 +168,9 @@ export const VisionaryChatbot: React.FC<VisionaryChatbotProps> = ({ onOpenContac
         followUps: reply.followUps,
       };
       setMessages((prev) => [...prev, botMsg]);
+    } finally {
       setIsTyping(false);
-    }, 240);
+    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -329,7 +330,7 @@ export const VisionaryChatbot: React.FC<VisionaryChatbotProps> = ({ onOpenContac
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about services, courses, team..."
+              placeholder="Ask in any language (EN, HI, GU, etc.)..."
               aria-label="Ask Visionary AI a question"
               className="flex-1 text-[13px] px-3.5 py-2 rounded-xl bg-brand-bgAlt border border-brand-border focus:outline-none focus:border-brand-navy/50 focus:bg-white text-brand-text placeholder:text-brand-muted transition-colors"
             />
