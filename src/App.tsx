@@ -14,12 +14,15 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { SkillBridgePopup } from './components/SkillBridgePopup';
+import { NewBatchChatPopup } from './components/NewBatchChatPopup';
+import { BatchRegistrationModal } from './components/BatchRegistrationModal';
 import { CustomCursor } from './components/CustomCursor';
 
 export function App() {
   const [contactMode, setContactMode] = useState<string>('business');
   const [selectedServiceForInquiry, setSelectedServiceForInquiry] = useState<string>('');
   const [contactTriggerKey, setContactTriggerKey] = useState<number>(0);
+  const [isBatchScannerOpen, setIsBatchScannerOpen] = useState<boolean>(false);
 
   const handleOpenContact = (mode: string = 'business', serviceTitle: string = '') => {
     setContactMode(mode);
@@ -62,7 +65,10 @@ export function App() {
         <ServicesShowcase onOpenContact={handleOpenContact} />
 
         {/* Courses */}
-        <CoursesSection onOpenContact={handleOpenContact} />
+        <CoursesSection
+          onOpenContact={handleOpenContact}
+          onOpenBatchScanner={() => setIsBatchScannerOpen(true)}
+        />
 
         {/* For Women Professionals */}
         <WomenEmpowerment onOpenContact={handleOpenContact} />
@@ -92,6 +98,16 @@ export function App() {
 
       {/* WhatsApp Floating Button */}
       <WhatsAppButton />
+
+      {/* New Batch Chat Popup (Active until Dec 29, 2026) */}
+      <NewBatchChatPopup onOpenScanner={() => setIsBatchScannerOpen(true)} />
+
+      {/* Registration QR Scanner Modal */}
+      <BatchRegistrationModal
+        isOpen={isBatchScannerOpen}
+        onClose={() => setIsBatchScannerOpen(false)}
+        onOpenContact={handleOpenContact}
+      />
 
       {/* SkillBridge 50% Discount Popup (appears after 10 seconds) */}
       <SkillBridgePopup />

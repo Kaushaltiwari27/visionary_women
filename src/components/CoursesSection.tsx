@@ -15,12 +15,14 @@ import {
   ExternalLink,
   Search,
   X,
-  ChevronsUpDown
+  ChevronsUpDown,
+  QrCode
 } from 'lucide-react';
 import { COURSE_SECTIONS, CourseItem } from '../data/courses';
 
 interface CoursesSectionProps {
   onOpenContact: (mode?: string, serviceTitle?: string) => void;
+  onOpenBatchScanner?: () => void;
 }
 
 const getCourseIcon = (courseId: string) => {
@@ -37,6 +39,13 @@ const getCourseIcon = (courseId: string) => {
             />
             <circle cx="12" cy="12" r="2.1" fill="#C96442" />
           </svg>
+        </div>
+      );
+
+    case 'ai-finance-professionals-level-2':
+      return (
+        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-brand-navy to-[#1d3a6e] border border-brand-gold/60 text-brand-gold flex items-center justify-center flex-shrink-0 shadow-sm">
+          <Sparkles className="w-5 h-5" />
         </div>
       );
 
@@ -122,10 +131,15 @@ interface CourseWithTrack extends CourseItem {
   trackTitle: string;
 }
 
-export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact }) => {
+export const CoursesSection: React.FC<CoursesSectionProps> = ({
+  onOpenContact,
+  onOpenBatchScanner,
+}) => {
   const [activeTrack, setActiveTrack] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [expandedIds, setExpandedIds] = useState<string[]>([]);
+  const [expandedIds, setExpandedIds] = useState<string[]>([
+    'ai-finance-professionals-level-2',
+  ]);
 
   const allCourses: CourseWithTrack[] = COURSE_SECTIONS.flatMap((group) =>
     group.courses.map((course) => ({ ...course, trackTitle: group.title }))
@@ -346,6 +360,12 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
                         >
                           {course.title}
                         </h3>
+                        {course.isNewBatch && (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-brand-gold to-amber-400 text-brand-navy text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
+                            <Sparkles className="w-2.5 h-2.5" />
+                            <span>{course.badge || 'New Batch'}</span>
+                          </span>
+                        )}
                       </div>
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-xs text-brand-muted">
                         <span className="inline-flex items-center gap-1">
@@ -484,14 +504,30 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onOpenContact })
                         ) : (
                           <span />
                         )}
-                        <button
-                          type="button"
-                          onClick={() => onOpenContact('course', course.title)}
-                          className="btn-gold inline-flex items-center justify-center space-x-2 text-xs sm:text-sm py-2.5 px-5 w-full sm:w-auto"
-                        >
-                          <Send className="w-4 h-4" />
-                          <span>Enroll / Enquire Now</span>
-                        </button>
+                        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
+                          {course.qrImageUrl && onOpenBatchScanner && (
+                            <button
+                              type="button"
+                              onClick={onOpenBatchScanner}
+                              className="btn-gold inline-flex items-center justify-center space-x-2 text-xs sm:text-sm py-2.5 px-5 w-full sm:w-auto"
+                            >
+                              <QrCode className="w-4 h-4" />
+                              <span>Apply &amp; Join Batch (Scan QR)</span>
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => onOpenContact('course', course.title)}
+                            className={`${
+                              course.qrImageUrl && onOpenBatchScanner
+                                ? 'inline-flex items-center justify-center space-x-2 min-h-[48px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white transition-colors w-full sm:w-auto'
+                                : 'btn-gold inline-flex items-center justify-center space-x-2 text-xs sm:text-sm py-2.5 px-5 w-full sm:w-auto'
+                            }`}
+                          >
+                            <Send className="w-4 h-4" />
+                            <span>Enroll / Enquire Now</span>
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>

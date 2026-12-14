@@ -11,6 +11,10 @@ export interface CourseItem {
   pdfUrl?: string;
   pdfFileName?: string;
   badge?: string;
+  isNewBatch?: boolean;
+  qrImageUrl?: string;
+  posterUrl?: string;
+  batchSchedule?: string;
 }
 
 export interface CourseSectionGroup {
@@ -29,6 +33,31 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
     description:
       'Hands-on automation programs designed specifically for Chartered Accountants, finance teams, and accounting professionals to save hours on repetitive workflows.',
     courses: [
+      {
+        id: 'ai-finance-professionals-level-2',
+        title: 'AI for Finance Professionals — Level 2',
+        subtitle:
+          'This is not theory-based AI. Hands-on workflow automation and real implementation for accountants, consultants, and finance teams.',
+        duration: '5 Days · Dec 21–23 & 28–29, 2026 (8:00 – 10:00 PM)',
+        mode: 'Online Live Batch · Limited to 15 Participants',
+        price: '₹1,099/-',
+        priceNote: '50% OFF SkillBridge · 25% OFF Wing Members',
+        badge: 'New Batch · Dec 2026',
+        isNewBatch: true,
+        qrImageUrl: '/assets/ai-finance-level2-qr.png',
+        posterUrl: '/assets/ai-finance-level2-poster.jpg',
+        batchSchedule: 'Dec 21 (Mon), 22 (Tue), 23 (Wed), 28 (Mon), 29 (Tue) · 8:00 – 10:00 PM',
+        highlights: [
+          'Creating PPTs directly from Excel data & Tally automations',
+          'Vendor onboarding automation systems & Power Automate workflows',
+          'Building offline finance apps & publishing them',
+          'Creating Chrome Extensions & deploying apps using Google Workspace',
+          'Python for finance automation & much more practical implementation',
+        ],
+        certification: 'Live practical implementation + Participation certificate',
+        pdfUrl: '/courses/ai-for-finance-professionals.pdf',
+        pdfFileName: 'Outline_AI_for_finance_professionals.pdf',
+      },
       {
         id: 'ai-finance-professionals',
         title: 'AI for Finance Professionals (Level 1 & Level 2)',
