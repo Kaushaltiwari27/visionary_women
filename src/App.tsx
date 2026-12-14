@@ -13,6 +13,7 @@ import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
+import { VisionaryChatbot } from './components/VisionaryChatbot';
 import { SkillBridgePopup } from './components/SkillBridgePopup';
 import { NewBatchChatPopup } from './components/NewBatchChatPopup';
 import { BatchRegistrationModal } from './components/BatchRegistrationModal';
@@ -95,6 +96,9 @@ export function App() {
 
       {/* Footer */}
       <Footer onOpenContact={handleOpenContact} />
+
+      {/* AI Chatbot Floating Button & Drawer */}
+      <VisionaryChatbot onOpenContact={handleOpenContact} />
 
       {/* WhatsApp Floating Button */}
       <WhatsAppButton />
