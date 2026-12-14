@@ -19,10 +19,19 @@ export interface ChatAction {
   contactMode?: 'business' | 'professional';
 }
 
+export interface ChatAttachment {
+  type: 'pdf' | 'image';
+  title: string;
+  url: string;
+  fileName?: string;
+  subtitle?: string;
+}
+
 export interface ChatResponse {
   text: string;
   sourceLabel?: string;
   detectedLang?: string;
+  attachments?: ChatAttachment[];
   actions?: ChatAction[];
   followUps?: string[];
 }
@@ -34,11 +43,79 @@ interface KnowledgeEntry {
   keywords: string[];
   boostPhrases: string[];
   answer: string;
+  attachments?: ChatAttachment[];
   actions?: ChatAction[];
   followUps?: string[];
 }
 
 const SKILLBRIDGE_URL = 'https://untitled-ssqjogx.gamma.site/';
+
+// Verified real PDFs present in public/courses/
+const VERIFIED_COURSE_PDFS: ChatAttachment[] = [
+  {
+    type: 'pdf',
+    title: 'AI for Finance Professionals (L1 & L2)',
+    url: '/courses/ai-for-finance-professionals.pdf',
+    fileName: 'Outline_AI_for_finance_professionals.pdf',
+    subtitle: 'Course Outline PDF',
+  },
+  {
+    type: 'pdf',
+    title: 'Claude AI for Finance Professionals',
+    url: '/courses/claude-ai-for-finance.pdf',
+    fileName: 'Course_Outline_Claude_AI.pdf',
+    subtitle: 'Course Outline PDF',
+  },
+  {
+    type: 'pdf',
+    title: 'Python for Financial Automations',
+    url: '/courses/python-for-financial-automations.pdf',
+    fileName: 'Course_Outline_Python.pdf',
+    subtitle: 'Course Outline PDF',
+  },
+  {
+    type: 'pdf',
+    title: 'QuickBooks Online (QBO) Training',
+    url: '/courses/quickbooks-online-training.pdf',
+    fileName: 'Course_Outline_QBO.pdf',
+    subtitle: 'Course Outline PDF',
+  },
+  {
+    type: 'pdf',
+    title: 'Mastering Xero Accounting Software',
+    url: '/courses/mastering-xero-accounting.pdf',
+    fileName: 'Course_Outline_Xero.pdf',
+    subtitle: 'Course Outline PDF',
+  },
+  {
+    type: 'pdf',
+    title: 'Power BI Mastery',
+    url: '/courses/power-bi-mastery.pdf',
+    fileName: 'Course_Outline_Power_BI.pdf',
+    subtitle: 'Course Outline PDF',
+  },
+  {
+    type: 'pdf',
+    title: 'Course on Accounts Finalization',
+    url: '/courses/accounts-finalization.pdf',
+    fileName: 'Course_Outline_Accounts_Finalization.pdf',
+    subtitle: 'Course Outline PDF',
+  },
+  {
+    type: 'pdf',
+    title: 'GST Essentials (3-Day Course)',
+    url: '/courses/gst-essentials-3-days.pdf',
+    fileName: 'Course_Outline_GST_3_Days.pdf',
+    subtitle: 'Course Outline PDF',
+  },
+  {
+    type: 'pdf',
+    title: 'Computation of Income',
+    url: '/courses/computation-of-income.pdf',
+    fileName: 'Course_Outline_Computation_of_Income.pdf',
+    subtitle: 'Course Outline PDF',
+  },
+];
 
 const STOP_WORDS = new Set([
   'a', 'an', 'the', 'is', 'are', 'was', 'were', 'in', 'on', 'at', 'to', 'for',
@@ -72,6 +149,10 @@ const HINGLISH_MAP: Record<string, string[]> = {
   samjhao: ['explain'],
   chahiye: ['need'],
   chahie: ['need'],
+  laake: ['give', 'get'],
+  laka: ['give', 'get'],
+  dedo: ['give'],
+  do: ['give'],
   milega: ['available'],
   milta: ['available'],
   karna: ['join', 'register'],
@@ -93,6 +174,10 @@ const HINGLISH_MAP: Record<string, string[]> = {
   seekhna: ['courses', 'training', 'learn'],
   chhoot: ['discount', '50%', 'skillbridge'],
   sasta: ['discount', 'price'],
+  pdf: ['pdf', 'outline', 'syllabus', 'brochure', 'download'],
+  syllabus: ['pdf', 'outline', 'syllabus'],
+  outline: ['pdf', 'outline', 'syllabus'],
+  brochure: ['pdf', 'outline', 'syllabus'],
 };
 
 function normalize(text: string): string {
@@ -166,7 +251,7 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
     sourceLabel: 'Brand Overview & Hero',
     keywords: [
       'about', 'overview', 'company', 'firm', 'platform', 'tagline', 'rise',
-      'lifting', 'who', 'what', 'intro', 'introduction', 'purpose', 'mission',
+      'lifting', 'who', 'what', 'intro', 'introduction', 'purpose',
       'community', 'network', 'upskill', 'grow', 'women-led', 'people',
     ],
     boostPhrases: [
@@ -186,7 +271,7 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
       { label: 'Explore Services', targetSection: 'services' },
       { label: 'Meet the Team', targetSection: 'team' },
     ],
-    followUps: ['What services do you offer?', 'Who is the founder?', 'What courses are available?'],
+    followUps: ['What services do you offer?', 'Who is the founder?', 'All course PDFs'],
   });
 
   // 2. Founder: CA Crispee Morakhiya
@@ -319,7 +404,32 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
     });
   });
 
-  // 5. All Courses Overview + Individual Courses
+  // 5. All Course PDFs Directory (Direct PDF access)
+  entries.push({
+    id: 'courses-pdfs-all',
+    title: 'All Course Outline PDFs',
+    sourceLabel: 'Courses · Official PDFs',
+    keywords: ['pdf', 'pdfs', 'outline', 'syllabus', 'brochure', 'download', 'course', 'courses'],
+    boostPhrases: [
+      'all course pdf',
+      'all course pdfs',
+      'course pdf',
+      'course pdfs',
+      'syllabus pdf',
+      'download pdf',
+      'course outline',
+    ],
+    answer:
+      `Here are all **${VERIFIED_COURSE_PDFS.length} official course outline PDFs** directly from the Visionary Women website — click **Open** or **Download** on any course below:`,
+    attachments: VERIFIED_COURSE_PDFS,
+    actions: [
+      { label: 'Browse All Courses', targetSection: 'courses' },
+      { label: 'Register for Sessions', url: USEFUL_LINKS[0]?.url },
+    ],
+    followUps: ['New Dec 2026 Batch details', 'What is SkillBridge 50% OFF?'],
+  });
+
+  // 6. All Courses Overview + Individual Courses (with direct PDF + QR/Poster attachments!)
   const allCourses = COURSE_SECTIONS.flatMap((sec) =>
     sec.courses.map((c) => ({ ...c, trackTitle: sec.title, trackLabel: sec.label }))
   );
@@ -331,7 +441,7 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
     keywords: [
       'course', 'courses', 'training', 'workshop', 'workshops', 'learn',
       'certificate', 'fees', 'fee', 'price', 'pricing', 'cost', 'zoho', 'online',
-      'syllabus', 'program', 'programs', 'tracks',
+      'program', 'programs', 'tracks',
     ],
     boostPhrases: [
       'what courses',
@@ -352,10 +462,37 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
       { label: 'Browse Courses', targetSection: 'courses' },
       { label: 'Register for Sessions', url: USEFUL_LINKS[0]?.url },
     ],
-    followUps: ['Tell me about the New Dec 2026 Batch', 'What is SkillBridge Membership?', 'QuickBooks & Xero course details'],
+    followUps: ['All course PDFs', 'New Dec 2026 Batch details', 'What is SkillBridge 50% OFF?'],
   });
 
   allCourses.forEach((c) => {
+    const attachments: ChatAttachment[] = [];
+    if (c.pdfUrl) {
+      attachments.push({
+        type: 'pdf',
+        title: `${c.title} — Course Outline`,
+        url: c.pdfUrl,
+        fileName: c.pdfFileName || `${c.id}.pdf`,
+        subtitle: 'Official Course Outline PDF',
+      });
+    }
+    if (c.qrImageUrl) {
+      attachments.push({
+        type: 'image',
+        title: 'Batch Registration QR Code',
+        url: c.qrImageUrl,
+        subtitle: 'Scan to register for New Batch',
+      });
+    }
+    if (c.posterUrl) {
+      attachments.push({
+        type: 'image',
+        title: 'Batch Poster',
+        url: c.posterUrl,
+        subtitle: c.batchSchedule || c.duration,
+      });
+    }
+
     entries.push({
       id: `course-${c.id}`,
       title: c.title,
@@ -365,12 +502,13 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
         ...normalize(c.subtitle).split(' '),
         ...normalize(c.highlights.join(' ')).split(' '),
         ...normalize(c.price).split(' '),
-        'course', 'fee', 'price', 'syllabus', 'duration', 'certificate',
-        ...(c.isNewBatch ? ['new', 'batch', 'december', 'dec', '2026', 'upcoming', 'latest', 'level', '2', 'tally', 'chrome', 'extension'] : []),
+        'course', 'fee', 'price', 'syllabus', 'outline', 'duration', 'certificate',
+        ...(c.pdfUrl ? ['pdf', 'brochure', 'download'] : []),
+        ...(c.isNewBatch ? ['new', 'batch', 'december', 'dec', '2026', 'upcoming', 'latest', 'level', '2', 'tally', 'chrome', 'extension', 'qr', 'poster', 'register'] : []),
       ],
       boostPhrases: [
         c.title.toLowerCase(),
-        ...(c.isNewBatch ? ['new batch', 'december batch', 'level 2 batch', 'upcoming batch'] : []),
+        ...(c.isNewBatch ? ['new batch', 'december batch', 'level 2 batch', 'upcoming batch', 'batch qr'] : []),
       ],
       answer:
         `**${c.title}**${c.badge ? ` (${c.badge})` : ''}\n` +
@@ -382,15 +520,42 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
         `• **Certification:** ${c.certification}\n\n` +
         `**What You'll Learn:**\n` +
         c.highlights.map((h) => `• ${h}`).join('\n'),
+      attachments: attachments.length > 0 ? attachments : undefined,
       actions: [
         { label: 'View Course', targetSection: 'courses' },
         { label: 'Enquire / Register', targetSection: 'contact', contactMode: 'professional' },
       ],
-      followUps: ['What is SkillBridge 50% OFF?', 'Show all courses'],
+      followUps: ['All course PDFs', 'What is SkillBridge 50% OFF?'],
     });
   });
 
-  // 6. SkillBridge Membership
+  // Extra verified PDF present in public/courses/computation-of-income.pdf
+  entries.push({
+    id: 'course-computation-of-income',
+    title: 'Course on Computation of Income',
+    sourceLabel: 'Courses · Official PDF',
+    keywords: ['computation', 'income', 'tax', 'itr', 'pdf', 'outline', 'syllabus', 'course'],
+    boostPhrases: ['computation of income', 'computation of income pdf'],
+    answer:
+      `**Course on Computation of Income**\n` +
+      `Here is the official course outline PDF directly from Visionary Women:`,
+    attachments: [
+      {
+        type: 'pdf',
+        title: 'Computation of Income — Course Outline',
+        url: '/courses/computation-of-income.pdf',
+        fileName: 'Course_Outline_Computation_of_Income.pdf',
+        subtitle: 'Official Course Outline PDF',
+      },
+    ],
+    actions: [
+      { label: 'View Courses Section', targetSection: 'courses' },
+      { label: 'Enquire About This Course', targetSection: 'contact', contactMode: 'professional' },
+    ],
+    followUps: ['All course PDFs', 'GST Essentials course details'],
+  });
+
+  // 7. SkillBridge Membership
   entries.push({
     id: 'skillbridge',
     title: 'SkillBridge Membership (50% OFF)',
@@ -402,7 +567,6 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
     boostPhrases: ['skillbridge', 'skillbridge membership', '50% off', '50% discount'],
     answer:
       `**SkillBridge Membership** offers:\n\n` +
-      `• **Membership Fee:** Only **₹2,360/- (including GST)** — valid till **March 2027**\n` +
       `• **50% OFF** on all eligible online certificate courses (e.g., AI for Finance L1 at ₹400 / L2 at ₹550, Claude AI at ₹2,500, Python at ₹750, QuickBooks/Xero at ₹1,250, Power BI at ₹250, GST at ₹350)\n` +
       `• **30-day access** to live session recordings on Zoho Meetings\n` +
       `• Ongoing upskilling & community support from Team Visionary Women.`,
@@ -410,10 +574,10 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
       { label: 'Get 50% OFF (SkillBridge)', url: SKILLBRIDGE_URL },
       { label: 'View Courses & Prices', targetSection: 'courses' },
     ],
-    followUps: ['Show all courses & fees', 'What is Networking Wings?'],
+    followUps: ['All course PDFs', 'What is Networking Wings?'],
   });
 
-  // 7. Networking Wings
+  // 8. Networking Wings
   entries.push({
     id: 'networking-wings',
     title: 'Networking Wings Community',
@@ -437,7 +601,7 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
     followUps: ['How can women professionals join?', 'What is SkillBridge Membership?'],
   });
 
-  // 8. Women Empowerment & Remote Careers
+  // 9. Women Empowerment & Remote Careers
   entries.push({
     id: 'women-empowerment',
     title: 'For Women Professionals (Remote Careers)',
@@ -467,10 +631,10 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
       { label: 'Join Our Network', targetSection: 'contact', contactMode: 'professional' },
       { label: 'WhatsApp Community', url: USEFUL_LINKS[1]?.url },
     ],
-    followUps: ['What is Networking Wings?', 'What courses help me upskill?'],
+    followUps: ['What is Networking Wings?', 'All course PDFs'],
   });
 
-  // 9. Vision, Mission, Goals & Future Plan
+  // 10. Vision, Mission, Goals & Future Plan
   entries.push({
     id: 'vision-mission-goals',
     title: 'Vision, Mission, Goals & Future Plan',
@@ -491,7 +655,7 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
     followUps: ['Who is the founder?', 'Why choose Visionary Women?'],
   });
 
-  // 10. Why Choose Us / Confidentiality / NDA
+  // 11. Why Choose Us / Confidentiality / NDA
   entries.push({
     id: 'why-choose-us-nda',
     title: 'Why Choose Visionary Women & Confidentiality',
@@ -512,7 +676,7 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
     followUps: ['What services do you offer?', 'Client reviews & ratings?'],
   });
 
-  // 11. Events, Awards & Gallery Memories
+  // 12. Events, Awards & Gallery Memories
   entries.push({
     id: 'events-awards-gallery',
     title: 'Awards, Events & Gallery Highlights',
@@ -532,7 +696,7 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
     followUps: ['Who is the founder?', 'Google reviews?'],
   });
 
-  // 12. Reviews & Testimonials
+  // 13. Reviews & Testimonials
   entries.push({
     id: 'reviews-testimonials',
     title: 'Google Reviews & Testimonials',
@@ -556,7 +720,7 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
     followUps: ['What services do you offer?', 'How can I contact you?'],
   });
 
-  // 13. Contact, Offices, Timings & Social Links
+  // 14. Contact, Offices, Timings & Social Links
   entries.push({
     id: 'contact-offices',
     title: 'Contact Details & Office Locations',
@@ -588,7 +752,7 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
       { label: 'Open Contact Form', targetSection: 'contact' },
       { label: 'YouTube Channel', url: SOCIAL_LINKS.find((s) => s.id === 'youtube')?.url },
     ],
-    followUps: ['What services do you offer?', 'What courses are available?'],
+    followUps: ['What services do you offer?', 'All course PDFs'],
   });
 
   return entries;
@@ -596,7 +760,7 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
 
 const KNOWLEDGE_BASE = buildKnowledgeBase();
 
-// Precompute IDF weights across the crawled corpus so rare domain terms rank sharply
+// Precompute IDF weights across the crawled corpus
 const DOC_FREQ = new Map<string, number>();
 for (const entry of KNOWLEDGE_BASE) {
   const uniqueTerms = new Set([
@@ -626,6 +790,7 @@ const THANKS = new Set([
 function retrieveBestEntry(englishOrNormalizedQuery: string): { entry: KnowledgeEntry | null; score: number } {
   const normalized = normalize(englishOrNormalizedQuery);
   const queryTokens = tokenizeWithHinglish(englishOrNormalizedQuery);
+  const wantsPdf = queryTokens.some((t) => ['pdf', 'pdfs', 'outline', 'syllabus', 'brochure', 'download'].includes(t));
 
   let bestEntry: KnowledgeEntry | null = null;
   let bestScore = 0;
@@ -640,7 +805,12 @@ function retrieveBestEntry(englishOrNormalizedQuery: string): { entry: Knowledge
       }
     }
 
-    // 2. IDF-weighted token matching against title & keywords
+    // 2. If user explicitly asks for PDF, boost entries that have real PDF attachments
+    if (wantsPdf && entry.attachments?.some((a) => a.type === 'pdf')) {
+      score += 6;
+    }
+
+    // 3. IDF-weighted token matching against title & keywords
     const titleNorm = normalize(entry.title);
     const titleTokens = new Set(titleNorm.split(' '));
     const kwSet = new Set(entry.keywords);
@@ -648,7 +818,7 @@ function retrieveBestEntry(englishOrNormalizedQuery: string): { entry: Knowledge
     for (const token of queryTokens) {
       const idf = getIdf(token);
       if (titleTokens.has(token)) {
-        score += 5 * idf;
+        score += 5.5 * idf;
       } else if (token.length >= 3 && titleNorm.includes(token)) {
         score += 3 * idf;
       }
@@ -680,8 +850,8 @@ export async function getChatbotReply(rawQuery: string): Promise<ChatResponse> {
 
   if (!normalizedRaw) {
     return {
-      text: 'Please type a question about Visionary Women—such as our services, courses, fees, founder, SkillBridge, Networking Wings, or contact details.',
-      followUps: ['What services do you offer?', 'Show all courses & fees', 'Who is the founder?'],
+      text: 'Please type a question about Visionary Women—such as our services, courses, course PDFs, fees, founder, SkillBridge, Networking Wings, or contact details.',
+      followUps: ['All course PDFs', 'What services do you offer?', 'Who is the founder?'],
     };
   }
 
@@ -689,19 +859,19 @@ export async function getChatbotReply(rawQuery: string): Promise<ChatResponse> {
     return {
       text:
         `Hello! Welcome to **${BRAND_INFO.name}** (*${BRAND_INFO.tagline}*). 👋\n\n` +
-        `I'm trained on the entire Visionary Women website and can understand **any language**. Ask me about our services, AI & finance courses, SkillBridge discounts, Networking Wings, leadership team, or contact details!`,
+        `Ask me anything in **any language**—I'll bring you exact details, direct **course outline PDFs**, contact info, or section links straight from the website.`,
       followUps: [
+        'All course PDFs',
         'What services do you offer?',
-        'Courses & fees?',
-        'New Dec 2026 Batch details',
-        'How to join as a woman professional?',
+        'New Dec 2026 Batch',
+        'Who is the founder?',
       ],
     };
   }
 
   if (THANKS.has(normalizedRaw)) {
     return {
-      text: `You're welcome! Let me know if you need any other details about Visionary Women, or reach us at **${BRAND_INFO.phone}**.`,
+      text: `You're welcome! Let me know if you need any other details or course PDFs from Visionary Women, or reach us at **${BRAND_INFO.phone}**.`,
       actions: [{ label: 'Contact Us', targetSection: 'contact' }],
     };
   }
@@ -714,8 +884,6 @@ export async function getChatbotReply(rawQuery: string): Promise<ChatResponse> {
   if (shouldTryTranslate) {
     const tr = await translateText(trimmed, 'en', 'auto');
     if (tr) {
-      // Only treat as foreign language if Google detects non-English AND it's not Hinglish
-      // (Hinglish often gets detected as 'hi' or 'en'; if user wrote Latin script, keep Hinglish expansion too)
       userLang = tr.detectedLang || 'en';
       if (userLang !== 'en') {
         queryForRetrieval = `${tr.translated} ${trimmed}`;
@@ -732,17 +900,17 @@ export async function getChatbotReply(rawQuery: string): Promise<ChatResponse> {
       text: entry.answer,
       sourceLabel: entry.sourceLabel,
       detectedLang: userLang,
+      attachments: entry.attachments,
       actions: entry.actions,
       followUps: entry.followUps,
     };
   } else {
     response = {
       text:
-        `I couldn't find an exact match for *"${trimmed}"* on the Visionary Women website, but here is what I can help you with:\n\n` +
+        `I couldn't find an exact match for *"${trimmed}"* on the Visionary Women website, but here is what I can bring you directly:\n\n` +
+        `• **Course PDFs & Details:** AI for Finance, Claude AI, Python, QuickBooks, Xero, Power BI, Accounts Finalization, GST, Computation of Income\n` +
         `• **Services:** Accounting, GST & Tax, ROC Compliance, Virtual CFO, Legal/RERA, Branding\n` +
-        `• **Courses:** AI for Finance, Claude AI, Python, QuickBooks, Xero, US Accounting, Power BI, GST\n` +
-        `• **Community:** SkillBridge (50% OFF), Networking Wings, Remote Women Careers\n` +
-        `• **Team & Contact:** CA Crispee Morakhiya, Co-Founders, Surat & Pune offices (${BRAND_INFO.phone})`,
+        `• **Community & Team:** SkillBridge (50% OFF), Networking Wings, CA Crispee Morakhiya, Surat & Pune offices (${BRAND_INFO.phone})`,
       sourceLabel: 'Website Directory',
       detectedLang: userLang,
       actions: [
@@ -750,12 +918,11 @@ export async function getChatbotReply(rawQuery: string): Promise<ChatResponse> {
         { label: 'Browse Courses', targetSection: 'courses' },
         { label: 'Contact Team', targetSection: 'contact' },
       ],
-      followUps: ['What services do you offer?', 'Show all courses & fees', 'Contact & office address'],
+      followUps: ['All course PDFs', 'What services do you offer?', 'Contact & office address'],
     };
   }
 
-  // If the user asked in a non-English script/language (e.g. Hindi Devanagari, Gujarati, Spanish, French, etc.),
-  // translate the grounded answer back into their language while keeping brand/proper nouns intact.
+  // Translate grounded text back into user's native script/language if non-English script
   if (userLang !== 'en' && !isPureLatinOrAscii(trimmed)) {
     const translatedBack = await translateText(response.text, userLang, 'en');
     if (translatedBack?.translated) {
