@@ -15,14 +15,12 @@ import {
   ExternalLink,
   Search,
   X,
-  ChevronsUpDown,
-  QrCode
+  ChevronsUpDown
 } from 'lucide-react';
 import { COURSE_SECTIONS, CourseItem } from '../data/courses';
 
 interface CoursesSectionProps {
   onOpenContact: (mode?: string, serviceTitle?: string) => void;
-  onOpenBatchScanner?: () => void;
 }
 
 const getCourseIcon = (courseId: string) => {
@@ -133,7 +131,6 @@ interface CourseWithTrack extends CourseItem {
 
 export const CoursesSection: React.FC<CoursesSectionProps> = ({
   onOpenContact,
-  onOpenBatchScanner,
 }) => {
   const [activeTrack, setActiveTrack] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -508,21 +505,22 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                           <span />
                         )}
                         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
-                          {course.qrImageUrl && onOpenBatchScanner && (
-                            <button
-                              type="button"
-                              onClick={onOpenBatchScanner}
+                          {course.registrationUrl && (
+                            <a
+                              href={course.registrationUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
                               className="btn-gold inline-flex items-center justify-center space-x-2 text-xs sm:text-sm py-2.5 px-5 w-full sm:w-auto"
                             >
-                              <QrCode className="w-4 h-4" />
-                              <span>Apply &amp; Join Batch (Scan QR)</span>
-                            </button>
+                              <span>Apply &amp; Join Batch</span>
+                              <ExternalLink className="w-4 h-4" />
+                            </a>
                           )}
                           <button
                             type="button"
                             onClick={() => onOpenContact('course', course.title)}
                             className={`${
-                              course.qrImageUrl && onOpenBatchScanner
+                              course.registrationUrl
                                 ? 'inline-flex items-center justify-center space-x-2 min-h-[48px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white transition-colors w-full sm:w-auto'
                                 : 'btn-gold inline-flex items-center justify-center space-x-2 text-xs sm:text-sm py-2.5 px-5 w-full sm:w-auto'
                             }`}

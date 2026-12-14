@@ -418,8 +418,8 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
       { label: 'View in Courses', targetSection: 'courses' },
       { label: 'Enquire / Register', targetSection: 'contact', contactMode: 'professional' },
     ];
-    if (c.qrImageUrl) {
-      actions.push({ label: 'Registration QR', url: c.qrImageUrl });
+    if (c.registrationUrl) {
+      actions.push({ label: 'Apply & Join Batch', url: c.registrationUrl });
     }
     if (c.posterUrl) {
       actions.push({ label: 'Batch Poster', url: c.posterUrl });

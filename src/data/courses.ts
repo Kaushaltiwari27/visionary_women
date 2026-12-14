@@ -12,7 +12,7 @@ export interface CourseItem {
   pdfFileName?: string;
   badge?: string;
   isNewBatch?: boolean;
-  qrImageUrl?: string;
+  registrationUrl?: string;
   posterUrl?: string;
   batchSchedule?: string;
 }
@@ -44,7 +44,7 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
         priceNote: '50% OFF SkillBridge · 25% OFF Wing Members',
         badge: 'New Batch · Dec 2026',
         isNewBatch: true,
-        qrImageUrl: '/assets/ai-finance-level2-qr.png',
+        registrationUrl: 'https://forms.gle/RpC56F3YVjki3iZZ8',
         posterUrl: '/assets/ai-finance-level2-poster.jpg',
         batchSchedule: 'Dec 21 (Mon), 22 (Tue), 23 (Wed), 28 (Mon), 29 (Tue) · 8:00 – 10:00 PM',
         highlights: [

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   Sparkles,
-  QrCode,
+  ExternalLink,
   Calendar,
   ArrowUpRight,
   Users,
@@ -9,9 +9,7 @@ import {
   Clock,
 } from 'lucide-react';
 
-interface NewBatchChatPopupProps {
-  onOpenScanner: () => void;
-}
+const BATCH_REGISTRATION_URL = 'https://forms.gle/RpC56F3YVjki3iZZ8';
 
 // Active only until 21 Dec 2026, 7:00 PM (IST) — disappears completely from the site after that
 const BATCH_END_MS = new Date('2026-12-21T19:00:00+05:30').getTime();
@@ -37,9 +35,7 @@ const getTimeLeft = (): TimeLeft | null => {
 
 const pad2 = (n: number) => String(n).padStart(2, '0');
 
-export const NewBatchChatPopup: React.FC<NewBatchChatPopupProps> = ({
-  onOpenScanner,
-}) => {
+export const NewBatchChatPopup: React.FC = () => {
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(() => getTimeLeft());
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -179,14 +175,15 @@ export const NewBatchChatPopup: React.FC<NewBatchChatPopupProps> = ({
 
             {/* Actions */}
             <div className="flex items-center gap-2 pt-0.5">
-              <button
-                type="button"
-                onClick={onOpenScanner}
+              <a
+                href={BATCH_REGISTRATION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#E6B840] via-brand-gold to-[#C8921E] hover:brightness-105 text-brand-navy font-bold text-xs shadow-lg shadow-brand-gold/20 transition-all cursor-pointer"
               >
-                <QrCode className="w-4 h-4" />
                 <span>Apply &amp; Join Batch</span>
-              </button>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
 
               <button
                 type="button"
