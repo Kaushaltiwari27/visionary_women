@@ -402,6 +402,7 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
     boostPhrases: ['skillbridge', 'skillbridge membership', '50% off', '50% discount'],
     answer:
       `**SkillBridge Membership** offers:\n\n` +
+      `• **Membership Fee:** Only **₹2,360/- (including GST)** — valid till **March 2027**\n` +
       `• **50% OFF** on all eligible online certificate courses (e.g., AI for Finance L1 at ₹400 / L2 at ₹550, Claude AI at ₹2,500, Python at ₹750, QuickBooks/Xero at ₹1,250, Power BI at ₹250, GST at ₹350)\n` +
       `• **30-day access** to live session recordings on Zoho Meetings\n` +
       `• Ongoing upskilling & community support from Team Visionary Women.`,

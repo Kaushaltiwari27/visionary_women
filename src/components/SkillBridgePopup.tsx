@@ -78,7 +78,8 @@ export const SkillBridgePopup: React.FC = () => {
           Do you want 50% discount?
         </h2>
         <p className="text-sm text-white/80 mt-2 leading-relaxed">
-          Click below to explore SkillBridge Membership — get 50% OFF on eligible courses plus 30-day recordings.
+          Get <span className="font-bold text-brand-gold">SkillBridge Membership till March 2027</span> for only{' '}
+          <span className="font-bold text-white">₹2,360/- (including GST)</span> — unlock 50% OFF on eligible courses plus 30-day recordings.
         </p>
 
         {/* Actions */}

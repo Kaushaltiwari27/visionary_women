@@ -221,8 +221,11 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                 <span className="px-2 py-0.5 rounded-full bg-emerald-400 text-brand-navy text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
                   50% OFF
                 </span>
+                <span className="px-2 py-0.5 rounded-full bg-brand-gold/20 border border-brand-gold/40 text-brand-gold text-[10px] font-bold">
+                  ₹2,360/- (incl. GST) · Till Mar 2027
+                </span>
               </div>
-              <div className="text-white/80 mt-0.5">50% OFF on eligible courses · 30-day recordings</div>
+              <div className="text-white/80 mt-0.5">Till March 2027 · 50% OFF on eligible courses · 30-day recordings</div>
             </div>
           </a>
         </div>

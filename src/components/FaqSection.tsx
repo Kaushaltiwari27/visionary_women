@@ -38,7 +38,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-skillbridge',
     question: 'What is SkillBridge Membership and what courses are included?',
     answer:
-      'SkillBridge Membership offers 50% off eligible online certificate courses plus 30-day session recordings. Training tracks cover AI and Claude AI for Finance, Python for Financial Automations, QuickBooks Online, Xero Accounting, US Accounting, Power BI Mastery, Accounts Finalization, and GST Essentials, delivered live on Zoho Meetings.',
+      'SkillBridge Membership (only ₹2,360/- including GST, valid till March 2027) offers 50% off eligible online certificate courses plus 30-day session recordings. Training tracks cover AI and Claude AI for Finance, Python for Financial Automations, QuickBooks Online, Xero Accounting, US Accounting, Power BI Mastery, Accounts Finalization, and GST Essentials, delivered live on Zoho Meetings.',
     linkText: 'Browse all 9 practical courses',
     linkTarget: 'courses',
   },
