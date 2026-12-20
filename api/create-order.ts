@@ -48,7 +48,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       !isValidSkillBridgeCode(promoCode)
     ) {
       return res.status(403).json({
-        error: 'Valid SkillBridge membership code (SB50) is required for the 50% OFF fee.',
+        error: 'Valid SkillBridge promo code is required for the 50% OFF fee.',
       });
     }
 
@@ -57,7 +57,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       !isValidWingCode(promoCode)
     ) {
       return res.status(403).json({
-        error: 'Valid Wing Member code (WM25) is required for the 25% OFF fee.',
+        error: 'Valid Wing Member promo code is required for the 25% OFF fee.',
       });
     }
 

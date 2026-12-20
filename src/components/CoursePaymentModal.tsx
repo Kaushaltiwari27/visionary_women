@@ -204,8 +204,8 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
     if (!trimmed) {
       setCodeError(
         memberOffer === 'wing'
-          ? 'Please enter your Wing Member code (WM25).'
-          : 'Please enter your SkillBridge code (SB50).'
+          ? 'Please enter your Wing Member promo code.'
+          : 'Please enter your SkillBridge promo code.'
       );
       setPromoVerified(false);
       return false;
@@ -729,7 +729,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                               verifyMemberPromoCode();
                             }
                           }}
-                          placeholder={memberOffer === 'wing' ? 'WM25' : 'SB50'}
+                          placeholder="Type your promo code"
                           className="flex-1 px-3 py-2 rounded-lg border border-brand-border bg-white text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-brand-navy/25"
                         />
                         <button

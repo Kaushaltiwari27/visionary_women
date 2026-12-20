@@ -15,8 +15,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       valid: false,
       error:
         offerType === 'wing'
-          ? 'Please enter your Wing Member code (e.g. WM25).'
-          : 'Please enter your SkillBridge membership code (e.g. SB50).',
+          ? 'Please enter your Wing Member promo code.'
+          : 'Please enter your SkillBridge promo code.',
     });
   }
 
