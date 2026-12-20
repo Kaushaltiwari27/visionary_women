@@ -68,17 +68,28 @@ export function formatISTDateTime(date = new Date()): string {
   );
 }
 
-export function isValidSkillBridgeCode(code: string | undefined): boolean {
+function isValidPromoCode(
+  code: string | undefined,
+  envValue: string | undefined,
+  defaultCode: string
+): boolean {
   const normalized = (code || '').trim().toUpperCase();
   if (!normalized) return false;
 
-  const allowedRaw = process.env.SKILLBRIDGE_PROMO_CODES || 'SKILLBRIDGE50';
-  const allowedCodes = allowedRaw
+  const allowedCodes = (envValue || defaultCode)
     .split(',')
     .map((c) => c.trim().toUpperCase())
     .filter(Boolean);
 
   return allowedCodes.includes(normalized);
+}
+
+export function isValidSkillBridgeCode(code: string | undefined): boolean {
+  return isValidPromoCode(code, process.env.SKILLBRIDGE_PROMO_CODES, 'SB50');
+}
+
+export function isValidWingCode(code: string | undefined): boolean {
+  return isValidPromoCode(code, process.env.WING_PROMO_CODES, 'WM25');
 }
 
 export function buildInvoiceNumber(paymentId: string): string {

@@ -1,5 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getRazorpayClient, isValidSkillBridgeCode } from './_lib/razorpay.js';
+import {
+  getRazorpayClient,
+  isValidSkillBridgeCode,
+  isValidWingCode,
+} from './_lib/razorpay.js';
 
 interface CreateOrderBody {
   courseId?: string;
@@ -7,6 +11,7 @@ interface CreateOrderBody {
   tierId?: string;
   tierLabel?: string;
   skillbridgeCode?: string;
+  promoCode?: string;
   amountInr?: number;
   studentName?: string;
   studentEmail?: string;
@@ -33,17 +38,26 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const courseId = (body.courseId || 'course').trim();
     const tierId = (body.tierId || '').trim().toLowerCase();
     const tierLabel = (body.tierLabel || 'Standard').trim();
-    const skillbridgeCode = (body.skillbridgeCode || '').trim();
+    const promoCode = (body.promoCode || body.skillbridgeCode || '').trim();
     const qualification = (body.qualification || '').trim();
     const organization = (body.organization || '').trim();
     const amountInr = Number(body.amountInr);
 
     if (
       (tierId === 'skillbridge' || tierLabel.toLowerCase().includes('skillbridge')) &&
-      !isValidSkillBridgeCode(skillbridgeCode)
+      !isValidSkillBridgeCode(promoCode)
     ) {
       return res.status(403).json({
-        error: 'Valid SkillBridge membership code is required for the 50% OFF fee.',
+        error: 'Valid SkillBridge membership code (SB50) is required for the 50% OFF fee.',
+      });
+    }
+
+    if (
+      (tierId === 'wing' || tierLabel.toLowerCase().includes('wing')) &&
+      !isValidWingCode(promoCode)
+    ) {
+      return res.status(403).json({
+        error: 'Valid Wing Member code (WM25) is required for the 25% OFF fee.',
       });
     }
 

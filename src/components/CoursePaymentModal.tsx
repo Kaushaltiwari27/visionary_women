@@ -125,13 +125,14 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
   onClose,
 }) => {
   const basePlans = useMemo(() => extractBasePlans(course), [course]);
-  const supportsSkillBridge = Boolean(
-    course?.priceNote?.toLowerCase().includes('50% off')
+  const supportsMemberOffers = Boolean(
+    course?.priceNote?.toLowerCase().includes('50% off') ||
+      course?.priceNote?.toLowerCase().includes('wing')
   );
 
   const [step, setStep] = useState<'details' | 'payment' | 'success'>('details');
   const [selectedPlanId, setSelectedPlanId] = useState<string>('');
-  const [isSkillBridge, setIsSkillBridge] = useState(false);
+  const [memberOffer, setMemberOffer] = useState<'none' | 'skillbridge' | 'wing'>('none');
 
   // Student Details
   const [studentName, setStudentName] = useState('');
@@ -142,9 +143,9 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
   const [qualification, setQualification] = useState('');
   const [organization, setOrganization] = useState('');
 
-  // SkillBridge Verification
-  const [skillbridgeCode, setSkillbridgeCode] = useState('');
-  const [skillbridgeVerified, setSkillbridgeVerified] = useState(false);
+  // Member Promo Verification (SkillBridge SB50 / Wing Member WM25)
+  const [promoCode, setPromoCode] = useState('');
+  const [promoVerified, setPromoVerified] = useState(false);
   const [verifyingCode, setVerifyingCode] = useState(false);
   const [codeError, setCodeError] = useState('');
 
@@ -159,10 +160,10 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
   useEffect(() => {
     if (isOpen && basePlans.length > 0) {
       setSelectedPlanId(basePlans[0].id);
-      setIsSkillBridge(false);
+      setMemberOffer('none');
       setStep('details');
-      setSkillbridgeCode('');
-      setSkillbridgeVerified(false);
+      setPromoCode('');
+      setPromoVerified(false);
       setCodeError('');
       setStatus('idle');
       setErrorMsg('');
@@ -185,17 +186,28 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
 
   const activePlan = basePlans.find((p) => p.id === selectedPlanId) || basePlans[0];
   const originalInr = activePlan.amountInr;
-  const finalInr = isSkillBridge ? Math.ceil(originalInr * 0.5) : originalInr;
-  const tierId = isSkillBridge ? 'skillbridge' : activePlan.id;
-  const tierLabel = isSkillBridge
-    ? `${activePlan.label} · SkillBridge (50% OFF)`
-    : activePlan.label;
+  const discountRate =
+    memberOffer === 'skillbridge' ? 0.5 : memberOffer === 'wing' ? 0.25 : 0;
+  const finalInr =
+    discountRate > 0 ? Math.ceil(originalInr * (1 - discountRate)) : originalInr;
+  const tierId = memberOffer === 'none' ? activePlan.id : memberOffer;
+  const tierLabel =
+    memberOffer === 'skillbridge'
+      ? `${activePlan.label} · SkillBridge (50% OFF)`
+      : memberOffer === 'wing'
+        ? `${activePlan.label} · Wing Member (25% OFF)`
+        : activePlan.label;
 
-  const verifySkillBridgeCode = async (): Promise<boolean> => {
-    const trimmed = skillbridgeCode.trim();
+  const verifyMemberPromoCode = async (): Promise<boolean> => {
+    if (memberOffer === 'none') return true;
+    const trimmed = promoCode.trim();
     if (!trimmed) {
-      setCodeError('Please enter your SkillBridge code (e.g. SKILLBRIDGE50).');
-      setSkillbridgeVerified(false);
+      setCodeError(
+        memberOffer === 'wing'
+          ? 'Please enter your Wing Member code (WM25).'
+          : 'Please enter your SkillBridge code (SB50).'
+      );
+      setPromoVerified(false);
       return false;
     }
 
@@ -205,19 +217,19 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
       const res = await fetch('/api/verify-skillbridge', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code: trimmed }),
+        body: JSON.stringify({ code: trimmed, offerType: memberOffer }),
       });
       const data = await res.json();
       if (!res.ok || !data.valid) {
-        setSkillbridgeVerified(false);
-        setCodeError(data.error || 'Invalid SkillBridge code.');
+        setPromoVerified(false);
+        setCodeError(data.error || 'Invalid promo code.');
         return false;
       }
-      setSkillbridgeVerified(true);
+      setPromoVerified(true);
       setCodeError('');
       return true;
     } catch {
-      setSkillbridgeVerified(false);
+      setPromoVerified(false);
       setCodeError('Unable to verify code right now. Please try again.');
       return false;
     } finally {
@@ -241,10 +253,10 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
       return;
     }
 
-    if (isSkillBridge && !skillbridgeVerified) {
-      const ok = await verifySkillBridgeCode();
+    if (memberOffer !== 'none' && !promoVerified) {
+      const ok = await verifyMemberPromoCode();
       if (!ok) {
-        setErrorMsg('Please verify your SkillBridge code or uncheck SkillBridge discount.');
+        setErrorMsg('Please verify your member code or select Standard Enrollment.');
         return;
       }
     }
@@ -270,7 +282,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
           courseTitle: course.title,
           tierId,
           tierLabel,
-          skillbridgeCode: isSkillBridge ? skillbridgeCode.trim() : '',
+          promoCode: memberOffer !== 'none' ? promoCode.trim() : '',
           amountInr: finalInr,
           studentName: studentName.trim(),
           studentEmail: studentEmail.trim(),
@@ -467,9 +479,13 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                 <span>Selected Plan</span>
                 <span className="font-semibold text-white text-right">{activePlan.label}</span>
               </div>
-              {isSkillBridge && (
+              {memberOffer !== 'none' && (
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-white/80">SkillBridge (50% OFF)</span>
+                  <span className="text-white/80">
+                    {memberOffer === 'skillbridge'
+                      ? 'SkillBridge (50% OFF)'
+                      : 'Wing Member (25% OFF)'}
+                  </span>
                   <span className="font-semibold text-emerald-300">
                     -₹{(originalInr - finalInr).toLocaleString('en-IN')}
                   </span>
@@ -480,7 +496,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                   Total Payable
                 </span>
                 <div className="text-right">
-                  {isSkillBridge && (
+                  {memberOffer !== 'none' && (
                     <span className="text-xs line-through text-white/50 mr-2">
                       ₹{originalInr.toLocaleString('en-IN')}
                     </span>
@@ -566,9 +582,10 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                   <div className="grid grid-cols-2 gap-2.5">
                     {basePlans.map((plan) => {
                       const selected = selectedPlanId === plan.id;
-                      const displayAmt = isSkillBridge
-                        ? Math.ceil(plan.amountInr * 0.5)
-                        : plan.amountInr;
+                      const displayAmt =
+                        discountRate > 0
+                          ? Math.ceil(plan.amountInr * (1 - discountRate))
+                          : plan.amountInr;
                       return (
                         <button
                           key={plan.id}
@@ -598,7 +615,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                             <span className="text-base font-extrabold text-brand-navy">
                               ₹{displayAmt.toLocaleString('en-IN')}
                             </span>
-                            {isSkillBridge && (
+                            {discountRate > 0 && (
                               <span className="text-[11px] line-through text-brand-muted">
                                 ₹{plan.amountInr.toLocaleString('en-IN')}
                               </span>
@@ -611,49 +628,85 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                 </div>
               )}
 
-              {/* SkillBridge 50% OFF Toggle + Verification */}
-              {supportsSkillBridge && (
+              {/* Member Offers: Standard / SkillBridge (50% OFF) / Wing Member (25% OFF) */}
+              {supportsMemberOffers && (
                 <div className="rounded-xl border border-brand-gold/50 bg-brand-bgAlt p-3.5 space-y-2.5">
-                  <label className="flex items-center justify-between gap-3 cursor-pointer">
-                    <div className="flex items-center gap-2.5">
-                      <input
-                        type="checkbox"
-                        checked={isSkillBridge}
-                        onChange={(e) => {
-                          setIsSkillBridge(e.target.checked);
-                          setCodeError('');
-                          setErrorMsg('');
-                        }}
-                        className="w-4 h-4 rounded border-brand-borderDark text-brand-navy focus:ring-brand-navy"
-                      />
-                      <div>
-                        <div className="text-xs font-bold text-brand-navy flex items-center gap-1.5">
-                          <span>I am a SkillBridge Member</span>
-                          <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
-                            <BadgePercent className="w-3 h-3" />
-                            50% OFF
-                          </span>
-                        </div>
-                        <div className="text-[11px] text-brand-muted">
-                          Verify your SkillBridge code to pay ₹
-                          {Math.ceil(originalInr * 0.5).toLocaleString('en-IN')} instead of ₹
-                          {originalInr.toLocaleString('en-IN')}
-                        </div>
-                      </div>
-                    </div>
-                  </label>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-brand-navy">
+                    Member Discount Offer (Optional)
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    {[
+                      {
+                        id: 'none' as const,
+                        title: 'Standard',
+                        sub: `₹${originalInr.toLocaleString('en-IN')}`,
+                        badge: '',
+                      },
+                      {
+                        id: 'skillbridge' as const,
+                        title: 'SkillBridge',
+                        sub: `₹${Math.ceil(originalInr * 0.5).toLocaleString('en-IN')}`,
+                        badge: '50% OFF',
+                      },
+                      {
+                        id: 'wing' as const,
+                        title: 'Wing Member',
+                        sub: `₹${Math.ceil(originalInr * 0.75).toLocaleString('en-IN')}`,
+                        badge: '25% OFF',
+                      },
+                    ].map((opt) => {
+                      const active = memberOffer === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => {
+                            setMemberOffer(opt.id);
+                            setPromoCode('');
+                            setPromoVerified(false);
+                            setCodeError('');
+                            setErrorMsg('');
+                          }}
+                          className={`p-2.5 rounded-xl border text-left transition-all ${
+                            active
+                              ? 'border-brand-navy bg-white ring-2 ring-brand-navy/15 shadow-sm'
+                              : 'border-brand-border bg-white/70 hover:border-brand-navy/40'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="text-xs font-bold text-brand-navy">
+                              {opt.title}
+                            </span>
+                            {opt.badge && (
+                              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-extrabold">
+                                <BadgePercent className="w-2.5 h-2.5" />
+                                {opt.badge}
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-xs font-extrabold text-brand-text mt-1">
+                            {opt.sub}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
 
-                  {isSkillBridge && (
+                  {memberOffer !== 'none' && (
                     <div className="pt-2 border-t border-brand-border space-y-1.5">
                       <div className="flex items-center justify-between">
                         <label
-                          htmlFor="skillbridge-code-input"
+                          htmlFor="member-promo-code-input"
                           className="text-xs font-bold text-brand-navy flex items-center gap-1.5"
                         >
                           <KeyRound className="w-3.5 h-3.5 text-brand-goldText" />
-                          <span>SkillBridge Verification Code *</span>
+                          <span>
+                            {memberOffer === 'wing'
+                              ? 'Wing Member Code *'
+                              : 'SkillBridge Member Code *'}
+                          </span>
                         </label>
-                        {skillbridgeVerified && (
+                        {promoVerified && (
                           <span className="text-[11px] font-bold text-emerald-700 flex items-center gap-1">
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             Verified
@@ -662,30 +715,30 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                       </div>
                       <div className="flex gap-2">
                         <input
-                          id="skillbridge-code-input"
+                          id="member-promo-code-input"
                           type="text"
-                          value={skillbridgeCode}
+                          value={promoCode}
                           onChange={(e) => {
-                            setSkillbridgeCode(e.target.value.toUpperCase());
-                            setSkillbridgeVerified(false);
+                            setPromoCode(e.target.value.toUpperCase());
+                            setPromoVerified(false);
                             setCodeError('');
                           }}
                           onKeyDown={(e) => {
                             if (e.key === 'Enter') {
                               e.preventDefault();
-                              verifySkillBridgeCode();
+                              verifyMemberPromoCode();
                             }
                           }}
-                          placeholder="SKILLBRIDGE50"
+                          placeholder={memberOffer === 'wing' ? 'WM25' : 'SB50'}
                           className="flex-1 px-3 py-2 rounded-lg border border-brand-border bg-white text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-brand-navy/25"
                         />
                         <button
                           type="button"
-                          onClick={verifySkillBridgeCode}
+                          onClick={verifyMemberPromoCode}
                           disabled={verifyingCode}
                           className="px-4 py-2 rounded-lg bg-brand-navy text-white text-xs font-bold hover:bg-brand-navy/90 transition-colors disabled:opacity-60 whitespace-nowrap"
                         >
-                          {verifyingCode ? 'Checking...' : skillbridgeVerified ? 'Verified' : 'Verify'}
+                          {verifyingCode ? 'Checking...' : promoVerified ? 'Verified' : 'Verify'}
                         </button>
                       </div>
                       {codeError && (
