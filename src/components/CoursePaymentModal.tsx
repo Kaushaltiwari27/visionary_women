@@ -1,0 +1,994 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  X,
+  CreditCard,
+  CheckCircle2,
+  Loader2,
+  ShieldCheck,
+  Mail,
+  FileText,
+  AlertCircle,
+  ArrowRight,
+  ArrowLeft,
+  QrCode,
+  Smartphone,
+  MapPin,
+  User,
+  Phone,
+  GraduationCap,
+  Building2,
+  Clock,
+  Monitor,
+  Video,
+  BadgePercent,
+  Lock,
+  KeyRound,
+} from 'lucide-react';
+import { CourseItem } from '../data/courses';
+
+interface RazorpaySuccessResponse {
+  razorpay_order_id: string;
+  razorpay_payment_id: string;
+  razorpay_signature: string;
+}
+
+interface RazorpayOptions {
+  key: string;
+  amount: number;
+  currency: string;
+  name: string;
+  description: string;
+  image?: string;
+  order_id: string;
+  prefill: {
+    name: string;
+    email: string;
+    contact: string;
+  };
+  theme: {
+    color: string;
+  };
+  handler: (response: RazorpaySuccessResponse) => void;
+  modal?: {
+    ondismiss?: () => void;
+  };
+}
+
+declare global {
+  interface Window {
+    Razorpay?: new (options: RazorpayOptions) => {
+      open: () => void;
+    };
+  }
+}
+
+interface BasePlan {
+  id: string;
+  label: string;
+  amountInr: number;
+}
+
+function loadRazorpayScript(): Promise<boolean> {
+  if (window.Razorpay) return Promise.resolve(true);
+
+  return new Promise((resolve) => {
+    const existing = document.querySelector<HTMLScriptElement>(
+      'script[src="https://checkout.razorpay.com/v1/checkout.js"]'
+    );
+    if (existing) {
+      existing.addEventListener('load', () => resolve(true));
+      existing.addEventListener('error', () => resolve(false));
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.async = true;
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+}
+
+function extractBasePlans(course: CourseItem | null): BasePlan[] {
+  if (!course) return [];
+
+  const matches = [...course.price.matchAll(/₹\s*([\d,]+)/g)];
+  const amounts = matches
+    .map((m) => Number(m[1].replace(/,/g, '')))
+    .filter((n) => Number.isFinite(n) && n > 0);
+
+  if (amounts.length === 0) {
+    return [{ id: 'standard', label: 'Standard Enrollment', amountInr: 1099 }];
+  }
+
+  if (amounts.length === 1) {
+    return [{ id: 'standard', label: 'Standard Enrollment', amountInr: amounts[0] }];
+  }
+
+  return amounts.map((amt, idx) => ({
+    id: `level-${idx + 1}`,
+    label: `Level ${idx + 1}`,
+    amountInr: amt,
+  }));
+}
+
+interface CoursePaymentModalProps {
+  isOpen: boolean;
+  course: CourseItem | null;
+  onClose: () => void;
+}
+
+export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
+  isOpen,
+  course,
+  onClose,
+}) => {
+  const basePlans = useMemo(() => extractBasePlans(course), [course]);
+  const supportsSkillBridge = Boolean(
+    course?.priceNote?.toLowerCase().includes('50% off')
+  );
+
+  const [step, setStep] = useState<'details' | 'payment' | 'success'>('details');
+  const [selectedPlanId, setSelectedPlanId] = useState<string>('');
+  const [isSkillBridge, setIsSkillBridge] = useState(false);
+
+  // Student Details
+  const [studentName, setStudentName] = useState('');
+  const [studentEmail, setStudentEmail] = useState('');
+  const [studentPhone, setStudentPhone] = useState('');
+  const [studentAddress, setStudentAddress] = useState('');
+  const [cityState, setCityState] = useState('');
+  const [qualification, setQualification] = useState('');
+  const [organization, setOrganization] = useState('');
+
+  // SkillBridge Verification
+  const [skillbridgeCode, setSkillbridgeCode] = useState('');
+  const [skillbridgeVerified, setSkillbridgeVerified] = useState(false);
+  const [verifyingCode, setVerifyingCode] = useState(false);
+  const [codeError, setCodeError] = useState('');
+
+  const [status, setStatus] = useState<'idle' | 'processing' | 'verifying'>('idle');
+  const [errorMsg, setErrorMsg] = useState('');
+  const [receiptInfo, setReceiptInfo] = useState<{
+    invoiceNumber: string;
+    paymentId: string;
+    amountInr: number;
+  } | null>(null);
+
+  useEffect(() => {
+    if (isOpen && basePlans.length > 0) {
+      setSelectedPlanId(basePlans[0].id);
+      setIsSkillBridge(false);
+      setStep('details');
+      setSkillbridgeCode('');
+      setSkillbridgeVerified(false);
+      setCodeError('');
+      setStatus('idle');
+      setErrorMsg('');
+      setReceiptInfo(null);
+    }
+  }, [isOpen, basePlans]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && status === 'idle') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, status, onClose]);
+
+  if (!isOpen || !course) return null;
+
+  const activePlan = basePlans.find((p) => p.id === selectedPlanId) || basePlans[0];
+  const originalInr = activePlan.amountInr;
+  const finalInr = isSkillBridge ? Math.ceil(originalInr * 0.5) : originalInr;
+  const tierId = isSkillBridge ? 'skillbridge' : activePlan.id;
+  const tierLabel = isSkillBridge
+    ? `${activePlan.label} · SkillBridge (50% OFF)`
+    : activePlan.label;
+
+  const verifySkillBridgeCode = async (): Promise<boolean> => {
+    const trimmed = skillbridgeCode.trim();
+    if (!trimmed) {
+      setCodeError('Please enter your SkillBridge code (e.g. SKILLBRIDGE50).');
+      setSkillbridgeVerified(false);
+      return false;
+    }
+
+    setVerifyingCode(true);
+    setCodeError('');
+    try {
+      const res = await fetch('/api/verify-skillbridge', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: trimmed }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.valid) {
+        setSkillbridgeVerified(false);
+        setCodeError(data.error || 'Invalid SkillBridge code.');
+        return false;
+      }
+      setSkillbridgeVerified(true);
+      setCodeError('');
+      return true;
+    } catch {
+      setSkillbridgeVerified(false);
+      setCodeError('Unable to verify code right now. Please try again.');
+      return false;
+    } finally {
+      setVerifyingCode(false);
+    }
+  };
+
+  const handleContinueToPayment = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg('');
+
+    if (
+      !studentName.trim() ||
+      !studentEmail.trim() ||
+      !studentPhone.trim() ||
+      !studentAddress.trim() ||
+      !cityState.trim() ||
+      !qualification.trim()
+    ) {
+      setErrorMsg('Please complete all required (*) fields to continue.');
+      return;
+    }
+
+    if (isSkillBridge && !skillbridgeVerified) {
+      const ok = await verifySkillBridgeCode();
+      if (!ok) {
+        setErrorMsg('Please verify your SkillBridge code or uncheck SkillBridge discount.');
+        return;
+      }
+    }
+
+    setStep('payment');
+  };
+
+  const handlePayWithRazorpay = async () => {
+    setErrorMsg('');
+    setStatus('processing');
+
+    try {
+      const sdkLoaded = await loadRazorpayScript();
+      if (!sdkLoaded || !window.Razorpay) {
+        throw new Error('Could not load Razorpay Checkout. Please check your internet connection.');
+      }
+
+      const orderRes = await fetch('/api/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          courseId: course.id,
+          courseTitle: course.title,
+          tierId,
+          tierLabel,
+          skillbridgeCode: isSkillBridge ? skillbridgeCode.trim() : '',
+          amountInr: finalInr,
+          studentName: studentName.trim(),
+          studentEmail: studentEmail.trim(),
+          studentPhone: studentPhone.trim(),
+          studentAddress: studentAddress.trim(),
+          cityState: cityState.trim(),
+          qualification: qualification.trim(),
+          organization: organization.trim(),
+        }),
+      });
+
+      const orderData = await orderRes.json();
+      if (!orderRes.ok) {
+        throw new Error(orderData.error || 'Failed to initiate payment order.');
+      }
+
+      const rzp = new window.Razorpay({
+        key: orderData.keyId || import.meta.env.VITE_RAZORPAY_KEY_ID,
+        amount: orderData.amount,
+        currency: orderData.currency || 'INR',
+        name: 'Visionary Women™',
+        description: `${course.title} (${tierLabel})`,
+        image: '/assets/vw-logo-tm.png',
+        order_id: orderData.orderId,
+        prefill: {
+          name: studentName.trim(),
+          email: studentEmail.trim(),
+          contact: studentPhone.trim(),
+        },
+        theme: {
+          color: '#172D55',
+        },
+        modal: {
+          ondismiss: () => {
+            setStatus('idle');
+          },
+        },
+        handler: async (response: RazorpaySuccessResponse) => {
+          setStatus('verifying');
+          try {
+            const verifyRes = await fetch('/api/verify-payment', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                ...response,
+                studentName: studentName.trim(),
+                studentEmail: studentEmail.trim(),
+                studentPhone: studentPhone.trim(),
+                studentAddress: studentAddress.trim(),
+                cityState: cityState.trim(),
+                qualification: qualification.trim(),
+                organization: organization.trim(),
+                courseTitle: course.title,
+                tierLabel,
+              }),
+            });
+
+            const verifyData = await verifyRes.json();
+            if (!verifyRes.ok) {
+              throw new Error(verifyData.error || 'Payment verification failed.');
+            }
+
+            setReceiptInfo({
+              invoiceNumber: verifyData.invoiceNumber,
+              paymentId: verifyData.paymentId,
+              amountInr: verifyData.amountInr,
+            });
+            setStatus('idle');
+            setStep('success');
+          } catch (err) {
+            setErrorMsg(
+              err instanceof Error
+                ? err.message
+                : 'Payment received, but invoice dispatch had an error. Please contact support with your payment ID.'
+            );
+            setStatus('idle');
+          }
+        },
+      });
+
+      rzp.open();
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Something went wrong.');
+      setStatus('idle');
+    }
+  };
+
+  const inputBase =
+    'w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-brand-border bg-white text-sm text-brand-text placeholder:text-brand-muted/55 focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy transition-all';
+  const labelBase = 'block text-xs font-semibold text-brand-text mb-1';
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5 bg-brand-navy/70 backdrop-blur-md animate-fadeIn"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="course-payment-modal-title"
+      onClick={() => {
+        if (status === 'idle') onClose();
+      }}
+    >
+      <div
+        className="relative w-full max-w-xl lg:max-w-4xl max-h-[92vh] rounded-2xl bg-white text-brand-text border border-brand-border shadow-card-elevated flex flex-col lg:flex-row overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Close Button */}
+        <button
+          type="button"
+          onClick={onClose}
+          disabled={status !== 'idle'}
+          aria-label="Close enrollment modal"
+          className="absolute top-3 right-3 z-30 w-9 h-9 rounded-full bg-white/95 lg:bg-brand-bgAlt hover:bg-brand-border text-brand-navy flex items-center justify-center shadow-sm transition-colors disabled:opacity-50"
+        >
+          <X className="w-4 h-4" />
+        </button>
+
+        {/* COMPACT HEADER (below lg, never clips) */}
+        <div className="lg:hidden flex-shrink-0 bg-navy-gradient text-white px-5 py-4 pr-14 border-b-2 border-brand-gold">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <img
+                src="/assets/vw-logo-tm.webp"
+                alt="Visionary Women"
+                className="w-9 h-9 rounded-lg bg-white p-0.5 object-contain flex-shrink-0"
+              />
+              <div className="min-w-0">
+                <div className="text-[10px] font-bold tracking-wider uppercase text-brand-gold">
+                  Visionary Women™ · Enrollment
+                </div>
+                <h2 className="text-sm sm:text-base font-bold text-white truncate">
+                  {course.title}
+                </h2>
+              </div>
+            </div>
+            <div className="text-right flex-shrink-0 bg-white/10 px-3 py-1.5 rounded-xl border border-white/15">
+              <div className="text-[10px] text-white/75 uppercase">Payable</div>
+              <div className="text-sm sm:text-base font-extrabold text-brand-gold">
+                ₹{finalInr.toLocaleString('en-IN')}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* DESKTOP LEFT SIDEBAR (lg+) */}
+        <aside className="hidden lg:flex lg:w-[37%] lg:flex-shrink-0 bg-navy-gradient text-white p-6 flex-col justify-between relative overflow-hidden">
+          <div className="absolute -bottom-16 -right-16 w-48 h-48 rounded-full bg-brand-gold/10 pointer-events-none" />
+
+          <div className="space-y-5 relative z-10">
+            <div className="flex items-center gap-2.5">
+              <img
+                src="/assets/vw-logo-tm.webp"
+                alt="Visionary Women"
+                className="w-9 h-9 rounded-lg bg-white p-0.5 object-contain"
+              />
+              <div>
+                <div className="text-xs font-bold tracking-wider uppercase text-brand-gold">
+                  Visionary Women™
+                </div>
+                <div className="text-[11px] text-white/70">Official Course Enrollment</div>
+              </div>
+            </div>
+
+            <div className="space-y-2.5 pt-3 border-t border-white/10">
+              {course.badge && (
+                <span className="inline-block px-2.5 py-0.5 rounded-full bg-brand-gold/20 border border-brand-gold/40 text-brand-gold text-[10px] font-bold uppercase tracking-wider">
+                  {course.badge}
+                </span>
+              )}
+              <h2
+                id="course-payment-modal-title"
+                className="text-lg font-bold leading-snug text-white"
+              >
+                {course.title}
+              </h2>
+              <div className="space-y-1.5 text-xs text-white/80">
+                <div className="flex items-center gap-2">
+                  <Clock className="w-3.5 h-3.5 text-brand-gold flex-shrink-0" />
+                  <span>{course.duration}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Monitor className="w-3.5 h-3.5 text-brand-gold flex-shrink-0" />
+                  <span>{course.mode}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Video className="w-3.5 h-3.5 text-brand-gold flex-shrink-0" />
+                  <span>30-Day Recording Access Included</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Fee Breakdown */}
+            <div className="rounded-xl bg-white/10 border border-white/15 p-4 space-y-2">
+              <div className="flex items-center justify-between text-xs text-white/80">
+                <span>Selected Plan</span>
+                <span className="font-semibold text-white text-right">{activePlan.label}</span>
+              </div>
+              {isSkillBridge && (
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-white/80">SkillBridge (50% OFF)</span>
+                  <span className="font-semibold text-emerald-300">
+                    -₹{(originalInr - finalInr).toLocaleString('en-IN')}
+                  </span>
+                </div>
+              )}
+              <div className="pt-2 border-t border-white/15 flex items-baseline justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider text-white/80">
+                  Total Payable
+                </span>
+                <div className="text-right">
+                  {isSkillBridge && (
+                    <span className="text-xs line-through text-white/50 mr-2">
+                      ₹{originalInr.toLocaleString('en-IN')}
+                    </span>
+                  )}
+                  <span className="text-2xl font-extrabold text-brand-gold">
+                    ₹{finalInr.toLocaleString('en-IN')}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-5 mt-5 border-t border-white/10 space-y-2 text-xs text-white/80 relative z-10">
+            <div className="flex items-center gap-2">
+              <FileText className="w-3.5 h-3.5 text-brand-gold flex-shrink-0" />
+              <span>Instant Visionary Women™ PDF Invoice</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Lock className="w-3.5 h-3.5 text-brand-gold flex-shrink-0" />
+              <span>256-bit Encrypted Razorpay Checkout</span>
+            </div>
+          </div>
+        </aside>
+
+        {/* RIGHT PANEL: Independently Scrollable Workspace */}
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6 lg:p-7 bg-white">
+          {/* Progress Stepper */}
+          <div className="flex items-center gap-2 lg:pr-8 mb-5 pb-3.5 border-b border-brand-border">
+            {[
+              { key: 'details', num: 1, label: 'Student Details' },
+              { key: 'payment', num: 2, label: 'Payment' },
+              { key: 'success', num: 3, label: 'Confirmed' },
+            ].map((item, idx) => {
+              const stepOrder = { details: 1, payment: 2, success: 3 };
+              const currentNum = stepOrder[step];
+              const isDone = currentNum > item.num;
+              const isActive = currentNum === item.num;
+
+              return (
+                <React.Fragment key={item.key}>
+                  <div className="flex items-center gap-1.5">
+                    <span
+                      className={`w-6 h-6 rounded-full text-[11px] font-bold flex items-center justify-center transition-colors ${
+                        isDone
+                          ? 'bg-emerald-600 text-white'
+                          : isActive
+                            ? 'bg-brand-navy text-white'
+                            : 'bg-brand-bgAlt text-brand-muted border border-brand-border'
+                      }`}
+                    >
+                      {isDone ? '✓' : item.num}
+                    </span>
+                    <span
+                      className={`text-xs font-semibold ${
+                        isActive ? 'text-brand-navy' : isDone ? 'text-emerald-700' : 'text-brand-muted'
+                      }`}
+                    >
+                      {item.label}
+                    </span>
+                  </div>
+                  {idx < 2 && <div className="flex-1 h-px bg-brand-border" />}
+                </React.Fragment>
+              );
+            })}
+          </div>
+
+          {errorMsg && (
+            <div className="mb-4 flex items-start gap-2.5 p-3 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm text-red-800">
+              <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-red-600" />
+              <span>{errorMsg}</span>
+            </div>
+          )}
+
+          {/* STEP 1: STUDENT DETAILS */}
+          {step === 'details' && (
+            <form onSubmit={handleContinueToPayment} className="space-y-4">
+              {/* Plan Selector (if multi-level) */}
+              {basePlans.length > 1 && (
+                <div>
+                  <span className="block text-[11px] font-bold uppercase tracking-wider text-brand-muted mb-2">
+                    Select Course Level
+                  </span>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {basePlans.map((plan) => {
+                      const selected = selectedPlanId === plan.id;
+                      const displayAmt = isSkillBridge
+                        ? Math.ceil(plan.amountInr * 0.5)
+                        : plan.amountInr;
+                      return (
+                        <button
+                          key={plan.id}
+                          type="button"
+                          onClick={() => setSelectedPlanId(plan.id)}
+                          className={`p-3 rounded-xl border text-left transition-all ${
+                            selected
+                              ? 'border-brand-navy bg-brand-navy/[0.03] ring-2 ring-brand-navy/15'
+                              : 'border-brand-border hover:border-brand-navy/40 bg-white'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs font-bold text-brand-text">
+                              {plan.label}
+                            </span>
+                            <span
+                              className={`w-4 h-4 rounded-full border flex items-center justify-center ${
+                                selected
+                                  ? 'border-brand-navy bg-brand-navy'
+                                  : 'border-brand-borderDark'
+                              }`}
+                            >
+                              {selected && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
+                            </span>
+                          </div>
+                          <div className="mt-1 flex items-baseline gap-1.5">
+                            <span className="text-base font-extrabold text-brand-navy">
+                              ₹{displayAmt.toLocaleString('en-IN')}
+                            </span>
+                            {isSkillBridge && (
+                              <span className="text-[11px] line-through text-brand-muted">
+                                ₹{plan.amountInr.toLocaleString('en-IN')}
+                              </span>
+                            )}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* SkillBridge 50% OFF Toggle + Verification */}
+              {supportsSkillBridge && (
+                <div className="rounded-xl border border-brand-gold/50 bg-brand-bgAlt p-3.5 space-y-2.5">
+                  <label className="flex items-center justify-between gap-3 cursor-pointer">
+                    <div className="flex items-center gap-2.5">
+                      <input
+                        type="checkbox"
+                        checked={isSkillBridge}
+                        onChange={(e) => {
+                          setIsSkillBridge(e.target.checked);
+                          setCodeError('');
+                          setErrorMsg('');
+                        }}
+                        className="w-4 h-4 rounded border-brand-borderDark text-brand-navy focus:ring-brand-navy"
+                      />
+                      <div>
+                        <div className="text-xs font-bold text-brand-navy flex items-center gap-1.5">
+                          <span>I am a SkillBridge Member</span>
+                          <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
+                            <BadgePercent className="w-3 h-3" />
+                            50% OFF
+                          </span>
+                        </div>
+                        <div className="text-[11px] text-brand-muted">
+                          Verify your SkillBridge code to pay ₹
+                          {Math.ceil(originalInr * 0.5).toLocaleString('en-IN')} instead of ₹
+                          {originalInr.toLocaleString('en-IN')}
+                        </div>
+                      </div>
+                    </div>
+                  </label>
+
+                  {isSkillBridge && (
+                    <div className="pt-2 border-t border-brand-border space-y-1.5">
+                      <div className="flex items-center justify-between">
+                        <label
+                          htmlFor="skillbridge-code-input"
+                          className="text-xs font-bold text-brand-navy flex items-center gap-1.5"
+                        >
+                          <KeyRound className="w-3.5 h-3.5 text-brand-goldText" />
+                          <span>SkillBridge Verification Code *</span>
+                        </label>
+                        {skillbridgeVerified && (
+                          <span className="text-[11px] font-bold text-emerald-700 flex items-center gap-1">
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            Verified
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex gap-2">
+                        <input
+                          id="skillbridge-code-input"
+                          type="text"
+                          value={skillbridgeCode}
+                          onChange={(e) => {
+                            setSkillbridgeCode(e.target.value.toUpperCase());
+                            setSkillbridgeVerified(false);
+                            setCodeError('');
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') {
+                              e.preventDefault();
+                              verifySkillBridgeCode();
+                            }
+                          }}
+                          placeholder="SKILLBRIDGE50"
+                          className="flex-1 px-3 py-2 rounded-lg border border-brand-border bg-white text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-brand-navy/25"
+                        />
+                        <button
+                          type="button"
+                          onClick={verifySkillBridgeCode}
+                          disabled={verifyingCode}
+                          className="px-4 py-2 rounded-lg bg-brand-navy text-white text-xs font-bold hover:bg-brand-navy/90 transition-colors disabled:opacity-60 whitespace-nowrap"
+                        >
+                          {verifyingCode ? 'Checking...' : skillbridgeVerified ? 'Verified' : 'Verify'}
+                        </button>
+                      </div>
+                      {codeError && (
+                        <p className="text-xs font-semibold text-red-700">{codeError}</p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Student Details Form with Clear Top Labels */}
+              <div className="space-y-3">
+                <div>
+                  <label htmlFor="pay-student-name" className={labelBase}>
+                    Full Name (for Certificate &amp; Invoice) *
+                  </label>
+                  <div className="relative">
+                    <User className="w-4 h-4 text-brand-muted absolute left-3 top-3" />
+                    <input
+                      id="pay-student-name"
+                      type="text"
+                      required
+                      value={studentName}
+                      onChange={(e) => setStudentName(e.target.value)}
+                      placeholder="Priya Sharma"
+                      className={inputBase}
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label htmlFor="pay-student-email" className={labelBase}>
+                      Email Address (for Invoice) *
+                    </label>
+                    <div className="relative">
+                      <Mail className="w-4 h-4 text-brand-muted absolute left-3 top-3" />
+                      <input
+                        id="pay-student-email"
+                        type="email"
+                        required
+                        value={studentEmail}
+                        onChange={(e) => setStudentEmail(e.target.value)}
+                        placeholder="priya@example.com"
+                        className={inputBase}
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label htmlFor="pay-student-phone" className={labelBase}>
+                      WhatsApp / Phone Number *
+                    </label>
+                    <div className="relative">
+                      <Phone className="w-4 h-4 text-brand-muted absolute left-3 top-3" />
+                      <input
+                        id="pay-student-phone"
+                        type="tel"
+                        required
+                        value={studentPhone}
+                        onChange={(e) => setStudentPhone(e.target.value)}
+                        placeholder="+91 98765 43210"
+                        className={inputBase}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="pay-student-address" className={labelBase}>
+                    Full Address *
+                  </label>
+                  <div className="relative">
+                    <MapPin className="w-4 h-4 text-brand-muted absolute left-3 top-3" />
+                    <input
+                      id="pay-student-address"
+                      type="text"
+                      required
+                      value={studentAddress}
+                      onChange={(e) => setStudentAddress(e.target.value)}
+                      placeholder="Flat / House No., Street, Area"
+                      className={inputBase}
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label htmlFor="pay-student-city" className={labelBase}>
+                      City &amp; State *
+                    </label>
+                    <div className="relative">
+                      <MapPin className="w-4 h-4 text-brand-muted absolute left-3 top-3" />
+                      <input
+                        id="pay-student-city"
+                        type="text"
+                        required
+                        value={cityState}
+                        onChange={(e) => setCityState(e.target.value)}
+                        placeholder="Surat, Gujarat"
+                        className={inputBase}
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label htmlFor="pay-student-qual" className={labelBase}>
+                      Qualification / Profession *
+                    </label>
+                    <div className="relative">
+                      <GraduationCap className="w-4 h-4 text-brand-muted absolute left-3 top-3" />
+                      <input
+                        id="pay-student-qual"
+                        type="text"
+                        required
+                        value={qualification}
+                        onChange={(e) => setQualification(e.target.value)}
+                        placeholder="CA, CS, B.Com, Student"
+                        className={inputBase}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="pay-student-org" className={labelBase}>
+                    Firm / Company / College (Optional)
+                  </label>
+                  <div className="relative">
+                    <Building2 className="w-4 h-4 text-brand-muted absolute left-3 top-3" />
+                    <input
+                      id="pay-student-org"
+                      type="text"
+                      value={organization}
+                      onChange={(e) => setOrganization(e.target.value)}
+                      placeholder="ABC & Associates"
+                      className={inputBase}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                className="w-full btn-gold py-3.5 px-5 inline-flex items-center justify-center gap-2 text-sm font-bold shadow-sm"
+              >
+                <span>Continue to Payment (₹{finalInr.toLocaleString('en-IN')})</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </form>
+          )}
+
+          {/* STEP 2: PAYMENT REVIEW & LAUNCH */}
+          {step === 'payment' && (
+            <div className="space-y-4">
+              <div className="rounded-xl bg-brand-bgAlt border border-brand-border p-4 space-y-2.5 text-xs sm:text-sm">
+                <div className="flex items-center justify-between border-b border-brand-border pb-2">
+                  <span className="font-bold text-brand-navy">Billed To</span>
+                  <button
+                    type="button"
+                    onClick={() => setStep('details')}
+                    disabled={status !== 'idle'}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-brand-navy hover:underline disabled:opacity-50"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>Edit Details</span>
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                  <div>
+                    <span className="text-brand-muted block">Name</span>
+                    <span className="font-semibold text-brand-text">{studentName}</span>
+                  </div>
+                  <div>
+                    <span className="text-brand-muted block">Qualification</span>
+                    <span className="font-semibold text-brand-text">
+                      {qualification}
+                      {organization ? ` · ${organization}` : ''}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-brand-muted block">Email (Invoice)</span>
+                    <span className="font-semibold text-brand-text">{studentEmail}</span>
+                  </div>
+                  <div>
+                    <span className="text-brand-muted block">WhatsApp / Phone</span>
+                    <span className="font-semibold text-brand-text">{studentPhone}</span>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <span className="text-brand-muted block">Address</span>
+                    <span className="font-semibold text-brand-text">
+                      {studentAddress}, {cityState}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-brand-border p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wider text-brand-navy">
+                    Payment Modes via Razorpay
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    100% Secure
+                  </span>
+                </div>
+                <div className="grid grid-cols-3 gap-2.5 text-center text-xs">
+                  <div className="p-3 rounded-xl bg-brand-bgAlt border border-brand-border/80 flex flex-col items-center gap-1.5">
+                    <QrCode className="w-5 h-5 text-brand-goldText" />
+                    <span className="font-semibold text-brand-text leading-tight">
+                      UPI / GPay QR
+                    </span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-brand-bgAlt border border-brand-border/80 flex flex-col items-center gap-1.5">
+                    <CreditCard className="w-5 h-5 text-brand-navy" />
+                    <span className="font-semibold text-brand-text leading-tight">
+                      Debit / Credit Card
+                    </span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-brand-bgAlt border border-brand-border/80 flex flex-col items-center gap-1.5">
+                    <Smartphone className="w-5 h-5 text-emerald-700" />
+                    <span className="font-semibold text-brand-text leading-tight">
+                      PhonePe / Netbanking
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={handlePayWithRazorpay}
+                disabled={status !== 'idle'}
+                className="w-full btn-gold py-3.5 px-5 inline-flex items-center justify-center gap-2 text-sm font-bold disabled:opacity-60"
+              >
+                {status === 'processing' || status === 'verifying' ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>
+                      {status === 'verifying'
+                        ? 'Verifying & Generating Invoice...'
+                        : 'Opening Razorpay Checkout...'}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <Lock className="w-4 h-4" />
+                    <span>Pay ₹{finalInr.toLocaleString('en-IN')} Securely</span>
+                  </>
+                )}
+              </button>
+            </div>
+          )}
+
+          {/* STEP 3: SUCCESS RECEIPT */}
+          {step === 'success' && receiptInfo && (
+            <div className="text-center space-y-4 py-2">
+              <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+                <CheckCircle2 className="w-8 h-8" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-brand-navy">
+                  Enrollment Confirmed!
+                </h3>
+                <p className="text-sm text-brand-muted mt-1">
+                  Welcome to <strong>{course.title}</strong>.
+                </p>
+              </div>
+
+              <div className="bg-brand-bgAlt border border-brand-border rounded-xl p-4 text-left space-y-2 text-xs sm:text-sm">
+                <div className="flex justify-between">
+                  <span className="text-brand-muted">Invoice Number</span>
+                  <span className="font-bold text-brand-navy">{receiptInfo.invoiceNumber}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-brand-muted">Amount Paid</span>
+                  <span className="font-bold text-emerald-700">
+                    ₹{receiptInfo.amountInr.toLocaleString('en-IN')}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-brand-muted">Payment ID</span>
+                  <span className="font-mono text-xs text-brand-text">{receiptInfo.paymentId}</span>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-2.5 text-left bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-xs text-emerald-900">
+                <Mail className="w-4 h-4 flex-shrink-0 mt-0.5 text-emerald-700" />
+                <span>
+                  Your <strong>Visionary Women™ PDF Invoice</strong> has been emailed to{' '}
+                  <strong>{studentEmail}</strong> and shared with our team for batch onboarding.
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={onClose}
+                className="w-full btn-gold py-3 text-sm font-bold"
+              >
+                Done
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};

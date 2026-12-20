@@ -15,9 +15,11 @@ import {
   ExternalLink,
   Search,
   X,
-  ChevronsUpDown
+  ChevronsUpDown,
+  CreditCard
 } from 'lucide-react';
 import { COURSE_SECTIONS, CourseItem } from '../data/courses';
+import { CoursePaymentModal } from './CoursePaymentModal';
 
 interface CoursesSectionProps {
   onOpenContact: (mode?: string, serviceTitle?: string) => void;
@@ -137,6 +139,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
   const [expandedIds, setExpandedIds] = useState<string[]>([
     'ai-finance-professionals-level-2',
   ]);
+  const [payingCourse, setPayingCourse] = useState<CourseItem | null>(null);
 
   const allCourses: CourseWithTrack[] = COURSE_SECTIONS.flatMap((group) =>
     group.courses.map((course) => ({ ...course, trackTitle: group.title }))
@@ -505,28 +508,21 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                           <span />
                         )}
                         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
-                          {course.registrationUrl && (
-                            <a
-                              href={course.registrationUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="btn-gold inline-flex items-center justify-center space-x-2 text-xs sm:text-sm py-2.5 px-5 w-full sm:w-auto"
-                            >
-                              <span>Apply &amp; Join Batch</span>
-                              <ExternalLink className="w-4 h-4" />
-                            </a>
-                          )}
+                          <button
+                            type="button"
+                            onClick={() => setPayingCourse(course)}
+                            className="btn-gold inline-flex items-center justify-center space-x-2 text-xs sm:text-sm py-2.5 px-5 w-full sm:w-auto"
+                          >
+                            <CreditCard className="w-4 h-4" />
+                            <span>Enroll Now</span>
+                          </button>
                           <button
                             type="button"
                             onClick={() => onOpenContact('course', course.title)}
-                            className={`${
-                              course.registrationUrl
-                                ? 'inline-flex items-center justify-center space-x-2 min-h-[48px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white transition-colors w-full sm:w-auto'
-                                : 'btn-gold inline-flex items-center justify-center space-x-2 text-xs sm:text-sm py-2.5 px-5 w-full sm:w-auto'
-                            }`}
+                            className="inline-flex items-center justify-center space-x-2 min-h-[48px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white transition-colors w-full sm:w-auto"
                           >
                             <Send className="w-4 h-4" />
-                            <span>Enroll / Enquire Now</span>
+                            <span>Enquire First</span>
                           </button>
                         </div>
                       </div>
@@ -539,6 +535,12 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
         </div>
         )}
       </div>
+
+      <CoursePaymentModal
+        isOpen={Boolean(payingCourse)}
+        course={payingCourse}
+        onClose={() => setPayingCourse(null)}
+      />
     </section>
   );
 };
