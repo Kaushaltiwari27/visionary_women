@@ -27,9 +27,9 @@ interface ChatMessage {
 }
 
 const INITIAL_SUGGESTIONS = [
+  'U.S. Taxation (Form 1040)',
   'All course PDFs',
   'What services do you offer?',
-  'New Dec 2026 Batch',
   'Contact & offices',
 ];
 

@@ -374,7 +374,7 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
     answer: `Here are all **${VERIFIED_COURSE_PDFS.length} official course outline PDFs** — open or download directly:`,
     attachments: VERIFIED_COURSE_PDFS,
     actions: [{ label: 'Go to Courses Section', targetSection: 'courses' }],
-    followUps: ['New Dec 2026 Batch', 'SkillBridge 50% OFF'],
+    followUps: ['U.S. Taxation (Form 1040)', 'SkillBridge 50% OFF'],
   });
 
   // 6. All Courses Overview + Individual Courses
@@ -393,12 +393,12 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
     ],
     boostPhrases: ['what courses', 'all courses', 'courses and fees', 'training programs', 'course fees'],
     answer:
-      `We offer **${allCourses.length} practical courses** across AI Automation, Cloud Accounting (QBO/Xero/US), Power BI, Accounts Finalization & GST — with **50% OFF** for SkillBridge Members.`,
+      `We offer **${allCourses.length} practical courses** including our **LIVE Jan 2027 Batch: U.S. Taxation for Individuals (Form 1040)**, AI Automation, Cloud Accounting (QBO/Xero/US), Power BI, Accounts Finalization & GST — with **50% OFF** for SkillBridge Members.`,
     actions: [
       { label: 'Browse All Courses', targetSection: 'courses' },
       { label: 'Register Form', url: USEFUL_LINKS[0]?.url },
     ],
-    followUps: ['All course PDFs', 'New Dec 2026 Batch'],
+    followUps: ['U.S. Taxation (Form 1040)', 'All course PDFs'],
   });
 
   allCourses.forEach((c) => {
@@ -425,10 +425,52 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
       actions.push({ label: 'Batch Poster', url: c.posterUrl });
     }
 
+    const isForm1040 = c.id === 'us-taxation-individuals';
+    const extraKeywords = isForm1040
+      ? [
+          '1040', 'form', 'proconnect', 'intuit', 'jan', 'january', '2027',
+          'live', 'new', 'batch', 'latest', 'w-2', 'w2', '1099', '1098',
+          'schedule', 'razorpay', 'simulations', 'individual', 'tax', 'taxation',
+          'us', 'u.s.', 'usa', 'eligibility', 'degree', 'workpapers', 'mentor',
+        ]
+      : c.isNewBatch
+      ? ['december', 'dec', '2026', 'level', '2', 'tally', 'chrome', 'extension', 'register']
+      : [];
+
+    const extraBoosts = isForm1040
+      ? [
+          'form 1040',
+          'us taxation',
+          'u.s. taxation',
+          'intuit proconnect',
+          'new batch',
+          'new course',
+          'live batch',
+          'jan 2027 batch',
+          'january batch',
+          'naya course',
+          'naya batch',
+        ]
+      : c.isNewBatch
+      ? ['december batch', 'level 2 batch']
+      : [];
+
+    const answerText = isForm1040
+      ? `**${c.title}** (*${c.badge} · LIVE*)\n` +
+        `${c.subtitle}\n\n` +
+        `• **Schedule:** ${c.batchSchedule || c.duration}\n` +
+        `• **Mode:** ${c.mode}\n` +
+        `• **Fee:** **${c.price}** (*${c.priceNote}* · online Razorpay checkout)\n` +
+        `• **Curriculum:** ${c.highlights.join(' · ')}\n` +
+        `• **Includes:** ${c.certification}`
+      : `**${c.title}**\n` +
+        `• **Fee:** **${c.price}**${c.priceNote ? ` (*${c.priceNote}*)` : ''}\n` +
+        `• **Schedule / Mode:** ${c.duration} · ${c.mode}`;
+
     entries.push({
       id: `course-${c.id}`,
       title: c.title,
-      sourceLabel: c.trackTitle,
+      sourceLabel: c.isLive ? `${c.trackTitle} · LIVE` : c.trackTitle,
       keywords: [
         ...normalize(c.title).split(' '),
         ...normalize(c.subtitle).split(' '),
@@ -436,19 +478,15 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
         ...normalize(c.price).split(' '),
         'course', 'fee', 'price', 'syllabus', 'outline', 'duration', 'certificate',
         ...(c.pdfUrl ? ['pdf', 'brochure', 'download'] : []),
-        ...(c.isNewBatch ? ['new', 'batch', 'january', 'jan', '2027', 'december', 'dec', '2026', 'upcoming', 'latest', '1040', 'proconnect', 'poster', 'register'] : []),
+        ...extraKeywords,
       ],
-      boostPhrases: [
-        c.title.toLowerCase(),
-        ...(c.isNewBatch ? ['new batch', 'january batch', 'upcoming batch', 'us taxation'] : []),
-      ],
-      answer:
-        `**${c.title}**\n` +
-        `• **Fee:** **${c.price}**${c.priceNote ? ` (*${c.priceNote}*)` : ''}\n` +
-        `• **Schedule / Mode:** ${c.duration} · ${c.mode}`,
+      boostPhrases: [c.title.toLowerCase(), ...extraBoosts],
+      answer: answerText,
       attachments: attachments.length > 0 ? attachments : undefined,
       actions,
-      followUps: ['All course PDFs', 'SkillBridge 50% OFF'],
+      followUps: isForm1040
+        ? ['SkillBridge 50% OFF', 'All course PDFs']
+        : ['U.S. Taxation (Form 1040)', 'All course PDFs'],
     });
   });
 
@@ -707,7 +745,7 @@ export async function getChatbotReply(rawQuery: string): Promise<ChatResponse> {
   if (GREETINGS.has(normalizedRaw)) {
     return {
       text: `Hello! Ask me anything in **any language**—I'll bring you the exact answer, course PDF, or direct section link.`,
-      followUps: ['All course PDFs', 'What services do you offer?', 'New Dec 2026 Batch'],
+      followUps: ['U.S. Taxation (Form 1040)', 'All course PDFs', 'What services do you offer?'],
     };
   }
 
