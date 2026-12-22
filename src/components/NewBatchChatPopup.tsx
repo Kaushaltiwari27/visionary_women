@@ -11,8 +11,8 @@ import {
 import { COURSE_SECTIONS, CourseItem } from '../data/courses';
 import { CoursePaymentModal } from './CoursePaymentModal';
 
-// Active until 4 Jan 2027, 8:00 PM (IST)
-const BATCH_END_MS = new Date('2027-01-04T20:00:00+05:30').getTime();
+// Active only until 4 Jan 2027, 7:00 PM (IST) — disappears completely from the site after that
+const BATCH_END_MS = new Date('2027-01-04T19:00:00+05:30').getTime();
 
 const US_TAX_COURSE: CourseItem | null =
   COURSE_SECTIONS.flatMap((g) => g.courses).find(
@@ -153,7 +153,7 @@ export const NewBatchChatPopup: React.FC = () => {
                   <Clock className="w-3 h-3 text-brand-gold" />
                   <span>Batch Starts In</span>
                 </span>
-                <span className="text-brand-gold">Jan 4 · 8:00 PM IST</span>
+                <span className="text-brand-gold">Jan 4 · 7:00 PM IST</span>
               </div>
 
               <div className="grid grid-cols-4 gap-2 text-center">
