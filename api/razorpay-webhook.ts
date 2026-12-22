@@ -70,6 +70,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       studentEmail,
       studentPhone: (notes.studentPhone || String(payment.contact || '')).trim(),
       studentAddress: (notes.studentAddress || '').trim(),
+      pinCode: (notes.pinCode || '').trim(),
       cityState: (notes.cityState || '').trim(),
       qualification: (notes.qualification || '').trim(),
       organization: (notes.organization || '').trim(),

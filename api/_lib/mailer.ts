@@ -113,7 +113,7 @@ export async function sendPaymentInvoiceEmails(
           </tr>
           <tr>
             <td style="padding: 9px 12px; font-size: 13px; color: #64748b; border-bottom: 1px solid #e2e8f0;">Address &amp; City</td>
-            <td style="padding: 9px 12px; font-size: 13px; border-bottom: 1px solid #e2e8f0;">${escapeHtml([invoice.studentAddress, invoice.cityState].filter(Boolean).join(', ') || '-')}</td>
+            <td style="padding: 9px 12px; font-size: 13px; border-bottom: 1px solid #e2e8f0;">${escapeHtml([invoice.studentAddress, invoice.cityState, invoice.pinCode ? `PIN ${invoice.pinCode}` : ''].filter(Boolean).join(', ') || '-')}</td>
           </tr>
           <tr>
             <td style="padding: 9px 12px; font-size: 13px; color: #64748b; border-bottom: 1px solid #e2e8f0;">Qualification / Organization</td>

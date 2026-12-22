@@ -139,6 +139,10 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
   const [studentEmail, setStudentEmail] = useState('');
   const [studentPhone, setStudentPhone] = useState('');
   const [studentAddress, setStudentAddress] = useState('');
+  const [pinCode, setPinCode] = useState('');
+  const [pinLookupStatus, setPinLookupStatus] = useState<
+    'idle' | 'loading' | 'found' | 'not_found'
+  >('idle');
   const [cityState, setCityState] = useState('');
   const [qualification, setQualification] = useState('');
   const [organization, setOrganization] = useState('');
@@ -170,6 +174,47 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
       setReceiptInfo(null);
     }
   }, [isOpen, basePlans]);
+
+  useEffect(() => {
+    const cleanedPin = pinCode.trim();
+    if (!/^\d{6}$/.test(cleanedPin)) {
+      setPinLookupStatus('idle');
+      return;
+    }
+
+    const controller = new AbortController();
+    setPinLookupStatus('loading');
+
+    fetch(`https://api.postalpincode.in/pincode/${cleanedPin}`, {
+      signal: controller.signal,
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        const entry = Array.isArray(data) ? data[0] : null;
+        const postOffice =
+          entry?.Status === 'Success' && Array.isArray(entry.PostOffice)
+            ? entry.PostOffice[0]
+            : null;
+        if (postOffice) {
+          const city = postOffice.District || postOffice.Block || postOffice.Name || '';
+          const state = postOffice.State || '';
+          const formatted = [city, state].filter(Boolean).join(', ');
+          if (formatted) {
+            setCityState(formatted);
+            setPinLookupStatus('found');
+            return;
+          }
+        }
+        setPinLookupStatus('not_found');
+      })
+      .catch((err) => {
+        if (err?.name !== 'AbortError') {
+          setPinLookupStatus('not_found');
+        }
+      });
+
+    return () => controller.abort();
+  }, [pinCode]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -246,10 +291,11 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
       !studentEmail.trim() ||
       !studentPhone.trim() ||
       !studentAddress.trim() ||
+      !/^\d{6}$/.test(pinCode.trim()) ||
       !cityState.trim() ||
       !qualification.trim()
     ) {
-      setErrorMsg('Please complete all required (*) fields to continue.');
+      setErrorMsg('Please complete all required (*) fields including a valid 6-digit PIN code.');
       return;
     }
 
@@ -288,6 +334,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
           studentEmail: studentEmail.trim(),
           studentPhone: studentPhone.trim(),
           studentAddress: studentAddress.trim(),
+          pinCode: pinCode.trim(),
           cityState: cityState.trim(),
           qualification: qualification.trim(),
           organization: organization.trim(),
@@ -332,6 +379,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                 studentEmail: studentEmail.trim(),
                 studentPhone: studentPhone.trim(),
                 studentAddress: studentAddress.trim(),
+                pinCode: pinCode.trim(),
                 cityState: cityState.trim(),
                 qualification: qualification.trim(),
                 organization: organization.trim(),
@@ -826,6 +874,44 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
+                    <label htmlFor="pay-student-pincode" className={labelBase}>
+                      PIN Code *
+                    </label>
+                    <div className="relative">
+                      <MapPin className="w-4 h-4 text-brand-muted absolute left-3 top-3" />
+                      <input
+                        id="pay-student-pincode"
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={6}
+                        pattern="\d{6}"
+                        required
+                        value={pinCode}
+                        onChange={(e) =>
+                          setPinCode(e.target.value.replace(/\D/g, '').slice(0, 6))
+                        }
+                        placeholder="395007"
+                        className={`${inputBase} pr-9`}
+                      />
+                      {pinLookupStatus === 'loading' && (
+                        <Loader2 className="w-4 h-4 text-brand-navy animate-spin absolute right-3 top-3" />
+                      )}
+                      {pinLookupStatus === 'found' && (
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 absolute right-3 top-3" />
+                      )}
+                    </div>
+                    {pinLookupStatus === 'found' && (
+                      <p className="text-[11px] text-emerald-700 font-medium mt-1">
+                        City &amp; State auto-fetched
+                      </p>
+                    )}
+                    {pinLookupStatus === 'not_found' && (
+                      <p className="text-[11px] text-amber-700 font-medium mt-1">
+                        PIN not found — please enter City &amp; State manually
+                      </p>
+                    )}
+                  </div>
+                  <div>
                     <label htmlFor="pay-student-city" className={labelBase}>
                       City &amp; State *
                     </label>
@@ -842,6 +928,9 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                       />
                     </div>
                   </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label htmlFor="pay-student-qual" className={labelBase}>
                       Qualification / Profession *
@@ -859,22 +948,21 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                       />
                     </div>
                   </div>
-                </div>
-
-                <div>
-                  <label htmlFor="pay-student-org" className={labelBase}>
-                    Firm / Company / College (Optional)
-                  </label>
-                  <div className="relative">
-                    <Building2 className="w-4 h-4 text-brand-muted absolute left-3 top-3" />
-                    <input
-                      id="pay-student-org"
-                      type="text"
-                      value={organization}
-                      onChange={(e) => setOrganization(e.target.value)}
-                      placeholder="ABC & Associates"
-                      className={inputBase}
-                    />
+                  <div>
+                    <label htmlFor="pay-student-org" className={labelBase}>
+                      Firm / Company / College (Optional)
+                    </label>
+                    <div className="relative">
+                      <Building2 className="w-4 h-4 text-brand-muted absolute left-3 top-3" />
+                      <input
+                        id="pay-student-org"
+                        type="text"
+                        value={organization}
+                        onChange={(e) => setOrganization(e.target.value)}
+                        placeholder="ABC & Associates"
+                        className={inputBase}
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -929,6 +1017,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                     <span className="text-brand-muted block">Address</span>
                     <span className="font-semibold text-brand-text">
                       {studentAddress}, {cityState}
+                      {pinCode ? ` - ${pinCode}` : ''}
                     </span>
                   </div>
                 </div>

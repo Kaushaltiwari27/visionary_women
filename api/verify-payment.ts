@@ -15,6 +15,7 @@ interface VerifyPaymentBody {
   studentEmail?: string;
   studentPhone?: string;
   studentAddress?: string;
+  pinCode?: string;
   cityState?: string;
   qualification?: string;
   organization?: string;
@@ -67,6 +68,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       notes.studentAddress ||
       ''
     ).trim();
+    const pinCode = (body.pinCode || notes.pinCode || '').trim();
     const cityState = (body.cityState || notes.cityState || '').trim();
     const qualification = (body.qualification || notes.qualification || '').trim();
     const organization = (body.organization || notes.organization || '').trim();
@@ -92,6 +94,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       studentEmail,
       studentPhone,
       studentAddress,
+      pinCode,
       cityState,
       qualification,
       organization,
@@ -115,7 +118,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             phone: studentPhone,
             qualification: [qualification, organization].filter(Boolean).join(' | ') || 'Course Enrollment',
             community: `${courseTitle}${tierLabel ? ` (${tierLabel})` : ''}`,
-            message: `PAID INR ${amountInr} | Invoice: ${invoiceNumber} | Payment ID: ${paymentId} | Address: ${[studentAddress, cityState].filter(Boolean).join(', ')}`,
+            message: `PAID INR ${amountInr} | Invoice: ${invoiceNumber} | Payment ID: ${paymentId} | Address: ${[studentAddress, cityState, pinCode ? `PIN ${pinCode}` : ''].filter(Boolean).join(', ')}`,
           }),
         });
       } catch (sheetErr) {

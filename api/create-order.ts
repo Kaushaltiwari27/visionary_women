@@ -17,6 +17,7 @@ interface CreateOrderBody {
   studentEmail?: string;
   studentPhone?: string;
   studentAddress?: string;
+  pinCode?: string;
   cityState?: string;
   qualification?: string;
   organization?: string;
@@ -33,6 +34,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const studentEmail = (body.studentEmail || '').trim();
     const studentPhone = (body.studentPhone || '').trim();
     const studentAddress = (body.studentAddress || '').trim();
+    const pinCode = (body.pinCode || '').trim();
     const cityState = (body.cityState || '').trim();
     const courseTitle = (body.courseTitle || '').trim();
     const courseId = (body.courseId || 'course').trim();
@@ -95,6 +97,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         studentEmail: cleanNote(studentEmail, 150),
         studentPhone: cleanNote(studentPhone, 40),
         studentAddress: cleanNote(studentAddress, 200),
+        pinCode: cleanNote(pinCode, 20),
         cityState: cleanNote(cityState, 120),
         qualification: cleanNote(qualification, 120),
         organization: cleanNote(organization, 120),
