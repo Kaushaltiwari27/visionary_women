@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import {
-  Sparkles,
   CreditCard,
   Calendar,
   ArrowUpRight,
@@ -212,21 +211,19 @@ export const NewBatchChatPopup: React.FC = () => {
         <button
           type="button"
           onClick={() => setIsExpanded(true)}
-          className="group inline-flex items-center gap-2.5 pl-2.5 pr-4 py-2 rounded-full bg-gradient-to-r from-[#0f1f3d] to-brand-navy text-white border border-brand-gold/60 shadow-[0_12px_30px_-6px_rgba(15,31,61,0.5)] hover:scale-[1.03] transition-transform"
+          className="group inline-flex items-center gap-2.5 pl-3 pr-4 py-2 rounded-full bg-gradient-to-r from-[#0f1f3d] to-brand-navy text-white border border-brand-gold/60 shadow-[0_12px_30px_-6px_rgba(15,31,61,0.5)] hover:scale-[1.03] transition-transform"
           aria-label="Open New Batch Countdown & Registration"
         >
-          <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-brand-gold to-amber-400 text-brand-navy shadow-sm">
-            <Sparkles className="w-4 h-4" />
-            <span className="animate-ping absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-red-500 opacity-85" />
-            <span className="relative -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-red-500 border-2 border-[#0f1f3d] hidden" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-600 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-sm flex-shrink-0">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-85" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
+            </span>
+            <span>LIVE</span>
           </span>
           <div className="text-left leading-tight">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-white group-hover:text-brand-gold transition-colors">
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-red-600 text-[9px] font-extrabold uppercase tracking-wider text-white">
-                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                LIVE
-              </span>
-              <span>U.S. Taxation · Jan Batch</span>
+            <div className="text-xs font-bold text-white group-hover:text-brand-gold transition-colors">
+              U.S. Taxation · Jan Batch
             </div>
             <div className="text-[10px] text-brand-gold font-semibold tabular-nums">
               Starts in {timeLeft.days}d {pad2(timeLeft.hours)}h {pad2(timeLeft.minutes)}m
