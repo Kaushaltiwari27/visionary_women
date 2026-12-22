@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Clock,
   Monitor,
@@ -148,6 +148,21 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
     'ai-finance-professionals-level-2',
   ]);
   const [payingCourse, setPayingCourse] = useState<CourseItem | null>(null);
+
+  // Open enrollment modal directly when visited with ?enroll=<course-id> or #enroll-<course-id>
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const hashMatch = window.location.hash.match(/^#enroll-(.+)$/);
+    const targetId = (params.get('enroll') || params.get('course') || hashMatch?.[1] || '').trim();
+    if (!targetId) return;
+
+    const matched = COURSE_SECTIONS.flatMap((g) => g.courses).find((c) => c.id === targetId);
+    if (!matched) return;
+
+    setExpandedIds((prev) => (prev.includes(matched.id) ? prev : [...prev, matched.id]));
+    setPayingCourse(matched);
+    document.getElementById('courses')?.scrollIntoView({ behavior: 'auto' });
+  }, []);
 
   const rawCourses: CourseWithTrack[] = COURSE_SECTIONS.flatMap((group) =>
     group.courses.map((course) => ({ ...course, trackTitle: group.title }))
@@ -573,7 +588,26 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
       <CoursePaymentModal
         isOpen={Boolean(payingCourse)}
         course={payingCourse}
-        onClose={() => setPayingCourse(null)}
+        onClose={() => {
+          setPayingCourse(null);
+          const url = new URL(window.location.href);
+          let changed = false;
+          if (url.searchParams.has('enroll')) {
+            url.searchParams.delete('enroll');
+            changed = true;
+          }
+          if (url.searchParams.has('course')) {
+            url.searchParams.delete('course');
+            changed = true;
+          }
+          if (url.hash.startsWith('#enroll-')) {
+            url.hash = '#courses';
+            changed = true;
+          }
+          if (changed) {
+            window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+          }
+        }}
       />
     </section>
   );

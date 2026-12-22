@@ -419,12 +419,12 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
   };
 
   const inputBase =
-    'w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-brand-border bg-white text-sm text-brand-text placeholder:text-brand-muted/55 focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy transition-all';
+    'w-full pl-9 pr-3.5 py-2 rounded-xl border border-brand-border bg-white text-sm text-brand-text placeholder:text-brand-muted/55 focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy transition-all';
   const labelBase = 'block text-xs font-semibold text-brand-text mb-1';
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5 bg-brand-navy/70 backdrop-blur-md animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-brand-navy/70 backdrop-blur-md animate-fadeIn"
       role="dialog"
       aria-modal="true"
       aria-labelledby="course-payment-modal-title"
@@ -433,7 +433,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
       }}
     >
       <div
-        className="relative w-full max-w-xl lg:max-w-4xl max-h-[92vh] rounded-2xl bg-white text-brand-text border border-brand-border shadow-card-elevated flex flex-col lg:flex-row overflow-hidden"
+        className="relative w-full max-w-xl lg:max-w-5xl max-h-[94vh] rounded-2xl bg-white text-brand-text border border-brand-border shadow-card-elevated flex flex-col lg:flex-row overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -475,7 +475,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
         </div>
 
         {/* DESKTOP LEFT SIDEBAR (lg+) */}
-        <aside className="hidden lg:flex lg:w-[37%] lg:flex-shrink-0 bg-navy-gradient text-white p-6 flex-col justify-between relative overflow-hidden">
+        <aside className="hidden lg:flex lg:w-[35%] lg:flex-shrink-0 bg-navy-gradient text-white p-6 flex-col justify-between relative overflow-hidden">
           <div className="absolute -bottom-16 -right-16 w-48 h-48 rounded-full bg-brand-gold/10 pointer-events-none" />
 
           <div className="space-y-5 relative z-10">
@@ -570,9 +570,9 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
         </aside>
 
         {/* RIGHT PANEL: Independently Scrollable Workspace */}
-        <div className="flex-1 overflow-y-auto p-5 sm:p-6 lg:p-7 bg-white">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5 lg:p-6 bg-white">
           {/* Progress Stepper */}
-          <div className="flex items-center gap-2 lg:pr-8 mb-5 pb-3.5 border-b border-brand-border">
+          <div className="flex items-center gap-2 lg:pr-8 mb-4 pb-3 border-b border-brand-border">
             {[
               { key: 'details', num: 1, label: 'Student Details' },
               { key: 'payment', num: 2, label: 'Payment' },
@@ -620,7 +620,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
 
           {/* STEP 1: STUDENT DETAILS */}
           {step === 'details' && (
-            <form onSubmit={handleContinueToPayment} className="space-y-4">
+            <form onSubmit={handleContinueToPayment} className="space-y-3.5">
               {/* Plan Selector (if multi-level) */}
               {basePlans.length > 1 && (
                 <div>
@@ -678,7 +678,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
 
               {/* Member Offers: Standard / SkillBridge (50% OFF) / Wing Member (25% OFF) */}
               {supportsMemberOffers && (
-                <div className="rounded-xl border border-brand-gold/50 bg-brand-bgAlt p-3.5 space-y-2.5">
+                <div className="rounded-xl border border-brand-gold/50 bg-brand-bgAlt p-3 space-y-2">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-brand-navy">
                     Member Discount Offer (Optional)
                   </div>
@@ -715,24 +715,24 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                             setCodeError('');
                             setErrorMsg('');
                           }}
-                          className={`p-2.5 rounded-xl border text-left transition-all ${
+                          className={`flex flex-col justify-between p-2.5 sm:p-3 rounded-xl border text-left transition-all ${
                             active
                               ? 'border-brand-navy bg-white ring-2 ring-brand-navy/15 shadow-sm'
                               : 'border-brand-border bg-white/70 hover:border-brand-navy/40'
                           }`}
                         >
-                          <div className="flex items-center justify-between gap-1">
-                            <span className="text-xs font-bold text-brand-navy">
+                          <div className="flex items-center justify-between gap-1.5 w-full">
+                            <span className="text-xs font-bold text-brand-navy whitespace-nowrap">
                               {opt.title}
                             </span>
                             {opt.badge && (
-                              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-extrabold">
-                                <BadgePercent className="w-2.5 h-2.5" />
+                              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-extrabold whitespace-nowrap flex-shrink-0">
+                                <BadgePercent className="w-2.5 h-2.5 flex-shrink-0" />
                                 {opt.badge}
                               </span>
                             )}
                           </div>
-                          <div className="text-xs font-extrabold text-brand-text mt-1">
+                          <div className="text-sm font-extrabold text-brand-text mt-1.5">
                             {opt.sub}
                           </div>
                         </button>
@@ -798,13 +798,13 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
               )}
 
               {/* Student Details Form with Clear Top Labels */}
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 <div>
                   <label htmlFor="pay-student-name" className={labelBase}>
                     Full Name (for Certificate &amp; Invoice) *
                   </label>
                   <div className="relative">
-                    <User className="w-4 h-4 text-brand-muted absolute left-3 top-3" />
+                    <User className="w-4 h-4 text-brand-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       id="pay-student-name"
                       type="text"
@@ -817,13 +817,13 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
                     <label htmlFor="pay-student-email" className={labelBase}>
                       Email Address (for Invoice) *
                     </label>
                     <div className="relative">
-                      <Mail className="w-4 h-4 text-brand-muted absolute left-3 top-3" />
+                      <Mail className="w-4 h-4 text-brand-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         id="pay-student-email"
                         type="email"
@@ -840,7 +840,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                       WhatsApp / Phone Number *
                     </label>
                     <div className="relative">
-                      <Phone className="w-4 h-4 text-brand-muted absolute left-3 top-3" />
+                      <Phone className="w-4 h-4 text-brand-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         id="pay-student-phone"
                         type="tel"
@@ -859,7 +859,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                     Full Address *
                   </label>
                   <div className="relative">
-                    <MapPin className="w-4 h-4 text-brand-muted absolute left-3 top-3" />
+                    <MapPin className="w-4 h-4 text-brand-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       id="pay-student-address"
                       type="text"
@@ -872,13 +872,13 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
                     <label htmlFor="pay-student-pincode" className={labelBase}>
                       PIN Code *
                     </label>
                     <div className="relative">
-                      <MapPin className="w-4 h-4 text-brand-muted absolute left-3 top-3" />
+                      <MapPin className="w-4 h-4 text-brand-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         id="pay-student-pincode"
                         type="text"
@@ -894,10 +894,10 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                         className={`${inputBase} pr-9`}
                       />
                       {pinLookupStatus === 'loading' && (
-                        <Loader2 className="w-4 h-4 text-brand-navy animate-spin absolute right-3 top-3" />
+                        <Loader2 className="w-4 h-4 text-brand-navy animate-spin absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       )}
                       {pinLookupStatus === 'found' && (
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 absolute right-3 top-3" />
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       )}
                     </div>
                     {pinLookupStatus === 'found' && (
@@ -916,7 +916,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                       City &amp; State *
                     </label>
                     <div className="relative">
-                      <MapPin className="w-4 h-4 text-brand-muted absolute left-3 top-3" />
+                      <MapPin className="w-4 h-4 text-brand-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         id="pay-student-city"
                         type="text"
@@ -930,13 +930,13 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
                     <label htmlFor="pay-student-qual" className={labelBase}>
                       Qualification / Profession *
                     </label>
                     <div className="relative">
-                      <GraduationCap className="w-4 h-4 text-brand-muted absolute left-3 top-3" />
+                      <GraduationCap className="w-4 h-4 text-brand-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         id="pay-student-qual"
                         type="text"
@@ -953,7 +953,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                       Firm / Company / College (Optional)
                     </label>
                     <div className="relative">
-                      <Building2 className="w-4 h-4 text-brand-muted absolute left-3 top-3" />
+                      <Building2 className="w-4 h-4 text-brand-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         id="pay-student-org"
                         type="text"
@@ -969,7 +969,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
 
               <button
                 type="submit"
-                className="w-full btn-gold py-3.5 px-5 inline-flex items-center justify-center gap-2 text-sm font-bold shadow-sm"
+                className="w-full btn-gold py-3 px-5 inline-flex items-center justify-center gap-2 text-sm font-bold shadow-sm"
               >
                 <span>Continue to Payment (₹{finalInr.toLocaleString('en-IN')})</span>
                 <ArrowRight className="w-4 h-4" />
