@@ -436,11 +436,11 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
         ...normalize(c.price).split(' '),
         'course', 'fee', 'price', 'syllabus', 'outline', 'duration', 'certificate',
         ...(c.pdfUrl ? ['pdf', 'brochure', 'download'] : []),
-        ...(c.isNewBatch ? ['new', 'batch', 'december', 'dec', '2026', 'upcoming', 'latest', 'level', '2', 'tally', 'chrome', 'extension', 'qr', 'poster', 'register'] : []),
+        ...(c.isNewBatch ? ['new', 'batch', 'january', 'jan', '2027', 'december', 'dec', '2026', 'upcoming', 'latest', '1040', 'proconnect', 'poster', 'register'] : []),
       ],
       boostPhrases: [
         c.title.toLowerCase(),
-        ...(c.isNewBatch ? ['new batch', 'december batch', 'level 2 batch', 'upcoming batch', 'batch qr'] : []),
+        ...(c.isNewBatch ? ['new batch', 'january batch', 'upcoming batch', 'us taxation'] : []),
       ],
       answer:
         `**${c.title}**\n` +

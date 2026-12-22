@@ -104,6 +104,13 @@ const getCourseIcon = (courseId: string) => {
         </div>
       );
 
+    case 'us-taxation-individuals':
+      return (
+        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-brand-navy to-[#1d3a6e] border border-brand-gold/60 text-brand-gold flex items-center justify-center flex-shrink-0 shadow-sm">
+          <span className="text-[11px] font-extrabold tracking-tight">1040</span>
+        </div>
+      );
+
     case 'us-accounting':
       return (
         <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-sky-50 border border-sky-200 text-brand-navy flex items-center justify-center flex-shrink-0">
@@ -137,13 +144,20 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
   const [activeTrack, setActiveTrack] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [expandedIds, setExpandedIds] = useState<string[]>([
+    'us-taxation-individuals',
     'ai-finance-professionals-level-2',
   ]);
   const [payingCourse, setPayingCourse] = useState<CourseItem | null>(null);
 
-  const allCourses: CourseWithTrack[] = COURSE_SECTIONS.flatMap((group) =>
+  const rawCourses: CourseWithTrack[] = COURSE_SECTIONS.flatMap((group) =>
     group.courses.map((course) => ({ ...course, trackTitle: group.title }))
   );
+
+  // Surface live batches first in the "All Courses" view
+  const allCourses: CourseWithTrack[] = [
+    ...rawCourses.filter((c) => c.isLive),
+    ...rawCourses.filter((c) => !c.isLive),
+  ];
 
   const trackFilteredCourses =
     activeTrack === 'all'
@@ -356,6 +370,18 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                     {getCourseIcon(course.id)}
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
+                        {course.isLive && (
+                          <span
+                            className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold uppercase tracking-wider shadow-sm flex-shrink-0"
+                            aria-label="Live Batch"
+                          >
+                            <span className="relative flex h-2 w-2">
+                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-85" />
+                              <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
+                            </span>
+                            <span>LIVE</span>
+                          </span>
+                        )}
                         <h3
                           className={`text-sm sm:text-base font-semibold leading-snug transition-colors duration-200 ${
                             isOpen ? 'text-brand-goldText' : 'text-brand-navy group-hover:text-brand-goldText'

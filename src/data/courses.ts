@@ -12,6 +12,7 @@ export interface CourseItem {
   pdfFileName?: string;
   badge?: string;
   isNewBatch?: boolean;
+  isLive?: boolean;
   registrationUrl?: string;
   posterUrl?: string;
   batchSchedule?: string;
@@ -124,6 +125,29 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
     description:
       '100% practical, screen-sharing training on leading international cloud accounting platforms, opening doors to remote accounting roles in the US, UK, Europe, and Canada.',
     courses: [
+      {
+        id: 'us-taxation-individuals',
+        title: 'U.S. Taxation for Individuals (Form 1040)',
+        subtitle:
+          'Learn to prepare US individual tax returns (Form 1040) hands-on on Intuit ProConnect – the software US firms use. No CA/accounting degree needed.',
+        duration: '20 Hours · 4 – 15 Jan 2027 (Mon – Fri, 8:00 – 10:00 PM IST)',
+        mode: 'Online Live Batch · 100% Practical on Intuit ProConnect',
+        price: '₹12,000',
+        priceNote: '50% OFF SkillBridge · 25% OFF Wing Members',
+        badge: 'New Batch · Jan 2027',
+        isNewBatch: true,
+        isLive: true,
+        posterUrl: '/assets/us-taxation-individuals-poster.jpg',
+        batchSchedule: '4 – 15 Jan 2027 (Mon – Fri) · 8:00 – 10:00 PM IST · 20 Hours',
+        highlights: [
+          'End-to-end Form 1040 preparation & Intuit ProConnect client setup & navigation',
+          'Source documents (W-2, 1099 series, 1098) & income reporting (Schedule C, D, E, F)',
+          'Adjustments to income, standard/itemised deductions, tax credits & estimated taxes',
+          '5–6 real-life tax simulations with workpapers & mentor review feedback',
+          'Self-review, diagnostics, error correction & return finalization workflow',
+        ],
+        certification: 'Certificate of Participation + lifetime community support + career guidance',
+      },
       {
         id: 'quickbooks-online',
         title: 'QuickBooks Online (QBO) Training',
