@@ -370,7 +370,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                     {getCourseIcon(course.id)}
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        {course.isLive && (
+                        {course.isLive ? (
                           <span
                             className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold uppercase tracking-wider shadow-sm flex-shrink-0"
                             aria-label="Live Batch"
@@ -380,6 +380,14 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                               <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
                             </span>
                             <span>LIVE</span>
+                          </span>
+                        ) : (
+                          <span
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-[10px] font-bold uppercase tracking-wider flex-shrink-0"
+                            aria-label="Pre-Recorded Course"
+                          >
+                            <Video className="w-2.5 h-2.5 text-brand-navy/70" />
+                            <span>Pre-Recorded</span>
                           </span>
                         )}
                         <h3
