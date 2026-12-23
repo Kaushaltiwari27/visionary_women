@@ -13,6 +13,8 @@ export interface InvoiceData {
   studentAddress?: string;
   pinCode?: string;
   cityState?: string;
+  country?: string;
+  gstin?: string;
   qualification?: string;
   organization?: string;
   courseTitle: string;
@@ -196,14 +198,22 @@ export async function generateVisionaryInvoicePdf(data: InvoiceData): Promise<Bu
   const rightColX = margin + leftColW + colGap;
 
   // Compute wrapped lines for address & profile
-  const cityPin = [data.cityState, data.pinCode ? `PIN ${data.pinCode}` : '']
+  const cityPin = [data.cityState, data.pinCode ? `PIN/ZIP ${data.pinCode}` : '']
     .filter(Boolean)
     .join(' - ');
-  const fullAddress = [data.studentAddress, cityPin].filter(Boolean).join(', ');
+  const fullAddress = [data.studentAddress, cityPin, data.country]
+    .filter(Boolean)
+    .join(', ');
   const addressLines = fullAddress
     ? wrapText(fullAddress, leftColW - 24, fontRegular, 8.8)
     : [];
-  const profileLine = [data.qualification, data.organization].filter(Boolean).join(' | ');
+  const profileLine = [
+    data.qualification,
+    data.organization,
+    data.gstin ? `GSTIN: ${data.gstin}` : '',
+  ]
+    .filter(Boolean)
+    .join(' | ');
   const profileLines = profileLine
     ? wrapText(profileLine, leftColW - 24, fontRegular, 8.8)
     : [];

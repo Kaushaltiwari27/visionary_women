@@ -21,6 +21,7 @@ function localVercelApiPlugin(): Plugin {
           '/api/verify-payment': '/api/verify-payment.ts',
           '/api/razorpay-webhook': '/api/razorpay-webhook.ts',
           '/api/verify-skillbridge': '/api/verify-skillbridge.ts',
+          '/api/gst-lookup': '/api/gst-lookup.ts',
         };
 
         const modulePath = routeMap[urlPath];

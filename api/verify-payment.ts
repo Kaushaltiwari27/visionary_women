@@ -17,6 +17,8 @@ interface VerifyPaymentBody {
   studentAddress?: string;
   pinCode?: string;
   cityState?: string;
+  country?: string;
+  gstin?: string;
   qualification?: string;
   organization?: string;
   courseTitle?: string;
@@ -70,6 +72,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     ).trim();
     const pinCode = (body.pinCode || notes.pinCode || '').trim();
     const cityState = (body.cityState || notes.cityState || '').trim();
+    const country = (body.country || notes.country || '').trim();
+    const gstin = (body.gstin || notes.gstin || '').trim().toUpperCase();
     const qualification = (body.qualification || notes.qualification || '').trim();
     const organization = (body.organization || notes.organization || '').trim();
     const courseTitle = (
@@ -96,6 +100,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       studentAddress,
       pinCode,
       cityState,
+      country,
+      gstin,
       qualification,
       organization,
       courseTitle,

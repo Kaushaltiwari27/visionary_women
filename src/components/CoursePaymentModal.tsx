@@ -23,8 +23,78 @@ import {
   BadgePercent,
   Lock,
   KeyRound,
+  Globe,
+  Receipt,
 } from 'lucide-react';
 import { CourseItem } from '../data/courses';
+
+const WHATSAPP_COUNTRY_CODES = [
+  { code: '+91', label: 'IN +91' },
+  { code: '+1', label: 'US/CA +1' },
+  { code: '+44', label: 'UK +44' },
+  { code: '+971', label: 'UAE +971' },
+  { code: '+65', label: 'SG +65' },
+  { code: '+61', label: 'AU +61' },
+  { code: '+49', label: 'DE +49' },
+  { code: '+33', label: 'FR +33' },
+  { code: '+31', label: 'NL +31' },
+  { code: '+41', label: 'CH +41' },
+  { code: '+966', label: 'SA +966' },
+  { code: '+974', label: 'QA +974' },
+  { code: '+965', label: 'KW +965' },
+  { code: '+968', label: 'OM +968' },
+  { code: '+973', label: 'BH +973' },
+  { code: '+60', label: 'MY +60' },
+  { code: '+81', label: 'JP +81' },
+  { code: '+64', label: 'NZ +64' },
+  { code: '+353', label: 'IE +353' },
+  { code: '+27', label: 'ZA +27' },
+  { code: '+852', label: 'HK +852' },
+  { code: '+39', label: 'IT +39' },
+  { code: '+34', label: 'ES +34' },
+  { code: '+46', label: 'SE +46' },
+  { code: '+47', label: 'NO +47' },
+  { code: '+45', label: 'DK +45' },
+  { code: '+358', label: 'FI +358' },
+  { code: '+32', label: 'BE +32' },
+  { code: '+43', label: 'AT +43' },
+  { code: '+48', label: 'PL +48' },
+  { code: '+351', label: 'PT +351' },
+  { code: '+972', label: 'IL +972' },
+  { code: '+82', label: 'KR +82' },
+  { code: '+66', label: 'TH +66' },
+  { code: '+62', label: 'ID +62' },
+  { code: '+63', label: 'PH +63' },
+  { code: '+84', label: 'VN +84' },
+  { code: '+880', label: 'BD +880' },
+  { code: '+94', label: 'LK +94' },
+  { code: '+977', label: 'NP +977' },
+  { code: '+254', label: 'KE +254' },
+  { code: '+234', label: 'NG +234' },
+  { code: '+55', label: 'BR +55' },
+  { code: '+52', label: 'MX +52' },
+];
+
+const COUNTRIES = [
+  'India',
+  'United States',
+  'United Kingdom',
+  'United Arab Emirates',
+  'Singapore',
+  'Australia',
+  'Canada',
+  'Germany',
+  'France',
+  'Netherlands',
+  'Switzerland',
+  'Saudi Arabia',
+  'Qatar',
+  'Malaysia',
+  'New Zealand',
+  'Ireland',
+  'Japan',
+  'Other',
+];
 
 interface RazorpaySuccessResponse {
   razorpay_order_id: string;
@@ -137,7 +207,14 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
   // Student Details
   const [studentName, setStudentName] = useState('');
   const [studentEmail, setStudentEmail] = useState('');
+  const [whatsappCode, setWhatsappCode] = useState('+91');
   const [studentPhone, setStudentPhone] = useState('');
+  const [country, setCountry] = useState('India');
+  const [gstin, setGstin] = useState('');
+  const [gstStatus, setGstStatus] = useState<
+    'idle' | 'loading' | 'fetched' | 'partial' | 'invalid'
+  >('idle');
+  const [gstMessage, setGstMessage] = useState('');
   const [studentAddress, setStudentAddress] = useState('');
   const [pinCode, setPinCode] = useState('');
   const [pinLookupStatus, setPinLookupStatus] = useState<
@@ -176,6 +253,10 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
   }, [isOpen, basePlans]);
 
   useEffect(() => {
+    if (country !== 'India') {
+      setPinLookupStatus('idle');
+      return;
+    }
     const cleanedPin = pinCode.trim();
     if (!/^\d{6}$/.test(cleanedPin)) {
       setPinLookupStatus('idle');
@@ -282,20 +363,73 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
     }
   };
 
+  const handleGstLookup = async (valueToCheck?: string) => {
+    const code = (valueToCheck ?? gstin).trim().toUpperCase();
+    if (!code) {
+      setGstStatus('idle');
+      setGstMessage('');
+      return;
+    }
+
+    setGstStatus('loading');
+    setGstMessage('');
+    try {
+      const res = await fetch('/api/gst-lookup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ gstin: code }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.valid) {
+        setGstStatus('invalid');
+        setGstMessage(data.error || 'Invalid GSTIN.');
+        return;
+      }
+
+      if (data.autoFetched) {
+        if (data.firmName) setOrganization(data.firmName);
+        if (data.address) setStudentAddress(data.address);
+        if (data.cityState) setCityState(data.cityState);
+        if (data.pinCode) setPinCode(data.pinCode);
+        setCountry('India');
+        setGstStatus('fetched');
+        setGstMessage('GST details fetched! You can still edit any field below.');
+      } else {
+        if (data.cityState && !cityState.trim()) setCityState(data.cityState);
+        setGstStatus('partial');
+        setGstMessage(
+          data.message || 'GSTIN format verified. Please fill Firm Name & Address below.'
+        );
+      }
+    } catch {
+      setGstStatus('partial');
+      setGstMessage('Could not auto-fetch GST details right now. Please enter details manually.');
+    }
+  };
+
+  const fullWhatsappNumber = `${whatsappCode} ${studentPhone.trim()}`.trim();
+
   const handleContinueToPayment = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
+
+    const pinValid =
+      country === 'India' ? /^\d{6}$/.test(pinCode.trim()) : pinCode.trim().length >= 3;
 
     if (
       !studentName.trim() ||
       !studentEmail.trim() ||
       !studentPhone.trim() ||
       !studentAddress.trim() ||
-      !/^\d{6}$/.test(pinCode.trim()) ||
+      !pinValid ||
       !cityState.trim() ||
       !qualification.trim()
     ) {
-      setErrorMsg('Please complete all required (*) fields including a valid 6-digit PIN code.');
+      setErrorMsg(
+        country === 'India'
+          ? 'Please complete all required (*) fields including a valid 6-digit PIN code.'
+          : 'Please complete all required (*) fields including Postal/ZIP code.'
+      );
       return;
     }
 
@@ -332,10 +466,12 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
           amountInr: finalInr,
           studentName: studentName.trim(),
           studentEmail: studentEmail.trim(),
-          studentPhone: studentPhone.trim(),
+          studentPhone: fullWhatsappNumber,
           studentAddress: studentAddress.trim(),
           pinCode: pinCode.trim(),
           cityState: cityState.trim(),
+          country,
+          gstin: gstin.trim().toUpperCase(),
           qualification: qualification.trim(),
           organization: organization.trim(),
         }),
@@ -357,7 +493,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
         prefill: {
           name: studentName.trim(),
           email: studentEmail.trim(),
-          contact: studentPhone.trim(),
+          contact: fullWhatsappNumber,
         },
         theme: {
           color: '#172D55',
@@ -377,10 +513,12 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                 ...response,
                 studentName: studentName.trim(),
                 studentEmail: studentEmail.trim(),
-                studentPhone: studentPhone.trim(),
+                studentPhone: fullWhatsappNumber,
                 studentAddress: studentAddress.trim(),
                 pinCode: pinCode.trim(),
                 cityState: cityState.trim(),
+                country,
+                gstin: gstin.trim().toUpperCase(),
                 qualification: qualification.trim(),
                 organization: organization.trim(),
                 courseTitle: course.title,
@@ -801,7 +939,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
               <div className="space-y-2.5">
                 <div>
                   <label htmlFor="pay-student-name" className={labelBase}>
-                    Full Name (for Certificate &amp; Receipt) *
+                    Full Name as required in certificate *
                   </label>
                   <div className="relative">
                     <User className="w-4 h-4 text-brand-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -837,21 +975,88 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                   </div>
                   <div>
                     <label htmlFor="pay-student-phone" className={labelBase}>
-                      WhatsApp / Phone Number *
+                      WhatsApp Number *
                     </label>
-                    <div className="relative">
-                      <Phone className="w-4 h-4 text-brand-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <input
-                        id="pay-student-phone"
-                        type="tel"
-                        required
-                        value={studentPhone}
-                        onChange={(e) => setStudentPhone(e.target.value)}
-                        placeholder="+91 98765 43210"
-                        className={inputBase}
-                      />
+                    <div className="flex gap-1.5">
+                      <select
+                        aria-label="WhatsApp country code"
+                        value={whatsappCode}
+                        onChange={(e) => setWhatsappCode(e.target.value)}
+                        className="w-[104px] px-2 py-2.5 rounded-xl border border-brand-border bg-white text-xs font-semibold text-brand-text focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy"
+                      >
+                        {WHATSAPP_COUNTRY_CODES.map((c) => (
+                          <option key={`${c.code}-${c.label}`} value={c.code}>
+                            {c.label}
+                          </option>
+                        ))}
+                      </select>
+                      <div className="relative flex-1">
+                        <Phone className="w-4 h-4 text-brand-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <input
+                          id="pay-student-phone"
+                          type="tel"
+                          required
+                          value={studentPhone}
+                          onChange={(e) => setStudentPhone(e.target.value)}
+                          placeholder="98765 43210"
+                          className={inputBase}
+                        />
+                      </div>
                     </div>
                   </div>
+                </div>
+
+                {/* Optional GST Number Auto-Fetch Section */}
+                <div className="rounded-xl border border-brand-border bg-brand-bgAlt/70 p-3 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <label htmlFor="pay-student-gstin" className="text-xs font-semibold text-brand-navy flex items-center gap-1.5">
+                      <Receipt className="w-3.5 h-3.5 text-brand-goldText" />
+                      <span>Enter your GST Number (Optional)</span>
+                    </label>
+                    {gstStatus === 'fetched' && (
+                      <span className="text-[11px] font-bold text-emerald-700">Auto-fetched</span>
+                    )}
+                  </div>
+                  <div className="flex gap-2">
+                    <input
+                      id="pay-student-gstin"
+                      type="text"
+                      maxLength={15}
+                      value={gstin}
+                      onChange={(e) => {
+                        const val = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 15);
+                        setGstin(val);
+                        setGstStatus('idle');
+                        setGstMessage('');
+                        if (val.length === 15) {
+                          handleGstLookup(val);
+                        }
+                      }}
+                      placeholder="15-digit GSTIN (e.g. 24ABCDE1234F1Z5)"
+                      className="flex-1 px-3 py-2 rounded-lg border border-brand-border bg-white text-xs sm:text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-brand-navy/20"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleGstLookup()}
+                      disabled={!gstin.trim() || gstStatus === 'loading'}
+                      className="px-3.5 py-2 rounded-lg bg-brand-navy text-white text-xs font-bold hover:bg-brand-navy/90 transition-colors disabled:opacity-50 whitespace-nowrap"
+                    >
+                      {gstStatus === 'loading' ? 'Fetching...' : 'Fetch Details'}
+                    </button>
+                  </div>
+                  {gstMessage && (
+                    <p
+                      className={`text-[11px] font-medium ${
+                        gstStatus === 'invalid'
+                          ? 'text-red-700'
+                          : gstStatus === 'fetched'
+                            ? 'text-emerald-700'
+                            : 'text-amber-700'
+                      }`}
+                    >
+                      {gstMessage}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -872,25 +1077,52 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <div>
+                    <label htmlFor="pay-student-country" className={labelBase}>
+                      Country *
+                    </label>
+                    <div className="relative">
+                      <Globe className="w-4 h-4 text-brand-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <select
+                        id="pay-student-country"
+                        value={country}
+                        onChange={(e) => {
+                          setCountry(e.target.value);
+                          setPinLookupStatus('idle');
+                        }}
+                        className={inputBase}
+                      >
+                        {COUNTRIES.map((c) => (
+                          <option key={c} value={c}>
+                            {c}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
                   <div>
                     <label htmlFor="pay-student-pincode" className={labelBase}>
-                      PIN Code *
+                      {country === 'India' ? 'PIN Code *' : 'Postal / ZIP Code *'}
                     </label>
                     <div className="relative">
                       <MapPin className="w-4 h-4 text-brand-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         id="pay-student-pincode"
                         type="text"
-                        inputMode="numeric"
-                        maxLength={6}
-                        pattern="\d{6}"
+                        inputMode={country === 'India' ? 'numeric' : 'text'}
+                        maxLength={country === 'India' ? 6 : 12}
+                        pattern={country === 'India' ? '\\d{6}' : undefined}
                         required
                         value={pinCode}
                         onChange={(e) =>
-                          setPinCode(e.target.value.replace(/\D/g, '').slice(0, 6))
+                          setPinCode(
+                            country === 'India'
+                              ? e.target.value.replace(/\D/g, '').slice(0, 6)
+                              : e.target.value.slice(0, 12)
+                          )
                         }
-                        placeholder="395007"
+                        placeholder={country === 'India' ? '395007' : '10001 / SW1A'}
                         className={`${inputBase} pr-9`}
                       />
                       {pinLookupStatus === 'loading' && (
@@ -907,13 +1139,13 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                     )}
                     {pinLookupStatus === 'not_found' && (
                       <p className="text-[11px] text-amber-700 font-medium mt-1">
-                        PIN not found — please enter City &amp; State manually
+                        PIN not found — enter manually
                       </p>
                     )}
                   </div>
                   <div>
                     <label htmlFor="pay-student-city" className={labelBase}>
-                      City &amp; State *
+                      {country === 'India' ? 'City & State *' : 'City & Region *'}
                     </label>
                     <div className="relative">
                       <MapPin className="w-4 h-4 text-brand-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -923,7 +1155,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                         required
                         value={cityState}
                         onChange={(e) => setCityState(e.target.value)}
-                        placeholder="Surat, Gujarat"
+                        placeholder={country === 'India' ? 'Surat, Gujarat' : 'London / New York'}
                         className={inputBase}
                       />
                     </div>
@@ -1010,14 +1242,22 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                     <span className="font-semibold text-brand-text">{studentEmail}</span>
                   </div>
                   <div>
-                    <span className="text-brand-muted block">WhatsApp / Phone</span>
-                    <span className="font-semibold text-brand-text">{studentPhone}</span>
+                    <span className="text-brand-muted block">WhatsApp Number</span>
+                    <span className="font-semibold text-brand-text">{fullWhatsappNumber}</span>
                   </div>
+                  {gstin.trim() && (
+                    <div>
+                      <span className="text-brand-muted block">GSTIN</span>
+                      <span className="font-mono font-semibold text-brand-text">
+                        {gstin.trim().toUpperCase()}
+                      </span>
+                    </div>
+                  )}
                   <div className="sm:col-span-2">
                     <span className="text-brand-muted block">Address</span>
                     <span className="font-semibold text-brand-text">
                       {studentAddress}, {cityState}
-                      {pinCode ? ` - ${pinCode}` : ''}
+                      {pinCode ? ` - ${pinCode}` : ''}, {country}
                     </span>
                   </div>
                 </div>

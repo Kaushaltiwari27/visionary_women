@@ -72,6 +72,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       studentAddress: (notes.studentAddress || '').trim(),
       pinCode: (notes.pinCode || '').trim(),
       cityState: (notes.cityState || '').trim(),
+      country: (notes.country || '').trim(),
+      gstin: (notes.gstin || '').trim(),
       qualification: (notes.qualification || '').trim(),
       organization: (notes.organization || '').trim(),
       courseTitle: (notes.courseTitle || 'Visionary Women Course').trim(),

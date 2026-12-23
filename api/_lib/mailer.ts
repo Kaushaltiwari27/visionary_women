@@ -111,13 +111,17 @@ export async function sendPaymentInvoiceEmails(
             <td style="padding: 9px 12px; font-size: 13px; border-bottom: 1px solid #e2e8f0;">${escapeHtml(invoice.studentPhone)}</td>
           </tr>
           <tr>
-            <td style="padding: 9px 12px; font-size: 13px; color: #64748b; border-bottom: 1px solid #e2e8f0;">Address &amp; City</td>
-            <td style="padding: 9px 12px; font-size: 13px; border-bottom: 1px solid #e2e8f0;">${escapeHtml([invoice.studentAddress, invoice.cityState, invoice.pinCode ? `PIN ${invoice.pinCode}` : ''].filter(Boolean).join(', ') || '-')}</td>
+            <td style="padding: 9px 12px; font-size: 13px; color: #64748b; border-bottom: 1px solid #e2e8f0;">Address &amp; Country</td>
+            <td style="padding: 9px 12px; font-size: 13px; border-bottom: 1px solid #e2e8f0;">${escapeHtml([invoice.studentAddress, invoice.cityState, invoice.pinCode ? `PIN/ZIP ${invoice.pinCode}` : '', invoice.country].filter(Boolean).join(', ') || '-')}</td>
           </tr>
           <tr>
             <td style="padding: 9px 12px; font-size: 13px; color: #64748b; border-bottom: 1px solid #e2e8f0;">Qualification / Organization</td>
             <td style="padding: 9px 12px; font-size: 13px; border-bottom: 1px solid #e2e8f0;">${escapeHtml([invoice.qualification, invoice.organization].filter(Boolean).join(' | ') || '-')}</td>
           </tr>
+          ${invoice.gstin ? `<tr>
+            <td style="padding: 9px 12px; font-size: 13px; color: #64748b; border-bottom: 1px solid #e2e8f0;">GSTIN</td>
+            <td style="padding: 9px 12px; font-size: 13px; font-family: monospace; font-weight: 600; border-bottom: 1px solid #e2e8f0;">${escapeHtml(invoice.gstin)}</td>
+          </tr>` : ''}
           <tr>
             <td style="padding: 9px 12px; font-size: 13px; color: #64748b; border-bottom: 1px solid #e2e8f0;">Course / Tier</td>
             <td style="padding: 9px 12px; font-size: 13px; font-weight: 600; border-bottom: 1px solid #e2e8f0;">${escapeHtml(invoice.courseTitle)}${invoice.tierLabel ? ` (${escapeHtml(invoice.tierLabel)})` : ''}</td>
