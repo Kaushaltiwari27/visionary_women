@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Star, ExternalLink, Quote, Pause, Play } from 'lucide-react';
 import { GOOGLE_REVIEWS, GOOGLE_REVIEWS_META, GoogleReview } from '../data/reviews';
 
@@ -87,8 +87,44 @@ const ReviewMarqueeCard: React.FC<{ review: GoogleReview }> = ({ review }) => (
 
 export const ReviewsSection: React.FC = () => {
   const [isPaused, setIsPaused] = useState(false);
+  const [rating, setRating] = useState(GOOGLE_REVIEWS_META.rating);
+  const [totalReviews, setTotalReviews] = useState(GOOGLE_REVIEWS_META.totalReviews);
+  const [googleUrl, setGoogleUrl] = useState(GOOGLE_REVIEWS_META.googleUrl);
+  const [reviews, setReviews] = useState<GoogleReview[]>(GOOGLE_REVIEWS);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/google-reviews')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data?.live) return;
+        if (typeof data.rating === 'number') setRating(data.rating);
+        if (typeof data.totalReviews === 'number') setTotalReviews(data.totalReviews);
+        if (typeof data.googleUrl === 'string' && data.googleUrl) setGoogleUrl(data.googleUrl);
+        if (Array.isArray(data.reviews) && data.reviews.length > 0) {
+          const liveReviews = data.reviews as GoogleReview[];
+          const seenAuthors = new Set(
+            liveReviews.map((r) => r.author.trim().toLowerCase())
+          );
+          const merged = [
+            ...liveReviews,
+            ...GOOGLE_REVIEWS.filter(
+              (r) => !seenAuthors.has(r.author.trim().toLowerCase())
+            ),
+          ];
+          setReviews(merged);
+        }
+      })
+      .catch(() => {
+        // Keep static fallback silently if offline or endpoint unavailable
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   // Duplicate array once for seamless infinite horizontal loop
-  const marqueeItems = [...GOOGLE_REVIEWS, ...GOOGLE_REVIEWS];
+  const marqueeItems = [...reviews, ...reviews];
 
   return (
     <section id="reviews" className="section-padding bg-white scroll-mt-20 border-t border-brand-border overflow-hidden">
@@ -112,7 +148,7 @@ export const ReviewsSection: React.FC = () => {
               <div>
                 <div className="flex items-center space-x-2">
                   <span className="text-2xl font-bold text-brand-navy leading-none">
-                    {GOOGLE_REVIEWS_META.rating.toFixed(1)}
+                    {rating.toFixed(1)}
                   </span>
                   <div className="flex items-center space-x-0.5">
                     {Array.from({ length: 5 }).map((_, i) => (
@@ -121,13 +157,13 @@ export const ReviewsSection: React.FC = () => {
                   </div>
                 </div>
                 <p className="text-xs text-brand-muted mt-1 font-medium">
-                  Based on <strong className="text-brand-navy">{GOOGLE_REVIEWS_META.totalReviews}</strong> Google Reviews
+                  Based on <strong className="text-brand-navy">{totalReviews}</strong> Google Reviews
                 </p>
               </div>
             </div>
 
             <a
-              href={GOOGLE_REVIEWS_META.googleUrl}
+              href={googleUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-gold text-xs py-2.5 px-4 whitespace-nowrap inline-flex items-center space-x-1.5"
@@ -155,12 +191,12 @@ export const ReviewsSection: React.FC = () => {
       {/* Subtle Bottom Action & Marquee Pause Control */}
       <div className="section-container mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
         <a
-          href={GOOGLE_REVIEWS_META.googleUrl}
+          href={googleUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="btn-link inline-flex items-center space-x-1.5 text-sm"
         >
-          <span>Read all {GOOGLE_REVIEWS_META.totalReviews} reviews on Google</span>
+          <span>Read all {totalReviews} reviews on Google</span>
           <ExternalLink className="w-4 h-4" />
         </a>
         <span className="hidden sm:inline text-brand-border">·</span>

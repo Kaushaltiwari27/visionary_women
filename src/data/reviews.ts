@@ -9,7 +9,7 @@ export interface GoogleReview {
 
 export const GOOGLE_REVIEWS_META = {
   rating: 4.9,
-  totalReviews: 108,
+  totalReviews: 110,
   googleUrl: 'https://share.google/upXMuIG9IzhorIIWs',
   shortUrl: 'https://g.co/kgs/QZdU6QG',
 };
