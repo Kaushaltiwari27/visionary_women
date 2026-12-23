@@ -60,8 +60,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const stateCode = rawGstin.slice(0, 2);
   const stateName = GST_STATE_CODES[stateCode] || '';
 
-  const apiKey = (process.env.GST_LOOKUP_API_KEY || '').trim();
+  const apiKey = (
+    process.env.GST_LOOKUP_API_KEY ||
+    process.env.GSTIN_API_KEY ||
+    process.env.GST_API_KEY ||
+    process.env.VITE_GST_LOOKUP_API_KEY ||
+    ''
+  ).trim();
   const customUrl = (process.env.GST_LOOKUP_API_URL || '').trim();
+  let upstreamStatus: number | undefined;
 
   if (apiKey || customUrl) {
     try {
@@ -69,7 +76,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         ? customUrl.replace('{gstin}', rawGstin).replace('{key}', apiKey)
         : `https://sheet.gstincheck.co.in/check/${encodeURIComponent(apiKey)}/${encodeURIComponent(rawGstin)}`;
 
-      const upstream = await fetch(targetUrl, { method: 'GET' });
+      const upstream = await fetch(targetUrl, {
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+          'User-Agent': 'VisionaryWomen/1.0',
+        },
+      });
+      upstreamStatus = upstream.status;
       if (upstream.ok) {
         const json = (await upstream.json()) as {
           flag?: boolean;
@@ -129,6 +143,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   return res.status(200).json({
     valid: true,
     autoFetched: false,
+    hasKey: Boolean(apiKey),
+    upstreamStatus,
     gstin: rawGstin,
     stateName,
     cityState: stateName || '',
