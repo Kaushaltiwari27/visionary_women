@@ -315,6 +315,8 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
             const isOpen = expandedIds.includes(course.id);
             const isPriceOnRequest = course.price.toLowerCase().includes('request');
             const isLive = isCourseLive(course);
+            const displayDuration =
+              !isLive && course.recordedDuration ? course.recordedDuration : course.duration;
             const displayMode =
               !isLive && course.isLive ? 'Pre-recorded · Self-Paced' : course.mode;
 
@@ -339,7 +341,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                     {getCourseIcon(course.id)}
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        {course.isLive ? (
+                        {isLive ? (
                           <span
                             className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold uppercase tracking-wider shadow-sm flex-shrink-0 animate-[pulse_1.2s_ease-in-out_infinite]"
                             aria-label="Live Batch"
@@ -366,7 +368,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                         >
                           {course.title}
                         </h3>
-                        {course.isNewBatch && (
+                        {isLive && course.isNewBatch && (
                           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-brand-gold to-amber-400 text-brand-navy text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
                             <Sparkles className="w-2.5 h-2.5" />
                             <span>{course.badge || 'New Batch'}</span>
@@ -376,7 +378,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-xs text-brand-muted">
                         <span className="inline-flex items-center gap-1">
                           <Clock className="w-3 h-3 text-brand-gold flex-shrink-0" />
-                          <span>{course.duration}</span>
+                          <span>{displayDuration}</span>
                         </span>
                         <span className="hidden md:inline text-brand-border">•</span>
                         <span className="hidden md:inline">{course.trackTitle}</span>
@@ -460,7 +462,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-brand-bgAlt rounded-xl p-3.5 border border-brand-border/60">
                         <div className="flex items-center space-x-2 text-xs sm:text-sm text-brand-text font-medium">
                           <Clock className="w-4 h-4 text-brand-gold flex-shrink-0" />
-                          <span>{course.duration}</span>
+                          <span>{displayDuration}</span>
                         </div>
                         <div className="flex items-center space-x-2 text-xs sm:text-sm text-brand-muted">
                           <Monitor className="w-4 h-4 text-brand-navy flex-shrink-0" />
