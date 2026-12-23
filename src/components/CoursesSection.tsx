@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
   Clock,
-  Monitor,
   Download,
   CheckCircle2,
   Award,
@@ -212,9 +211,13 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
               Practical Courses &amp; Workshops
             </h2>
             <p className="text-brand-muted leading-relaxed text-sm sm:text-base">
-              100% practical, online and pre-recorded certificate courses designed for Chartered Accountants,
+              100% practical, online and pre-recorded courses designed for Chartered Accountants,
               finance professionals, students, and women restarting or scaling their careers.
             </p>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-bgAlt border border-brand-border text-xs font-semibold text-brand-navy">
+              <Video className="w-3.5 h-3.5 text-brand-gold flex-shrink-0" />
+              <span>30-Day Recording Access included with all courses</span>
+            </div>
           </div>
 
           {/* SkillBridge Value Callout */}
@@ -317,8 +320,6 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
             const isLive = isCourseLive(course);
             const displayDuration =
               !isLive && course.recordedDuration ? course.recordedDuration : course.duration;
-            const displayMode =
-              !isLive && course.isLive ? 'Pre-recorded · Self-Paced' : course.mode;
 
             return (
               <div
@@ -456,22 +457,6 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                             {course.priceNote}
                           </span>
                         )}
-                      </div>
-
-                      {/* Meta: Duration, Mode, Recordings */}
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-brand-bgAlt rounded-xl p-3.5 border border-brand-border/60">
-                        <div className="flex items-center space-x-2 text-xs sm:text-sm text-brand-text font-medium">
-                          <Clock className="w-4 h-4 text-brand-gold flex-shrink-0" />
-                          <span>{displayDuration}</span>
-                        </div>
-                        <div className="flex items-center space-x-2 text-xs sm:text-sm text-brand-muted">
-                          <Monitor className="w-4 h-4 text-brand-navy flex-shrink-0" />
-                          <span>{displayMode}</span>
-                        </div>
-                        <div className="flex items-center space-x-2 text-xs sm:text-sm text-brand-muted">
-                          <Video className="w-4 h-4 text-brand-gold flex-shrink-0" />
-                          <span>30-Day Recording Access</span>
-                        </div>
                       </div>
 
                       {/* What You'll Learn */}
