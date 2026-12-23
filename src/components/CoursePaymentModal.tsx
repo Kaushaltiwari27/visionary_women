@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   X,
   CreditCard,
@@ -560,9 +561,9 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
     'w-full pl-9 pr-3.5 py-2 rounded-xl border border-brand-border bg-white text-sm text-brand-text placeholder:text-brand-muted/55 focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy transition-all';
   const labelBase = 'block text-xs font-semibold text-brand-text mb-1';
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-brand-navy/70 backdrop-blur-md animate-fadeIn"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-2.5 sm:p-4 bg-brand-navy/70 backdrop-blur-md animate-fadeIn"
       role="dialog"
       aria-modal="true"
       aria-labelledby="course-payment-modal-title"
@@ -571,7 +572,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
       }}
     >
       <div
-        className="relative w-full max-w-xl lg:max-w-5xl max-h-[94vh] rounded-2xl bg-white text-brand-text border border-brand-border shadow-card-elevated flex flex-col lg:flex-row overflow-hidden"
+        className="relative w-full max-w-xl lg:max-w-5xl max-h-[90vh] rounded-2xl bg-white text-brand-text border border-brand-border shadow-card-elevated flex flex-col lg:flex-row overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -1366,6 +1367,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
