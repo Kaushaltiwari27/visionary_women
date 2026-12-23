@@ -128,14 +128,14 @@ export async function generateVisionaryInvoicePdf(data: InvoiceData): Promise<Bu
     font: fontBold,
     color: navy,
   });
-  page.drawText('We Rise by Lifting Others  |  Women-Led CA, Tax & Upskilling Firm', {
+  page.drawText('We Rise by Lifting Others', {
     x: brandTextX,
     y: headerTop - 31,
     size: 8.5,
     font: fontBold,
     color: goldText,
   });
-  page.drawText('408-415, Homeland City, Piplod, Surat - 395007  |  Pune, Maharashtra', {
+  page.drawText('408-415, Homeland City, Piplod, Surat - 395007', {
     x: brandTextX,
     y: headerTop - 45,
     size: 8,
