@@ -486,11 +486,16 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                         </div>
                       </div>
 
-                      {/* Certification (only shown for active Live batches; hidden for Pre-recorded) */}
+                      {/* What You'll Get (only shown for active Live batches; hidden for Pre-recorded) */}
                       {isLive && course.certification && (
-                        <div className="flex items-center space-x-2.5 text-xs sm:text-sm text-brand-muted bg-brand-bgAlt px-3.5 py-2.5 rounded-lg border border-brand-border/60">
-                          <Award className="w-4 h-4 text-brand-gold flex-shrink-0" />
-                          <span>{course.certification}</span>
+                        <div className="space-y-2.5">
+                          <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-brand-text">
+                            What You&apos;ll Get
+                          </h4>
+                          <div className="flex items-center space-x-2.5 text-xs sm:text-sm text-brand-muted bg-brand-bgAlt px-3.5 py-2.5 rounded-lg border border-brand-border/60">
+                            <Award className="w-4 h-4 text-brand-gold flex-shrink-0" />
+                            <span>{course.certification}</span>
+                          </div>
                         </div>
                       )}
 
