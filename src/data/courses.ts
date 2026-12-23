@@ -83,13 +83,13 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
       },
       {
         id: 'ai-finance-professionals',
-        title: 'AI for Finance Professionals (Level 1 & Level 2)',
+        title: 'AI for Finance Professionals — Level 1',
         subtitle: 'From Basics to Day-to-Day Automations with Practical Examples',
-        duration: 'Level 1: 8 Hrs | Level 2: 10 Hrs',
+        duration: '8 Hours',
         mode: 'Online on Zoho Meetings',
-        price: '₹799 (L1) / ₹1,099 (L2)',
-        priceNote: 'SkillBridge Member (50% OFF): ₹400 (L1) / ₹550 (L2)',
-        badge: 'Level 1 & 2',
+        price: '₹799',
+        priceNote: 'SkillBridge Member (50% OFF): ₹400',
+        badge: 'Level 1',
         highlights: [
           'AI Foundations, Personalization & Prompt Engineering',
           'VBA Automations in Excel, Word & PPTs',
@@ -174,7 +174,7 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
       },
       {
         id: 'quickbooks-online',
-        title: 'QuickBooks Online (QBO) Training',
+        title: 'QuickBooks',
         subtitle: 'From Basics to Business Automation with Practical Examples',
         duration: '6 Hours',
         mode: 'Online · 100% Practical',
