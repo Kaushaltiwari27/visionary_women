@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Send, CheckCircle2, Building2, UserCheck, ShieldCheck, Loader2 } from 'lucide-react';
+import { Send, CheckCircle2, Building2, UserCheck, ShieldCheck, Loader2, Receipt } from 'lucide-react';
 import {
   WHATSAPP_COUNTRY_CODES,
   COUNTRIES,
@@ -13,7 +13,7 @@ interface ContactSectionProps {
 }
 
 type FormData = {
-  name: string; email: string; whatsappCode: string; phone: string; country: string; company: string;
+  name: string; email: string; whatsappCode: string; phone: string; country: string; gstin: string; address: string; company: string;
   qualification: string; expertise: string; service: string; message: string;
 };
 
@@ -23,9 +23,13 @@ const DEFAULT_GOOGLE_SHEETS_URL =
 export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'business', initialService = '', triggerKey = 0 }) => {
   const [formType, setFormType] = useState<string>(initialMode);
   const [formData, setFormData] = useState<FormData>({
-    name: '', email: '', whatsappCode: '+91', phone: '', country: 'India', company: '',
+    name: '', email: '', whatsappCode: '+91', phone: '', country: 'India', gstin: '', address: '', company: '',
     qualification: '', expertise: '', service: initialService || '', message: '',
   });
+  const [gstStatus, setGstStatus] = useState<
+    'idle' | 'loading' | 'fetched' | 'partial' | 'invalid'
+  >('idle');
+  const [gstMessage, setGstMessage] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -51,6 +55,51 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
         delete next[field];
         return next;
       });
+    }
+  };
+
+  const handleGstLookup = async (valueToCheck?: string) => {
+    const code = (valueToCheck ?? formData.gstin).trim().toUpperCase();
+    if (!code) {
+      setGstStatus('idle');
+      setGstMessage('');
+      return;
+    }
+
+    setGstStatus('loading');
+    setGstMessage('');
+    try {
+      const res = await fetch('/api/gst-lookup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ gstin: code }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.valid) {
+        setGstStatus('invalid');
+        setGstMessage(data.error || 'Invalid GSTIN.');
+        return;
+      }
+
+      if (data.autoFetched) {
+        const fetchedAddress = [data.address, data.cityState, data.pinCode]
+          .filter(Boolean)
+          .join(', ');
+        setFormData((prev) => ({
+          ...prev,
+          country: 'India',
+          company: data.firmName || prev.company,
+          address: fetchedAddress || prev.address,
+        }));
+        setGstStatus('fetched');
+        setGstMessage('GST details fetched! You can still edit any field below.');
+      } else {
+        setGstStatus('partial');
+        setGstMessage('');
+      }
+    } catch {
+      setGstStatus('partial');
+      setGstMessage('');
     }
   };
 
@@ -115,7 +164,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
           service: formType === 'business' ? formData.service.trim() : '',
           qualification: formType === 'professional' ? formData.qualification.trim() : '',
           expertise: formType === 'professional' ? formData.expertise.trim() : '',
-          message: `Country: ${formData.country}${formData.message.trim() ? ` | ${formData.message.trim()}` : ''}`,
+          message: [
+            `Country: ${formData.country}`,
+            formData.gstin.trim() ? `GSTIN: ${formData.gstin.trim().toUpperCase()}` : '',
+            formData.address.trim() ? `Address: ${formData.address.trim()}` : '',
+            formData.company.trim() && formType === 'professional' ? `Firm: ${formData.company.trim()}` : '',
+            formData.message.trim(),
+          ]
+            .filter(Boolean)
+            .join(' | '),
         }),
       });
 
@@ -146,7 +203,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
     setIsSubmitted(false);
     setSubmitError(null);
     setSubmissionMeta(null);
-    setFormData({ name: '', email: '', whatsappCode: '+91', phone: '', country: 'India', company: '', qualification: '', expertise: '', service: '', message: '' });
+    setFormData({ name: '', email: '', whatsappCode: '+91', phone: '', country: 'India', gstin: '', address: '', company: '', qualification: '', expertise: '', service: '', message: '' });
+    setGstStatus('idle');
+    setGstMessage('');
     setErrors({});
   };
 
@@ -315,30 +374,85 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-                  {formType === 'business' ? (
-                    <div>
-                      <label htmlFor="contact-company" className={lc}>Company / Firm Name</label>
-                      <input id="contact-company" type="text" autoComplete="organization" value={formData.company} onChange={(e) => updateField('company', e.target.value)} placeholder="Your company name" className={ic('company')} />
-                    </div>
-                  ) : (
-                    <div>
-                      <label htmlFor="contact-qualification" className={lc}>Qualification *</label>
-                      <input
-                        id="contact-qualification"
-                        type="text"
-                        value={formData.qualification}
-                        onChange={(e) => updateField('qualification', e.target.value)}
-                        placeholder="e.g. CA / CS / CMA"
-                        aria-invalid={Boolean(errors.qualification)}
-                        aria-describedby={errors.qualification ? 'contact-qualification-error' : undefined}
-                        className={ic('qualification')}
-                      />
-                      {errors.qualification && <p id="contact-qualification-error" className="text-xs text-red-600 mt-1">{errors.qualification}</p>}
-                    </div>
+                {/* Optional GST Number Auto-Fetch Section */}
+                <div className="rounded-xl border border-brand-border bg-brand-bgAlt/70 p-3.5 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <label htmlFor="contact-gstin" className="text-xs font-semibold text-brand-navy flex items-center gap-1.5 uppercase tracking-[0.06em]">
+                      <Receipt className="w-3.5 h-3.5 text-brand-goldText" />
+                      <span>Enter your GST Number (Optional)</span>
+                    </label>
+                    {(gstStatus === 'fetched' || gstStatus === 'partial') && (
+                      <span className="text-[11px] font-bold text-emerald-700 flex items-center gap-1">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        {gstStatus === 'fetched' ? 'Auto-fetched' : 'Valid GSTIN'}
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex gap-2">
+                    <input
+                      id="contact-gstin"
+                      type="text"
+                      maxLength={15}
+                      value={formData.gstin}
+                      onChange={(e) => {
+                        const val = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 15);
+                        updateField('gstin', val);
+                        setGstStatus('idle');
+                        setGstMessage('');
+                        if (val.length === 15) {
+                          handleGstLookup(val);
+                        }
+                      }}
+                      placeholder="15-digit GSTIN (e.g. 24ABCDE1234F1Z5)"
+                      className="flex-1 min-h-[44px] px-3 py-2 rounded-lg border border-brand-border bg-white text-xs sm:text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-brand-navy/15"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleGstLookup()}
+                      disabled={!formData.gstin.trim() || gstStatus === 'loading'}
+                      className="px-4 py-2 rounded-lg bg-brand-navy text-white text-xs font-bold hover:bg-brand-navy/90 transition-colors disabled:opacity-50 whitespace-nowrap"
+                    >
+                      {gstStatus === 'loading' ? 'Fetching...' : 'Fetch Details'}
+                    </button>
+                  </div>
+                  {gstMessage && gstStatus !== 'partial' && (
+                    <p
+                      className={`text-[11px] font-medium ${
+                        gstStatus === 'invalid' ? 'text-red-700' : 'text-emerald-700'
+                      }`}
+                    >
+                      {gstMessage}
+                    </p>
                   )}
-                  <div className="hidden sm:block" />
                 </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                  <div>
+                    <label htmlFor="contact-company" className={lc}>Company / Firm Name</label>
+                    <input id="contact-company" type="text" autoComplete="organization" value={formData.company} onChange={(e) => updateField('company', e.target.value)} placeholder="Your company / firm name" className={ic('company')} />
+                  </div>
+                  <div>
+                    <label htmlFor="contact-address" className={lc}>Address (Optional)</label>
+                    <input id="contact-address" type="text" autoComplete="street-address" value={formData.address} onChange={(e) => updateField('address', e.target.value)} placeholder="Office / residential address" className={ic('address')} />
+                  </div>
+                </div>
+
+                {formType === 'professional' && (
+                  <div>
+                    <label htmlFor="contact-qualification" className={lc}>Qualification *</label>
+                    <input
+                      id="contact-qualification"
+                      type="text"
+                      value={formData.qualification}
+                      onChange={(e) => updateField('qualification', e.target.value)}
+                      placeholder="e.g. CA / CS / CMA"
+                      aria-invalid={Boolean(errors.qualification)}
+                      aria-describedby={errors.qualification ? 'contact-qualification-error' : undefined}
+                      className={ic('qualification')}
+                    />
+                    {errors.qualification && <p id="contact-qualification-error" className="text-xs text-red-600 mt-1">{errors.qualification}</p>}
+                  </div>
+                )}
 
                 {formType === 'business' ? (
                   <div>
