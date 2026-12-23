@@ -42,7 +42,7 @@ export async function sendPaymentInvoiceEmails(
 
   const resend = new Resend(resendApiKey);
   const pdfBuffer = await generateVisionaryInvoicePdf(invoice);
-  const pdfFilename = `${invoice.invoiceNumber}.pdf`;
+  const pdfFilename = `Visionary_Women_Receipt_${invoice.paymentId}.pdf`;
   const amountText = formatInrDisplay(invoice.amountInr);
 
   const studentHtml = `
@@ -54,13 +54,9 @@ export async function sendPaymentInvoiceEmails(
       <div style="padding: 28px;">
         <p style="margin-top: 0; font-size: 15px;">Dear <strong>${escapeHtml(invoice.studentName)}</strong>,</p>
         <p style="font-size: 14px; line-height: 1.6; color: #334155;">
-          Thank you! Your payment for <strong>${escapeHtml(invoice.courseTitle)}</strong> has been successfully received. Your official <strong>Visionary Women&trade;</strong> invoice is attached to this email.
+          Thank you! Your payment for <strong>${escapeHtml(invoice.courseTitle)}</strong> has been successfully received. Your official <strong>Visionary Women&trade;</strong> payment receipt is attached to this email.
         </p>
         <table style="width: 100%; border-collapse: collapse; margin: 20px 0; background: #f8fafc; border-radius: 8px; overflow: hidden;">
-          <tr>
-            <td style="padding: 10px 14px; font-size: 13px; color: #64748b; border-bottom: 1px solid #e2e8f0;">Invoice Number</td>
-            <td style="padding: 10px 14px; font-size: 13px; font-weight: 600; border-bottom: 1px solid #e2e8f0;">${escapeHtml(invoice.invoiceNumber)}</td>
-          </tr>
           <tr>
             <td style="padding: 10px 14px; font-size: 13px; color: #64748b; border-bottom: 1px solid #e2e8f0;">Program / Course</td>
             <td style="padding: 10px 14px; font-size: 13px; font-weight: 600; border-bottom: 1px solid #e2e8f0;">${escapeHtml(invoice.courseTitle)}</td>
@@ -78,6 +74,9 @@ export async function sendPaymentInvoiceEmails(
             <td style="padding: 10px 14px; font-size: 13px;">${escapeHtml(invoice.issuedAtIST)}</td>
           </tr>
         </table>
+        <p style="font-size: 13px; color: #334155; background: #f8fafc; border-left: 3px solid #B8860B; padding: 10px 12px; border-radius: 4px; line-height: 1.55;">
+          <strong>Need a Tax Invoice?</strong> If you require a formal tax invoice, kindly email us at <a href="mailto:visionarywomen1809@gmail.com" style="color: #1E3A5F; font-weight: 600;">visionarywomen1809@gmail.com</a> with your payment ID and billing/GST details.
+        </p>
         <p style="font-size: 13px; color: #475569; line-height: 1.6;">
           Our team will reach out shortly with your session link and batch onboarding details. For any help, reply to this email or WhatsApp us at <strong>+91-9408967987</strong>.
         </p>
@@ -96,7 +95,7 @@ export async function sendPaymentInvoiceEmails(
       </div>
       <div style="padding: 24px;">
         <p style="margin-top: 0; font-size: 14px; color: #334155;">
-          A student has completed payment on the Visionary Women website. Their details and official PDF invoice are below and attached.
+          A student has completed payment on the Visionary Women website. Their details and official PDF receipt are below and attached.
         </p>
         <table style="width: 100%; border-collapse: collapse; margin: 16px 0; background: #f8fafc;">
           <tr>
@@ -128,10 +127,6 @@ export async function sendPaymentInvoiceEmails(
             <td style="padding: 9px 12px; font-size: 14px; font-weight: 700; color: #15803d; border-bottom: 1px solid #e2e8f0;">${amountText}</td>
           </tr>
           <tr>
-            <td style="padding: 9px 12px; font-size: 13px; color: #64748b; border-bottom: 1px solid #e2e8f0;">Invoice No</td>
-            <td style="padding: 9px 12px; font-size: 13px; font-weight: 600; border-bottom: 1px solid #e2e8f0;">${escapeHtml(invoice.invoiceNumber)}</td>
-          </tr>
-          <tr>
             <td style="padding: 9px 12px; font-size: 13px; color: #64748b; border-bottom: 1px solid #e2e8f0;">Razorpay Payment ID</td>
             <td style="padding: 9px 12px; font-size: 13px; font-family: monospace; border-bottom: 1px solid #e2e8f0;">${escapeHtml(invoice.paymentId)}</td>
           </tr>
@@ -149,7 +144,7 @@ export async function sendPaymentInvoiceEmails(
       {
         from: fromEmail,
         to: [invoice.studentEmail],
-        subject: `Payment Confirmed & Invoice (${invoice.invoiceNumber}) — ${invoice.courseTitle} | Visionary Women`,
+        subject: `Payment Confirmed & Receipt — ${invoice.courseTitle} | Visionary Women`,
         html: studentHtml,
         attachments: [{ filename: pdfFilename, content: pdfBuffer }],
       },

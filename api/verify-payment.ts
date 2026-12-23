@@ -118,7 +118,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             phone: studentPhone,
             qualification: [qualification, organization].filter(Boolean).join(' | ') || 'Course Enrollment',
             community: `${courseTitle}${tierLabel ? ` (${tierLabel})` : ''}`,
-            message: `PAID INR ${amountInr} | Invoice: ${invoiceNumber} | Payment ID: ${paymentId} | Address: ${[studentAddress, cityState, pinCode ? `PIN ${pinCode}` : ''].filter(Boolean).join(', ')}`,
+            message: `PAID INR ${amountInr} | Payment ID: ${paymentId} | Address: ${[studentAddress, cityState, pinCode ? `PIN ${pinCode}` : ''].filter(Boolean).join(', ')}`,
           }),
         });
       } catch (sheetErr) {

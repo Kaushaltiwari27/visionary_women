@@ -404,7 +404,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
             setErrorMsg(
               err instanceof Error
                 ? err.message
-                : 'Payment received, but invoice dispatch had an error. Please contact support with your payment ID.'
+                : 'Payment received, but receipt dispatch had an error. Please contact support with your payment ID.'
             );
             setStatus('idle');
           }
@@ -560,7 +560,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
           <div className="pt-5 mt-5 border-t border-white/10 space-y-2 text-xs text-white/80 relative z-10">
             <div className="flex items-center gap-2">
               <FileText className="w-3.5 h-3.5 text-brand-gold flex-shrink-0" />
-              <span>Instant Visionary Women™ PDF Invoice</span>
+              <span>Instant Visionary Women™ PDF Receipt</span>
             </div>
             <div className="flex items-center gap-2">
               <Lock className="w-3.5 h-3.5 text-brand-gold flex-shrink-0" />
@@ -801,7 +801,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
               <div className="space-y-2.5">
                 <div>
                   <label htmlFor="pay-student-name" className={labelBase}>
-                    Full Name (for Certificate &amp; Invoice) *
+                    Full Name (for Certificate &amp; Receipt) *
                   </label>
                   <div className="relative">
                     <User className="w-4 h-4 text-brand-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -820,7 +820,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
                     <label htmlFor="pay-student-email" className={labelBase}>
-                      Email Address (for Invoice) *
+                      Email Address (for Receipt) *
                     </label>
                     <div className="relative">
                       <Mail className="w-4 h-4 text-brand-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -1006,7 +1006,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                     </span>
                   </div>
                   <div>
-                    <span className="text-brand-muted block">Email (Invoice)</span>
+                    <span className="text-brand-muted block">Email (Receipt)</span>
                     <span className="font-semibold text-brand-text">{studentEmail}</span>
                   </div>
                   <div>
@@ -1066,7 +1066,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                     <Loader2 className="w-4 h-4 animate-spin" />
                     <span>
                       {status === 'verifying'
-                        ? 'Verifying & Generating Invoice...'
+                        ? 'Verifying & Generating Receipt...'
                         : 'Opening Razorpay Checkout...'}
                     </span>
                   </>
@@ -1097,10 +1097,6 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
 
               <div className="bg-brand-bgAlt border border-brand-border rounded-xl p-4 text-left space-y-2 text-xs sm:text-sm">
                 <div className="flex justify-between">
-                  <span className="text-brand-muted">Invoice Number</span>
-                  <span className="font-bold text-brand-navy">{receiptInfo.invoiceNumber}</span>
-                </div>
-                <div className="flex justify-between">
                   <span className="text-brand-muted">Amount Paid</span>
                   <span className="font-bold text-emerald-700">
                     ₹{receiptInfo.amountInr.toLocaleString('en-IN')}
@@ -1115,7 +1111,7 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
               <div className="flex items-start gap-2.5 text-left bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-xs text-emerald-900">
                 <Mail className="w-4 h-4 flex-shrink-0 mt-0.5 text-emerald-700" />
                 <span>
-                  Your <strong>Visionary Women™ PDF Invoice</strong> has been emailed to{' '}
+                  Your <strong>Visionary Women™ PDF Receipt</strong> has been emailed to{' '}
                   <strong>{studentEmail}</strong> and shared with our team for batch onboarding.
                 </span>
               </div>

@@ -150,12 +150,12 @@ export async function generateVisionaryInvoicePdf(data: InvoiceData): Promise<Bu
     color: mutedText,
   });
 
-  // Right Side: INVOICE Title + PAID Badge + Invoice Meta
-  const invoiceLabel = 'INVOICE';
-  const invoiceLabelW = fontBold.widthOfTextAtSize(invoiceLabel, 22);
-  page.drawText(invoiceLabel, {
-    x: width - margin - invoiceLabelW,
-    y: headerTop - 18,
+  // Right Side: RECEIPT Title + PAID Badge
+  const receiptLabel = 'RECEIPT';
+  const receiptLabelW = fontBold.widthOfTextAtSize(receiptLabel, 22);
+  page.drawText(receiptLabel, {
+    x: width - margin - receiptLabelW,
+    y: headerTop - 22,
     size: 22,
     font: fontBold,
     color: navy,
@@ -165,7 +165,7 @@ export async function generateVisionaryInvoicePdf(data: InvoiceData): Promise<Bu
   const badgeH = 18;
   page.drawRectangle({
     x: width - margin - badgeW,
-    y: headerTop - 42,
+    y: headerTop - 48,
     width: badgeW,
     height: badgeH,
     color: greenBg,
@@ -173,20 +173,10 @@ export async function generateVisionaryInvoicePdf(data: InvoiceData): Promise<Bu
   const paidW = fontBold.widthOfTextAtSize('PAID', 9);
   page.drawText('PAID', {
     x: width - margin - badgeW / 2 - paidW / 2,
-    y: headerTop - 36,
+    y: headerTop - 42,
     size: 9,
     font: fontBold,
     color: greenText,
-  });
-
-  const invNoText = safeText(data.invoiceNumber);
-  const invNoW = fontBold.widthOfTextAtSize(invNoText, 9);
-  page.drawText(invNoText, {
-    x: width - margin - invNoW,
-    y: headerTop - 57,
-    size: 9,
-    font: fontBold,
-    color: darkText,
   });
 
   // Divider below Header
@@ -533,7 +523,7 @@ export async function generateVisionaryInvoicePdf(data: InvoiceData): Promise<Bu
     color: borderGray,
   });
   page.drawText(
-    'This is an official computer-generated invoice issued by Visionary Women(TM). No physical signature is required.',
+    'This is an official computer-generated payment receipt issued by Visionary Women(TM). No physical signature is required.',
     {
       x: margin,
       y: 42,
