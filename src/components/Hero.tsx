@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import { ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
 
 interface HeroProps {
@@ -25,58 +24,56 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
   return (
     <section
       ref={heroRef}
-      className="relative pt-24 pb-12 sm:pt-28 sm:pb-14 lg:pt-32 lg:pb-16 bg-white overflow-hidden flex items-center"
+      className="relative pt-20 pb-10 sm:pt-24 sm:pb-12 lg:pt-24 lg:pb-14 bg-white overflow-hidden flex items-center"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
 
           {/* Left: Text */}
-          <div className="lg:col-span-6 space-y-5 sm:space-y-6 text-center lg:text-left order-2 lg:order-1">
+          <div className="lg:col-span-6 space-y-4 sm:space-y-5 text-center lg:text-left order-2 lg:order-1">
 
             {/* Label */}
             <div className="hero-label inline-flex items-center justify-center lg:justify-start">
-              <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] text-brand-muted">
-                Women-Led Professional Services · Surat &amp; Pune
+              <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-brand-bgAlt border border-brand-border text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-brand-navy">
+                Women-Led CA, Tax &amp; Advisory
               </span>
             </div>
 
             {/* Headline */}
-            <h1 className="hero-display-heading">
-              <span className="hero-line block">Professional Services.</span>
+            <h1 className="font-bold text-brand-navy tracking-tight text-[2.25rem] sm:text-[2.85rem] lg:text-[3.45rem] xl:text-[3.85rem] leading-[1.06]">
+              <span className="hero-line block">Financial Excellence.</span>
               <span className="hero-line block text-brand-goldDisplay">Built Around</span>
               <span className="hero-line block">People.</span>
             </h1>
 
             {/* Description */}
-            <p className="hero-desc text-base lg:text-lg text-brand-muted leading-relaxed max-w-xl mx-auto lg:mx-0">
-              Visionary Women provides accounting, taxation, compliance, and financial advisory
-              services to businesses, while creating flexible professional opportunities for
-              qualified women.
+            <p className="hero-desc text-base sm:text-[17px] lg:text-lg text-brand-muted leading-relaxed max-w-xl mx-auto lg:mx-0">
+              Visionary Women delivers accounting, taxation, compliance, and financial advisory
+              to businesses, while creating flexible growth opportunities for qualified women.
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-1">
               <button
                 onClick={() => onOpenContact('business')}
-                className="hero-cta btn-gold flex items-center justify-center space-x-2 py-3.5 px-6 sm:px-7 text-sm sm:text-base"
+                className="hero-cta btn-gold flex items-center justify-center py-3.5 px-7 text-sm sm:text-base font-bold"
               >
                 <span>For Businesses</span>
-                <ArrowRight className="w-4 h-4 flex-shrink-0" />
               </button>
               <button
                 onClick={() => onOpenContact('professional')}
-                className="hero-cta btn-navy-ghost flex items-center justify-center space-x-2 py-3.5 px-6 sm:px-7 text-sm sm:text-base"
+                className="hero-cta btn-navy-ghost flex items-center justify-center py-3.5 px-7 text-sm sm:text-base font-bold"
               >
                 <span>For Women Professionals</span>
               </button>
             </div>
 
             {/* Trust notes */}
-            <div className="hero-cta flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 pt-1">
+            <div className="hero-cta flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 pt-3 border-t border-brand-border/70 max-w-md mx-auto lg:mx-0">
               {['Community', 'Network', 'Upskill', 'Grow'].map((item) => (
-                <div key={item} className="flex items-center space-x-1.5">
+                <div key={item} className="flex items-center space-x-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-gold flex-shrink-0" />
-                  <span className="text-xs sm:text-sm text-brand-navy font-medium">{item}</span>
+                  <span className="text-xs sm:text-sm text-brand-navy font-semibold">{item}</span>
                 </div>
               ))}
             </div>
@@ -84,17 +81,17 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
 
           {/* Right: Seamless Hero Video */}
           <div className="hero-image lg:col-span-6 flex justify-center items-center order-1 lg:order-2">
-            <div className="relative w-full max-w-[290px] sm:max-w-[350px] md:max-w-[380px] lg:max-w-[400px] xl:max-w-[420px] aspect-[4/5] overflow-hidden mx-auto">
+            <div className="relative w-full max-w-[300px] sm:max-w-[360px] md:max-w-[390px] lg:max-w-[430px] xl:max-w-[460px] aspect-[4/5] overflow-hidden mx-auto">
               <video
                 src="/assets/hero-showcase.mp4"
-                width={420}
-                height={525}
+                width={460}
+                height={575}
                 autoPlay
                 loop
                 muted
                 playsInline
                 preload="metadata"
-                aria-label="Visionary Women women-led accounting, taxation, and advisory services showcase"
+                aria-label="Visionary Women women-led accounting, taxation, and advisory showcase"
                 className="w-full h-full object-cover object-[50%_62%] mix-blend-multiply"
               />
             </div>
