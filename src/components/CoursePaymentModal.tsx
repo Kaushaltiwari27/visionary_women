@@ -1013,8 +1013,11 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                       <Receipt className="w-3.5 h-3.5 text-brand-goldText" />
                       <span>Enter your GST Number (Optional)</span>
                     </label>
-                    {gstStatus === 'fetched' && (
-                      <span className="text-[11px] font-bold text-emerald-700">Auto-fetched</span>
+                    {(gstStatus === 'fetched' || gstStatus === 'partial') && (
+                      <span className="text-[11px] font-bold text-emerald-700 flex items-center gap-1">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        {gstStatus === 'fetched' ? 'Auto-fetched' : 'Valid GSTIN'}
+                      </span>
                     )}
                   </div>
                   <div className="flex gap-2">
@@ -1044,14 +1047,10 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                       {gstStatus === 'loading' ? 'Fetching...' : 'Fetch Details'}
                     </button>
                   </div>
-                  {gstMessage && (
+                  {gstMessage && gstStatus !== 'partial' && (
                     <p
                       className={`text-[11px] font-medium ${
-                        gstStatus === 'invalid'
-                          ? 'text-red-700'
-                          : gstStatus === 'fetched'
-                            ? 'text-emerald-700'
-                            : 'text-amber-700'
+                        gstStatus === 'invalid' ? 'text-red-700' : 'text-emerald-700'
                       }`}
                     >
                       {gstMessage}
