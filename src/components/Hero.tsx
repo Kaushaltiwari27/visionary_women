@@ -34,14 +34,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
 
             {/* Label */}
             <div className="hero-label inline-flex items-center justify-center lg:justify-start">
-              <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-brand-bgAlt border border-brand-border text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-brand-navy">
-                Women-Led CA, Tax &amp; Advisory
+              <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] text-brand-muted">
+                Women-Led Professional Services
               </span>
             </div>
 
             {/* Headline */}
-            <h1 className="font-bold text-brand-navy tracking-tight text-[2.25rem] sm:text-[2.85rem] lg:text-[3.45rem] xl:text-[3.85rem] leading-[1.06]">
-              <span className="hero-line block">Financial Excellence.</span>
+            <h1 className="font-bold text-brand-navy tracking-tight text-[2.65rem] sm:text-[3.35rem] lg:text-[4rem] xl:text-[4.4rem] leading-[1.06]">
               <span className="hero-line block text-brand-goldDisplay">Built Around</span>
               <span className="hero-line block">People.</span>
             </h1>
