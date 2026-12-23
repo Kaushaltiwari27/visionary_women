@@ -72,7 +72,7 @@ const VERIFIED_COURSE_PDFS: ChatAttachment[] = [
   },
   {
     type: 'pdf',
-    title: 'QuickBooks Online (QBO) Training',
+    title: 'QuickBooks',
     url: '/courses/quickbooks-online-training.pdf',
     fileName: 'Course_Outline_QBO.pdf',
     subtitle: 'Course Outline PDF',
@@ -393,7 +393,7 @@ function buildKnowledgeBase(): KnowledgeEntry[] {
     ],
     boostPhrases: ['what courses', 'all courses', 'courses and fees', 'training programs', 'course fees'],
     answer:
-      `We offer **${allCourses.length} practical courses** including our **LIVE Jan 2027 Batch: U.S. Taxation for Individuals (Form 1040)**, AI Automation, Cloud Accounting (QBO/Xero/US), Power BI, Accounts Finalization & GST — with **50% OFF** for SkillBridge Members.`,
+      `We offer **${allCourses.length} practical courses** including our **LIVE Jan 2027 Batch: U.S. Taxation for Individuals (Form 1040)**, AI Automation, Cloud Accounting (QuickBooks/Xero/US), Power BI, Accounts Finalization & GST — with **50% OFF** for SkillBridge Members.`,
     actions: [
       { label: 'Browse All Courses', targetSection: 'courses' },
       { label: 'Register Form', url: USEFUL_LINKS[0]?.url },

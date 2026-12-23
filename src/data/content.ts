@@ -306,14 +306,14 @@ export const GOALS_DATA: GoalItem[] = [
   {
     number: "02",
     title: "Provide Equal Opportunities for Professional Growth",
-    description: "Create an empowering launchpad where women professionals can access modern career advancement tools, executive mentorship, and continuous learning resources to excel in their chosen financial disciplines.",
-    highlight: "Equal access to marquee engagements without compromising personal life"
+    description: "Give women professionals practical tools, senior mentorship, and steady learning so they can grow in finance on their own terms.",
+    highlight: "Equal access to quality engagements without compromising personal life"
   },
   {
     number: "03",
     title: "Build a Thriving Community",
-    description: "Develop an authentic, supportive sisterhood offering women in the profession emotional backing, upskilling workshops, and technical guidance while promoting cross-city networking and best-practice exchanges.",
-    highlight: "Mentorship, peer support, and holistic career resilience"
+    description: "Build a genuine, supportive sisterhood offering women in the profession practical backing, upskilling workshops, and technical guidance across cities.",
+    highlight: "Mentorship, peer support, and long-term career confidence"
   }
 ];
 
@@ -339,7 +339,7 @@ export const FUTURE_PLAN_DATA: FuturePlanItem[] = [
   {
     step: "04",
     title: "Advancing Women in Leadership",
-    description: "Empowering qualified women CAs, CSs, and CMAs to ascend into Board Member, Independent Director, and Virtual CFO leadership roles across India Inc.",
+    description: "Helping qualified women CAs, CSs, and CMAs step into Board Member, Independent Director, and Virtual CFO roles across Indian businesses.",
     tag: "C-Suite Impact"
   }
 ];

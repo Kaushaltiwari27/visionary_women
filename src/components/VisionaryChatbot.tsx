@@ -206,7 +206,7 @@ export const VisionaryChatbot: React.FC<VisionaryChatbotProps> = ({ onOpenContac
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
                   <h3 className="text-sm font-bold tracking-tight text-white truncate">
-                    Visionary AI
+                    Visionary Women Helpdesk
                   </h3>
                   <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-white/[0.08] border border-white/10 text-[9px] font-semibold uppercase tracking-wider text-emerald-300">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />

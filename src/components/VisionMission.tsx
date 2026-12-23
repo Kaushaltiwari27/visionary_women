@@ -83,7 +83,7 @@ export const VisionMission: React.FC = () => {
                 Our Vision
               </span>
               <h3 className="text-lg sm:text-xl font-bold text-brand-navy">
-                Flexible work. Uncompromising standards. Led by women.
+                Flexible work. High standards. Led by women.
               </h3>
             </div>
             <blockquote className="text-brand-muted leading-relaxed border-l-2 border-brand-navy pl-4 py-1 text-sm italic mt-auto">
