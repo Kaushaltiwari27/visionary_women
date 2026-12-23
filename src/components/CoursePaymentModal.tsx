@@ -24,6 +24,7 @@ import {
   Lock,
   KeyRound,
   Globe,
+  Receipt,
 } from 'lucide-react';
 import { CourseItem } from '../data/courses';
 
@@ -1003,6 +1004,58 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                       </div>
                     </div>
                   </div>
+                </div>
+
+                {/* Optional GST Number Auto-Fetch Section */}
+                <div className="rounded-xl border border-brand-border bg-brand-bgAlt/70 p-3 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <label htmlFor="pay-student-gstin" className="text-xs font-semibold text-brand-navy flex items-center gap-1.5">
+                      <Receipt className="w-3.5 h-3.5 text-brand-goldText" />
+                      <span>Enter your GST Number (Optional)</span>
+                    </label>
+                    {(gstStatus === 'fetched' || gstStatus === 'partial') && (
+                      <span className="text-[11px] font-bold text-emerald-700 flex items-center gap-1">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        {gstStatus === 'fetched' ? 'Auto-fetched' : 'Valid GSTIN'}
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex gap-2">
+                    <input
+                      id="pay-student-gstin"
+                      type="text"
+                      maxLength={15}
+                      value={gstin}
+                      onChange={(e) => {
+                        const val = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 15);
+                        setGstin(val);
+                        setGstStatus('idle');
+                        setGstMessage('');
+                        if (val.length === 15) {
+                          handleGstLookup(val);
+                        }
+                      }}
+                      placeholder="15-digit GSTIN (e.g. 24ABCDE1234F1Z5)"
+                      className="flex-1 px-3 py-2 rounded-lg border border-brand-border bg-white text-xs sm:text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-brand-navy/20"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleGstLookup()}
+                      disabled={!gstin.trim() || gstStatus === 'loading'}
+                      className="px-3.5 py-2 rounded-lg bg-brand-navy text-white text-xs font-bold hover:bg-brand-navy/90 transition-colors disabled:opacity-50 whitespace-nowrap"
+                    >
+                      {gstStatus === 'loading' ? 'Fetching...' : 'Fetch Details'}
+                    </button>
+                  </div>
+                  {gstMessage && gstStatus !== 'partial' && (
+                    <p
+                      className={`text-[11px] font-medium ${
+                        gstStatus === 'invalid' ? 'text-red-700' : 'text-emerald-700'
+                      }`}
+                    >
+                      {gstMessage}
+                    </p>
+                  )}
                 </div>
 
                 <div>

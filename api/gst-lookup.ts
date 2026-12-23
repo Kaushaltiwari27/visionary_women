@@ -81,6 +81,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             pradr?: {
               adr?: string;
               addr?: {
+                flno?: string;
                 bno?: string;
                 bnm?: string;
                 st?: string;
@@ -96,14 +97,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         if (json?.flag && json.data) {
           const d = json.data;
           const addrObj = d.pradr?.addr;
-          const streetParts = [addrObj?.bno, addrObj?.bnm, addrObj?.st, addrObj?.loc]
-            .map((s) => (s || '').trim())
-            .filter(Boolean);
-          const streetAddress = streetParts.join(', ') || (d.pradr?.adr || '').trim();
           const city = (addrObj?.dst || addrObj?.loc || '').trim();
           const st = (addrObj?.stcd || stateName).trim();
           const cityState = [city, st].filter(Boolean).join(', ');
           const pinCode = (addrObj?.pncd || '').trim();
+          const rawAdr = (d.pradr?.adr || '').trim();
+          const streetParts = [addrObj?.flno, addrObj?.bno, addrObj?.bnm, addrObj?.st, addrObj?.loc]
+            .map((s) => (s || '').trim())
+            .filter((s) => Boolean(s) && s !== '0');
+          const streetAddress = rawAdr || streetParts.join(', ');
           const firmName = (d.tradeNam || d.lgnm || '').trim();
 
           return res.status(200).json({
