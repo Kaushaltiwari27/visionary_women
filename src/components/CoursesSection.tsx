@@ -16,7 +16,7 @@ import {
   ChevronsUpDown,
   CreditCard
 } from 'lucide-react';
-import { COURSE_SECTIONS, CourseItem } from '../data/courses';
+import { COURSE_SECTIONS, CourseItem, isCourseLive } from '../data/courses';
 import { CoursePaymentModal } from './CoursePaymentModal';
 
 interface CoursesSectionProps {
@@ -167,12 +167,12 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
 
   // Surface live batches first in the "All Courses" view
   const allCourses: CourseWithTrack[] = [
-    ...rawCourses.filter((c) => c.isLive),
-    ...rawCourses.filter((c) => !c.isLive),
+    ...rawCourses.filter((c) => isCourseLive(c)),
+    ...rawCourses.filter((c) => !isCourseLive(c)),
   ];
 
-  const liveCourses = allCourses.filter((c) => c.isLive);
-  const preRecordedCourses = allCourses.filter((c) => !c.isLive);
+  const liveCourses = allCourses.filter((c) => isCourseLive(c));
+  const preRecordedCourses = allCourses.filter((c) => !isCourseLive(c));
 
   const visibleCourses =
     activeFilter === 'live'
@@ -314,6 +314,9 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
           {visibleCourses.map((course) => {
             const isOpen = expandedIds.includes(course.id);
             const isPriceOnRequest = course.price.toLowerCase().includes('request');
+            const isLive = isCourseLive(course);
+            const displayMode =
+              !isLive && course.isLive ? 'Pre-recorded · Self-Paced' : course.mode;
 
             return (
               <div
@@ -461,7 +464,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                         </div>
                         <div className="flex items-center space-x-2 text-xs sm:text-sm text-brand-muted">
                           <Monitor className="w-4 h-4 text-brand-navy flex-shrink-0" />
-                          <span>{course.mode}</span>
+                          <span>{displayMode}</span>
                         </div>
                         <div className="flex items-center space-x-2 text-xs sm:text-sm text-brand-muted">
                           <Video className="w-4 h-4 text-brand-gold flex-shrink-0" />
@@ -487,11 +490,13 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                         </div>
                       </div>
 
-                      {/* Certification */}
-                      <div className="flex items-center space-x-2.5 text-xs sm:text-sm text-brand-muted bg-brand-bgAlt px-3.5 py-2.5 rounded-lg border border-brand-border/60">
-                        <Award className="w-4 h-4 text-brand-gold flex-shrink-0" />
-                        <span>{course.certification}</span>
-                      </div>
+                      {/* Certification (only shown for active Live batches; hidden for Pre-recorded) */}
+                      {isLive && course.certification && (
+                        <div className="flex items-center space-x-2.5 text-xs sm:text-sm text-brand-muted bg-brand-bgAlt px-3.5 py-2.5 rounded-lg border border-brand-border/60">
+                          <Award className="w-4 h-4 text-brand-gold flex-shrink-0" />
+                          <span>{course.certification}</span>
+                        </div>
+                      )}
 
                       {/* Actions */}
                       <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">

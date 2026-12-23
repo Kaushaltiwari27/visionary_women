@@ -13,9 +13,25 @@ export interface CourseItem {
   badge?: string;
   isNewBatch?: boolean;
   isLive?: boolean;
+  liveEndDate?: string;
   registrationUrl?: string;
   posterUrl?: string;
   batchSchedule?: string;
+}
+
+/**
+ * Returns true only while a course is marked live and its liveEndDate (if set) has not passed.
+ * Once liveEndDate passes, the course automatically transitions to Pre-recorded.
+ */
+export function isCourseLive(course: CourseItem): boolean {
+  if (!course.isLive) return false;
+  if (course.liveEndDate) {
+    const endMs = new Date(course.liveEndDate).getTime();
+    if (!Number.isNaN(endMs) && Date.now() > endMs) {
+      return false;
+    }
+  }
+  return true;
 }
 
 export interface CourseSectionGroup {
@@ -45,6 +61,8 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
         priceNote: '50% OFF SkillBridge · 25% OFF Wing Members',
         badge: 'New Batch · Dec 2026',
         isNewBatch: true,
+        isLive: true,
+        liveEndDate: '2026-12-29T22:00:00+05:30',
         registrationUrl: 'https://forms.gle/RpC56F3YVjki3iZZ8',
         posterUrl: '/assets/ai-finance-level2-poster.jpg',
         batchSchedule: 'Dec 21 (Mon), 22 (Tue), 23 (Wed), 28 (Mon), 29 (Tue) · 8:00 – 10:00 PM',
@@ -137,6 +155,7 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
         badge: 'New Batch · Jan 2027',
         isNewBatch: true,
         isLive: true,
+        liveEndDate: '2027-01-15T22:00:00+05:30',
         posterUrl: '/assets/us-taxation-individuals-poster.jpg',
         batchSchedule: '4 – 15 Jan 2027 (Mon – Fri) · 8:00 – 10:00 PM IST · 20 Hours',
         highlights: [
