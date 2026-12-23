@@ -1,5 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Send, CheckCircle2, Building2, UserCheck, ShieldCheck, Loader2 } from 'lucide-react';
+import {
+  WHATSAPP_COUNTRY_CODES,
+  COUNTRIES,
+  getWhatsappPlaceholder,
+} from '../data/countries';
 
 interface ContactSectionProps {
   initialMode?: string;
@@ -8,7 +13,7 @@ interface ContactSectionProps {
 }
 
 type FormData = {
-  name: string; email: string; phone: string; company: string;
+  name: string; email: string; whatsappCode: string; phone: string; country: string; company: string;
   qualification: string; expertise: string; service: string; message: string;
 };
 
@@ -18,7 +23,7 @@ const DEFAULT_GOOGLE_SHEETS_URL =
 export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'business', initialService = '', triggerKey = 0 }) => {
   const [formType, setFormType] = useState<string>(initialMode);
   const [formData, setFormData] = useState<FormData>({
-    name: '', email: '', phone: '', company: '',
+    name: '', email: '', whatsappCode: '+91', phone: '', country: 'India', company: '',
     qualification: '', expertise: '', service: initialService || '', message: '',
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -53,7 +58,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
     const errs: Record<string, string> = {};
     if (!formData.name.trim()) errs.name = 'Name is required';
     if (!formData.email.trim() || !/\S+@\S+\.\S+/.test(formData.email)) errs.email = 'Valid email required';
-    if (!formData.phone.trim() || !/^[0-9+ \-]{8,15}$/.test(formData.phone.trim())) errs.phone = 'Valid phone number required';
+    if (!formData.phone.trim() || !/^[0-9() \-]{7,18}$/.test(formData.phone.trim())) errs.phone = 'Valid WhatsApp number required';
     if (formType === 'business') {
       if (!formData.service.trim()) errs.service = 'Please select a service';
     } else {
@@ -104,12 +109,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
           formType,
           name: formData.name.trim(),
           email: formData.email.trim(),
-          phone: formData.phone.trim(),
+          phone: `${formData.whatsappCode} ${formData.phone.trim()}`.trim(),
+          country: formData.country,
           company: formType === 'business' ? formData.company.trim() : '',
           service: formType === 'business' ? formData.service.trim() : '',
           qualification: formType === 'professional' ? formData.qualification.trim() : '',
           expertise: formType === 'professional' ? formData.expertise.trim() : '',
-          message: formData.message.trim() || '-',
+          message: `Country: ${formData.country}${formData.message.trim() ? ` | ${formData.message.trim()}` : ''}`,
         }),
       });
 
@@ -140,7 +146,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
     setIsSubmitted(false);
     setSubmitError(null);
     setSubmissionMeta(null);
-    setFormData({ name: '', email: '', phone: '', company: '', qualification: '', expertise: '', service: '', message: '' });
+    setFormData({ name: '', email: '', whatsappCode: '+91', phone: '', country: 'India', company: '', qualification: '', expertise: '', service: '', message: '' });
     setErrors({});
   };
 
@@ -264,20 +270,52 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                   <div>
-                    <label htmlFor="contact-phone" className={lc}>Phone Number *</label>
-                    <input
-                      id="contact-phone"
-                      type="tel"
-                      autoComplete="tel"
-                      value={formData.phone}
-                      onChange={(e) => updateField('phone', e.target.value)}
-                      placeholder="+91 94089 67987"
-                      aria-invalid={Boolean(errors.phone)}
-                      aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
-                      className={ic('phone')}
-                    />
+                    <label htmlFor="contact-phone" className={lc}>WhatsApp Number *</label>
+                    <div className="flex gap-2">
+                      <select
+                        aria-label="WhatsApp country code"
+                        value={formData.whatsappCode}
+                        onChange={(e) => updateField('whatsappCode', e.target.value)}
+                        className="w-[112px] min-h-[48px] border border-brand-border rounded-lg px-2 py-2.5 text-xs font-semibold text-brand-text bg-white focus:outline-none focus:ring-2 focus:border-brand-navy focus:ring-brand-navy/10"
+                      >
+                        {WHATSAPP_COUNTRY_CODES.map((c) => (
+                          <option key={`${c.code}-${c.label}`} value={c.code}>
+                            {c.label}
+                          </option>
+                        ))}
+                      </select>
+                      <input
+                        id="contact-phone"
+                        type="tel"
+                        autoComplete="tel"
+                        value={formData.phone}
+                        onChange={(e) => updateField('phone', e.target.value)}
+                        placeholder={getWhatsappPlaceholder(formData.whatsappCode)}
+                        aria-invalid={Boolean(errors.phone)}
+                        aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
+                        className={ic('phone')}
+                      />
+                    </div>
                     {errors.phone && <p id="contact-phone-error" className="text-xs text-red-600 mt-1">{errors.phone}</p>}
                   </div>
+                  <div>
+                    <label htmlFor="contact-country" className={lc}>Country *</label>
+                    <select
+                      id="contact-country"
+                      value={formData.country}
+                      onChange={(e) => updateField('country', e.target.value)}
+                      className={ic('country')}
+                    >
+                      {COUNTRIES.map((c) => (
+                        <option key={c} value={c}>
+                          {c}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                   {formType === 'business' ? (
                     <div>
                       <label htmlFor="contact-company" className={lc}>Company / Firm Name</label>
@@ -299,6 +337,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
                       {errors.qualification && <p id="contact-qualification-error" className="text-xs text-red-600 mt-1">{errors.qualification}</p>}
                     </div>
                   )}
+                  <div className="hidden sm:block" />
                 </div>
 
                 {formType === 'business' ? (
