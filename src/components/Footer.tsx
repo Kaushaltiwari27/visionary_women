@@ -42,7 +42,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
                 <div className="font-bold text-white tracking-wide text-sm flex items-start">
                   VISIONARY WOMEN<sup className="text-[9px] font-bold text-brand-gold ml-0.5 leading-none">™</sup>
                 </div>
-                <div className="text-xs text-white/75 mt-0.5 font-medium">Professional Services</div>
+                <div className="text-xs text-brand-gold/90 mt-0.5 font-medium italic">
+                  &ldquo;{BRAND_INFO.tagline}&rdquo;
+                </div>
               </div>
             </div>
 
@@ -51,10 +53,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
               and financial advisory services to businesses, while creating flexible opportunities
               for qualified women professionals.
             </p>
-
-            <div className="text-xs text-white/70 italic font-medium">
-              "{BRAND_INFO.tagline}"
-            </div>
 
             {/* Social Links */}
             <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -104,7 +102,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
               </a>
               <div className="flex items-start space-x-2 text-xs text-white/75">
                 <MapPin className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />
-                <span>Surat | Pune · {BRAND_INFO.address}</span>
+                <span>Surat HO (Head Office) · {BRAND_INFO.address}</span>
               </div>
             </div>
           </div>
