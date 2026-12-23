@@ -47,8 +47,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
 
             {/* Description */}
             <p className="hero-desc text-base sm:text-[17px] lg:text-lg text-brand-muted leading-relaxed max-w-xl mx-auto lg:mx-0">
-              We handle accounting, tax, and compliance for businesses while helping qualified
-              women build flexible, meaningful careers.
+              We deliver reliable accounting, GST, income tax, ROC compliance, and Virtual CFO
+              advisory for growing businesses, while opening flexible, remote-first career paths for
+              qualified women CAs, CSs, CMAs, and finance professionals. Through practical training
+              and an active peer network, we help women upskill, collaborate, and grow with
+              confidence.
             </p>
 
             {/* CTAs */}
