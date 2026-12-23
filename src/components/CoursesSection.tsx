@@ -223,7 +223,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
               Practical Courses &amp; Workshops
             </h2>
             <p className="text-brand-muted leading-relaxed text-sm sm:text-base">
-              100% practical, online certificate courses designed for Chartered Accountants,
+              100% practical, online and pre-recorded certificate courses designed for Chartered Accountants,
               finance professionals, students, and women restarting or scaling their careers.
             </p>
           </div>
@@ -387,7 +387,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                       <div className="flex flex-wrap items-center gap-2">
                         {course.isLive ? (
                           <span
-                            className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold uppercase tracking-wider shadow-sm flex-shrink-0"
+                            className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold uppercase tracking-wider shadow-sm flex-shrink-0 animate-[pulse_1.2s_ease-in-out_infinite]"
                             aria-label="Live Batch"
                           >
                             <span className="relative flex h-2 w-2">

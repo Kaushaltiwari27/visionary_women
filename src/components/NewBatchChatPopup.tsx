@@ -92,7 +92,7 @@ export const NewBatchChatPopup: React.FC = () => {
             {/* Top Status Row + Close */}
             <div className="flex items-center justify-between gap-2">
               <div className="inline-flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold uppercase tracking-wider shadow-sm animate-[pulse_1.2s_ease-in-out_infinite]">
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-85" />
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
@@ -214,7 +214,7 @@ export const NewBatchChatPopup: React.FC = () => {
           className="group inline-flex items-center gap-2.5 pl-3 pr-4 py-2 rounded-full bg-gradient-to-r from-[#0f1f3d] to-brand-navy text-white border border-brand-gold/60 shadow-[0_12px_30px_-6px_rgba(15,31,61,0.5)] hover:scale-[1.03] transition-transform"
           aria-label="Open New Batch Countdown & Registration"
         >
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-600 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-sm flex-shrink-0">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-600 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-sm flex-shrink-0 animate-[pulse_1.2s_ease-in-out_infinite]">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-85" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
