@@ -52,7 +52,7 @@ export const BRAND_INFO = {
   phone: "+91 9408967987",
   email: "visionarywomen1809@gmail.com",
   locations: ["Surat", "Pune"],
-  address: "408-415, Homeland City, Piplod, Surat 395007",
+  address: "B-11, 408-415, Workspace & Co., Homeland City, University Rd, Piplod, Surat, Gujarat 395007",
   // Statistics to be updated with verified data:
   stats: {
     clientsServed: null,

@@ -135,10 +135,10 @@ export async function generateVisionaryInvoicePdf(data: InvoiceData): Promise<Bu
     font: fontBold,
     color: goldText,
   });
-  page.drawText('408-415, Homeland City, Piplod, Surat - 395007', {
+  page.drawText('B-11, 408-415, Workspace & Co., Homeland City, University Rd, Piplod, Surat, Gujarat 395007', {
     x: brandTextX,
     y: headerTop - 45,
-    size: 8,
+    size: 7.3,
     font: fontRegular,
     color: mutedText,
   });
