@@ -381,6 +381,15 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                           <Clock className="w-3 h-3 text-brand-gold flex-shrink-0" />
                           <span>{displayDuration}</span>
                         </span>
+                        {!isLive && (
+                          <>
+                            <span className="text-brand-border">•</span>
+                            <span className="inline-flex items-center gap-1 text-brand-navy/80 font-medium">
+                              <Video className="w-3 h-3 text-brand-gold flex-shrink-0" />
+                              <span>30-Day Course Recording</span>
+                            </span>
+                          </>
+                        )}
                         <span className="hidden md:inline text-brand-border">•</span>
                         <span className="hidden md:inline">{course.trackTitle}</span>
                       </div>
