@@ -34,8 +34,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
           <div className="lg:col-span-6 space-y-5 sm:space-y-6 text-center lg:text-left order-2 lg:order-1">
 
             {/* Label */}
-            <div className="hero-label inline-flex items-center justify-center lg:justify-start space-x-2.5">
-              <span className="w-6 sm:w-8 h-[2px] bg-brand-gold flex-shrink-0" />
+            <div className="hero-label inline-flex items-center justify-center lg:justify-start">
               <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] text-brand-muted">
                 Women-Led Professional Services · Surat &amp; Pune
               </span>

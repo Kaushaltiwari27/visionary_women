@@ -67,7 +67,6 @@ export const FounderPerspective: React.FC = () => {
                     "{founder.quote}"
                   </blockquote>
                 </div>
-                <div className="accent-line" />
                 <div className="bg-brand-bgAlt rounded-xl p-4 sm:p-5 border border-brand-border">
                   <div className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-muted mb-2">Our Vision for India</div>
                   <p className="text-xs sm:text-sm text-brand-text leading-relaxed">"{founder.visionQuote}"</p>

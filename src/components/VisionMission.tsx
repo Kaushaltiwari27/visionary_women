@@ -68,7 +68,6 @@ export const VisionMission: React.FC = () => {
                 Deliver professional services. Create opportunities.
               </h3>
             </div>
-            <div className="accent-line" />
             <blockquote className="text-brand-muted leading-relaxed border-l-2 border-brand-gold pl-4 py-1 text-sm italic mt-auto">
               "To empower women professionals and deliver exceptional outsourced solutions to businesses through flexible, remote work opportunities."
             </blockquote>
@@ -87,7 +86,6 @@ export const VisionMission: React.FC = () => {
                 Flexible work. Uncompromising standards. Led by women.
               </h3>
             </div>
-            <div className="accent-line" />
             <blockquote className="text-brand-muted leading-relaxed border-l-2 border-brand-navy pl-4 py-1 text-sm italic mt-auto">
               "To build a recognized, women-led platform where qualified professionals can access equal opportunities while balancing personal and professional responsibilities."
             </blockquote>

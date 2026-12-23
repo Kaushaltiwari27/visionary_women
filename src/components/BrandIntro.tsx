@@ -38,7 +38,6 @@ export const BrandIntro: React.FC<BrandIntroProps> = ({ onOpenContact }) => {
                 Professional services, delivered with purpose.
               </h2>
             </div>
-            <div className="accent-line" />
             <div className="about-paras space-y-4 text-brand-muted leading-relaxed text-sm sm:text-base">
               <p className="about-para">
                 Visionary Women™ is a Surat and Pune-based professional services firm led by{' '}

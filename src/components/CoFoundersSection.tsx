@@ -101,8 +101,6 @@ export const CoFoundersSection: React.FC = () => {
                       {person.summary}
                     </p>
 
-                    <div className="accent-line" />
-
                     <div className="space-y-2.5">
                       <div className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-muted">
                         Profile & Expertise

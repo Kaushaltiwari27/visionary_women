@@ -142,11 +142,6 @@
     }
   }
 
-  /* Gold accent line */
-  .accent-line {
-    @apply w-12 h-[3px] bg-brand-gold rounded-full;
-  }
-
   /* Divider */
   .divider {
     @apply border-t border-brand-border;

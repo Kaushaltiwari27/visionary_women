@@ -95,7 +95,6 @@ export const WomenEmpowerment: React.FC<WomenEmpowermentProps> = ({ onOpenContac
                 Continue your career on your own terms.
               </h2>
             </div>
-            <div className="accent-line" />
             <p className="text-sm sm:text-base text-brand-muted leading-relaxed">
               Visionary Women connects qualified women professionals with flexible work
               opportunities in accounting, taxation, compliance, and related professional

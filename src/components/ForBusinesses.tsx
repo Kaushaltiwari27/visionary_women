@@ -44,7 +44,6 @@ export const ForBusinesses: React.FC<ForBusinessesProps> = ({ onOpenContact }) =
                 Reliable professional support for your business.
               </h2>
             </div>
-            <div className="accent-line" />
             <p className="text-sm sm:text-base text-brand-muted leading-relaxed">
               We help businesses manage accounting, taxation, compliance, and financial
               reporting through experienced professionals. Whether you are a startup,
