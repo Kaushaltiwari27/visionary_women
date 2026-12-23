@@ -13,8 +13,6 @@ import {
   Video,
   BadgePercent,
   ExternalLink,
-  Search,
-  X,
   ChevronsUpDown,
   CreditCard
 } from 'lucide-react';
@@ -141,8 +139,7 @@ interface CourseWithTrack extends CourseItem {
 export const CoursesSection: React.FC<CoursesSectionProps> = ({
   onOpenContact,
 }) => {
-  const [activeTrack, setActiveTrack] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [activeFilter, setActiveFilter] = useState<'all' | 'live' | 'pre-recorded'>('all');
   const [expandedIds, setExpandedIds] = useState<string[]>([
     'us-taxation-individuals',
     'ai-finance-professionals-level-2',
@@ -174,23 +171,15 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
     ...rawCourses.filter((c) => !c.isLive),
   ];
 
-  const trackFilteredCourses =
-    activeTrack === 'all'
-      ? allCourses
-      : allCourses.filter((c) => {
-          const group = COURSE_SECTIONS.find((g) => g.id === activeTrack);
-          return group?.courses.some((gc) => gc.id === c.id);
-        });
+  const liveCourses = allCourses.filter((c) => c.isLive);
+  const preRecordedCourses = allCourses.filter((c) => !c.isLive);
 
-  const normalizedQuery = searchQuery.trim().toLowerCase();
-  const visibleCourses = normalizedQuery
-    ? trackFilteredCourses.filter(
-        (c) =>
-          c.title.toLowerCase().includes(normalizedQuery) ||
-          c.subtitle.toLowerCase().includes(normalizedQuery) ||
-          c.trackTitle.toLowerCase().includes(normalizedQuery)
-      )
-    : trackFilteredCourses;
+  const visibleCourses =
+    activeFilter === 'live'
+      ? liveCourses
+      : activeFilter === 'pre-recorded'
+        ? preRecordedCourses
+        : allCourses;
 
   const allVisibleExpanded =
     visibleCourses.length > 0 && visibleCourses.every((c) => expandedIds.includes(c.id));
@@ -212,7 +201,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
   return (
     <section
       id="courses"
-      className="section-padding bg-white scroll-mt-20 border-t border-brand-border"
+      className="section-padding bg-white scroll-mt-20"
     >
       <div className="section-container">
         {/* Clean Centered / Balanced Header */}
@@ -259,76 +248,53 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
           </a>
         </div>
 
-        {/* Clean Segmented Filter Tabs */}
-        <div
-          role="tablist"
-          aria-label="Course tracks"
-          className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-4 border-b border-brand-border"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTrack === 'all'}
-            onClick={() => {
-              setActiveTrack('all');
-              setExpandedIds([]);
-            }}
-            className={`min-h-[48px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
-              activeTrack === 'all'
-                ? 'bg-brand-navy text-white shadow-sm'
-                : 'text-brand-muted hover:text-brand-navy hover:bg-brand-bgAlt'
-            }`}
+        {/* Clean Page-Wise 3-Tab Filter + Expand/Collapse Bar */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div
+            role="tablist"
+            aria-label="Course format filter"
+            className="grid grid-cols-3 gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-brand-bgAlt w-full md:max-w-xl"
           >
-            All Courses ({allCourses.length})
-          </button>
-          {COURSE_SECTIONS.map((group) => (
-            <button
-              key={group.id}
-              type="button"
-              role="tab"
-              aria-selected={activeTrack === group.id}
-              onClick={() => {
-                setActiveTrack(group.id);
-                setExpandedIds([]);
-              }}
-              className={`min-h-[48px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
-                activeTrack === group.id
-                  ? 'bg-brand-navy text-white shadow-sm'
-                  : 'text-brand-muted hover:text-brand-navy hover:bg-brand-bgAlt'
-              }`}
-            >
-              {group.title} ({group.courses.length})
-            </button>
-          ))}
-        </div>
-
-        {/* Quick Search + Expand/Collapse All Bar */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-6">
-          <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-brand-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search courses (e.g. GST, QuickBooks, AI, Python)..."
-              aria-label="Search courses"
-              className="w-full min-h-[44px] pl-10 pr-10 py-2 rounded-xl border border-brand-border bg-brand-bgAlt/60 text-sm text-brand-text placeholder-brand-muted/70 focus:bg-white focus:border-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-navy/10 transition-all"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                aria-label="Clear search"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-brand-muted hover:text-brand-navy hover:bg-brand-border/40 transition-colors"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
+            {[
+              { id: 'all' as const, label: 'All Courses', count: allCourses.length },
+              { id: 'live' as const, label: 'Live', count: liveCourses.length },
+              { id: 'pre-recorded' as const, label: 'Pre-recorded', count: preRecordedCourses.length },
+            ].map((tab) => {
+              const isSelected = activeFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => {
+                    setActiveFilter(tab.id);
+                    setExpandedIds([]);
+                  }}
+                  className={`min-h-[44px] sm:min-h-[48px] px-2 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-center ${
+                    isSelected
+                      ? 'bg-brand-navy text-white shadow-sm'
+                      : 'text-brand-muted hover:text-brand-navy hover:bg-white/70'
+                  }`}
+                >
+                  <span className="truncate">{tab.label}</span>
+                  <span
+                    className={`text-[10px] sm:text-xs px-1.5 py-0.5 rounded-full font-bold ${
+                      isSelected
+                        ? 'bg-white/15 text-white'
+                        : 'bg-brand-border/60 text-brand-navy'
+                    }`}
+                  >
+                    {tab.count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
-          <div className="flex items-center justify-between sm:justify-end gap-3">
+          <div className="flex items-center justify-between md:justify-end gap-3">
             <span className="text-xs text-brand-muted font-medium">
-              Showing {visibleCourses.length} of {trackFilteredCourses.length}
+              Showing {visibleCourses.length} {visibleCourses.length === 1 ? 'course' : 'courses'}
             </span>
             {visibleCourses.length > 0 && (
               <button
@@ -344,21 +310,6 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
         </div>
 
         {/* Courses Accordion List */}
-        {visibleCourses.length === 0 ? (
-          <div className="text-center py-12 px-4 rounded-2xl border border-dashed border-brand-border bg-brand-bgAlt/50 space-y-3">
-            <Search className="w-7 h-7 mx-auto text-brand-muted/50" />
-            <p className="text-sm font-medium text-brand-text">
-              No courses found matching &ldquo;{searchQuery}&rdquo;
-            </p>
-            <button
-              type="button"
-              onClick={() => { setSearchQuery(''); setActiveTrack('all'); }}
-              className="btn-navy-ghost text-xs py-2 px-4"
-            >
-              Reset Filters
-            </button>
-          </div>
-        ) : (
         <div className="space-y-3">
           {visibleCourses.map((course) => {
             const isOpen = expandedIds.includes(course.id);
@@ -489,7 +440,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="border-t border-brand-border px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+                    <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-2 space-y-5">
                       {/* Subtitle + Mobile SkillBridge Note */}
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <p className="text-sm text-brand-muted leading-relaxed">
@@ -543,7 +494,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                       </div>
 
                       {/* Actions */}
-                      <div className="pt-3 border-t border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         {course.pdfUrl ? (
                           <a
                             href={course.pdfUrl}
@@ -582,7 +533,6 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
             );
           })}
         </div>
-        )}
       </div>
 
       <CoursePaymentModal
