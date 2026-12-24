@@ -2,12 +2,18 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import {
   buildInvoiceNumber,
   formatISTDateTime,
+  getPrimarySkillBridgeCode,
   getRazorpayClient,
+  RazorpayAccount,
   verifyRazorpayCheckoutSignature,
 } from './_lib/razorpay.js';
-import { sendPaymentInvoiceEmails } from './_lib/mailer.js';
+import {
+  sendPaymentInvoiceEmails,
+  sendSkillBridgeInvoiceEmails,
+} from './_lib/mailer.js';
 
 interface VerifyPaymentBody {
+  paymentType?: 'course' | 'skillbridge';
   razorpay_order_id?: string;
   razorpay_payment_id?: string;
   razorpay_signature?: string;
@@ -32,6 +38,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   try {
     const body = (req.body || {}) as VerifyPaymentBody;
+    const isSkillBridgeMembership = body.paymentType === 'skillbridge';
+    const account: RazorpayAccount = isSkillBridgeMembership ? 'skillbridge' : 'default';
+
     const orderId = (body.razorpay_order_id || '').trim();
     const paymentId = (body.razorpay_payment_id || '').trim();
     const signature = (body.razorpay_signature || '').trim();
@@ -40,17 +49,22 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(400).json({ error: 'Missing Razorpay payment fields.' });
     }
 
-    const isValid = verifyRazorpayCheckoutSignature(orderId, paymentId, signature);
+    const isValid = verifyRazorpayCheckoutSignature(orderId, paymentId, signature, account);
     if (!isValid) {
       return res.status(400).json({ error: 'Invalid payment signature.' });
     }
 
-    const razorpay = getRazorpayClient();
+    const razorpay = getRazorpayClient(account);
     const payment = await razorpay.payments.fetch(paymentId);
     const notes = (payment.notes || {}) as Record<string, string>;
+    const resolvedIsSkillBridge =
+      isSkillBridgeMembership || notes.paymentType === 'skillbridge';
 
     const amountInr = Number(payment.amount || 0) / 100;
-    const invoiceNumber = buildInvoiceNumber(paymentId);
+    const invoiceNumber = buildInvoiceNumber(
+      paymentId,
+      resolvedIsSkillBridge ? 'SB' : 'VW'
+    );
     const issuedAtIST = formatISTDateTime();
 
     const studentName = (body.studentName || notes.studentName || 'Student').trim();
@@ -79,35 +93,58 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const courseTitle = (
       body.courseTitle ||
       notes.courseTitle ||
-      'Visionary Women Course'
+      (resolvedIsSkillBridge
+        ? 'SkillBridge Membership (Valid till March 2027)'
+        : 'Visionary Women Course')
     ).trim();
     const tierLabel = (body.tierLabel || notes.tierLabel || '').trim();
 
     if (!studentEmail) {
       return res.status(400).json({
-        error: 'Student email is missing; cannot dispatch invoice.',
+        error: 'Email is missing; cannot dispatch receipt.',
       });
     }
 
-    const emailResult = await sendPaymentInvoiceEmails({
-      invoiceNumber,
-      issuedAtIST,
-      paymentId,
-      orderId,
-      studentName,
-      studentEmail,
-      studentPhone,
-      studentAddress,
-      pinCode,
-      cityState,
-      country,
-      gstin,
-      qualification,
-      organization,
-      courseTitle,
-      tierLabel,
-      amountInr,
-    });
+    const promoCode = resolvedIsSkillBridge ? getPrimarySkillBridgeCode() : undefined;
+
+    const emailResult = resolvedIsSkillBridge
+      ? await sendSkillBridgeInvoiceEmails({
+          invoiceNumber,
+          issuedAtIST,
+          paymentId,
+          orderId,
+          promoCode: promoCode!,
+          studentName,
+          studentEmail,
+          studentPhone,
+          studentAddress,
+          pinCode,
+          cityState,
+          country,
+          gstin,
+          qualification,
+          organization,
+          amountInr,
+        })
+      : await sendPaymentInvoiceEmails({
+          invoiceNumber,
+          issuedAtIST,
+          paymentId,
+          orderId,
+          studentName,
+          studentEmail,
+          studentPhone,
+          studentAddress,
+          pinCode,
+          cityState,
+          country,
+          gstin,
+          qualification,
+          organization,
+          courseTitle,
+          tierLabel,
+          amountInr,
+        });
 
     // Optional: also log to Google Sheets if configured
     const sheetsUrl =
@@ -122,8 +159,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             fullName: studentName,
             email: studentEmail,
             phone: studentPhone,
-            qualification: [qualification, organization].filter(Boolean).join(' | ') || 'Course Enrollment',
-            community: `${courseTitle}${tierLabel ? ` (${tierLabel})` : ''}`,
+            qualification:
+              [qualification, organization].filter(Boolean).join(' | ') ||
+              (resolvedIsSkillBridge ? 'SkillBridge Membership' : 'Course Enrollment'),
+            community: resolvedIsSkillBridge
+              ? `SkillBridge Membership (Code: ${promoCode})`
+              : `${courseTitle}${tierLabel ? ` (${tierLabel})` : ''}`,
             message: `PAID INR ${amountInr} | Payment ID: ${paymentId} | Address: ${[studentAddress, cityState, pinCode ? `PIN ${pinCode}` : ''].filter(Boolean).join(', ')}`,
           }),
         });
@@ -138,6 +179,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       paymentId,
       orderId,
       amountInr,
+      promoCode,
       emailResult,
     });
   } catch (err) {

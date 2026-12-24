@@ -17,9 +17,11 @@ import {
 } from 'lucide-react';
 import { COURSE_SECTIONS, CourseItem, isCourseLive } from '../data/courses';
 import { CoursePaymentModal } from './CoursePaymentModal';
+import { SkillBridgeLogo } from './SkillBridgeLogo';
 
 interface CoursesSectionProps {
   onOpenContact: (mode?: string, serviceTitle?: string) => void;
+  onOpenSkillBridge?: () => void;
 }
 
 const getCourseIcon = (courseId: string) => {
@@ -137,6 +139,7 @@ interface CourseWithTrack extends CourseItem {
 
 export const CoursesSection: React.FC<CoursesSectionProps> = ({
   onOpenContact,
+  onOpenSkillBridge,
 }) => {
   const [activeFilter, setActiveFilter] = useState<'all' | 'live' | 'pre-recorded'>('all');
   const [expandedIds, setExpandedIds] = useState<string[]>([]);
@@ -218,17 +221,19 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
           </div>
 
           {/* SkillBridge Value Callout */}
-          <a
-            href="https://untitled-ssqjogx.gamma.site/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative inline-flex items-center gap-3.5 px-4 sm:px-5 py-3.5 rounded-2xl bg-gradient-to-r from-brand-navy via-[#1d3a6e] to-brand-navy text-white border-2 border-brand-gold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 w-full sm:w-auto self-start lg:self-auto group overflow-hidden min-h-[56px]"
+          <button
+            type="button"
+            onClick={() => {
+              if (onOpenSkillBridge) {
+                onOpenSkillBridge();
+              } else {
+                window.open('https://untitled-ssqjogx.gamma.site/', '_blank', 'noopener,noreferrer');
+              }
+            }}
+            className="relative inline-flex items-center gap-3.5 px-4 sm:px-5 py-3.5 rounded-2xl bg-gradient-to-r from-brand-navy via-[#1d3a6e] to-brand-navy text-white border-2 border-brand-gold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 w-full sm:w-auto self-start lg:self-auto group overflow-hidden min-h-[56px] text-left"
           >
-            <div className="relative w-11 h-11 rounded-xl bg-gradient-to-br from-brand-gold to-amber-400 text-brand-navy flex items-center justify-center flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
-              <BadgePercent className="w-6 h-6 stroke-[2.25]" />
-              <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-emerald-400 text-brand-navy flex items-center justify-center shadow-sm">
-                <Sparkles className="w-3 h-3" />
-              </span>
+            <div className="group-hover:scale-105 transition-transform flex-shrink-0">
+              <SkillBridgeLogo className="w-11 h-11" />
             </div>
             <div className="text-xs leading-snug">
               <div className="flex flex-wrap items-center gap-2">
@@ -245,7 +250,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
               </div>
               <div className="text-white/80 mt-0.5">Till March 2027 · 50% OFF on eligible courses · 30-day recordings</div>
             </div>
-          </a>
+          </button>
         </div>
 
         {/* Clean Page-Wise 3-Tab Filter + Expand/Collapse Bar */}

@@ -1,10 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { BadgePercent, ExternalLink, Sparkles, X } from 'lucide-react';
+import { ArrowRight, X } from 'lucide-react';
+import { SkillBridgeLogo } from './SkillBridgeLogo';
 
-const SKILLBRIDGE_URL = 'https://untitled-ssqjogx.gamma.site/';
 const POPUP_DELAY_MS = 10000;
 
-export const SkillBridgePopup: React.FC = () => {
+interface SkillBridgePopupProps {
+  onOpenEnrollment: () => void;
+}
+
+export const SkillBridgePopup: React.FC<SkillBridgePopupProps> = ({ onOpenEnrollment }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
@@ -52,18 +56,16 @@ export const SkillBridgePopup: React.FC = () => {
           <X className="w-4 h-4" />
         </button>
 
-        {/* Icon & Badge */}
+        {/* Logo & Badge */}
         <div className="flex items-center gap-3.5 mb-4 pr-8">
-          <div className="relative w-12 h-12 rounded-xl bg-gradient-to-br from-brand-gold to-amber-400 text-brand-navy flex items-center justify-center flex-shrink-0 shadow-md">
-            <BadgePercent className="w-6 h-6 stroke-[2.25]" />
-            <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-emerald-400 text-brand-navy flex items-center justify-center shadow-sm">
-              <Sparkles className="w-3 h-3" />
-            </span>
-          </div>
+          <SkillBridgeLogo className="w-12 h-12" />
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-sm font-bold text-brand-gold">
-              SkillBridge Membership
-            </span>
+            <div>
+              <span className="text-sm font-bold text-brand-gold block leading-tight">
+                SkillBridge Network
+              </span>
+              <span className="text-[11px] text-white/70">Membership Program</span>
+            </div>
             <span className="px-2.5 py-0.5 rounded-full bg-emerald-400 text-brand-navy text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
               50% OFF
             </span>
@@ -84,16 +86,17 @@ export const SkillBridgePopup: React.FC = () => {
 
         {/* Actions */}
         <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          <a
-            href={SKILLBRIDGE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setIsOpen(false)}
+          <button
+            type="button"
+            onClick={() => {
+              setIsOpen(false);
+              onOpenEnrollment();
+            }}
             className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-brand-gold to-amber-400 hover:from-amber-400 hover:to-brand-gold text-brand-navy font-bold text-sm shadow-lg hover:shadow-xl transition-all duration-200 flex-1"
           >
             <span>Click Here for 50% OFF</span>
-            <ExternalLink className="w-4 h-4" />
-          </a>
+            <ArrowRight className="w-4 h-4" />
+          </button>
 
           <button
             type="button"

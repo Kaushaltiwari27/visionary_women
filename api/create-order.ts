@@ -1,11 +1,16 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import {
   getRazorpayClient,
+  getRazorpayCredentials,
   isValidSkillBridgeCode,
   isValidWingCode,
+  RazorpayAccount,
 } from './_lib/razorpay.js';
 
+const SKILLBRIDGE_MEMBERSHIP_INR = 2360; // INR 2,000 + 18% GST (INR 360)
+
 interface CreateOrderBody {
+  paymentType?: 'course' | 'skillbridge';
   courseId?: string;
   courseTitle?: string;
   tierId?: string;
@@ -32,6 +37,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   try {
     const body = (req.body || {}) as CreateOrderBody;
+    const isSkillBridgeMembership =
+      body.paymentType === 'skillbridge' || body.courseId === 'skillbridge-membership';
+    const account: RazorpayAccount = isSkillBridgeMembership ? 'skillbridge' : 'default';
+
     const studentName = (body.studentName || '').trim();
     const studentEmail = (body.studentEmail || '').trim();
     const studentPhone = (body.studentPhone || '').trim();
@@ -40,36 +49,46 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const cityState = (body.cityState || '').trim();
     const country = (body.country || '').trim();
     const gstin = (body.gstin || '').trim().toUpperCase();
-    const courseTitle = (body.courseTitle || '').trim();
-    const courseId = (body.courseId || 'course').trim();
+    const courseTitle = isSkillBridgeMembership
+      ? 'SkillBridge Membership (Valid till March 2027)'
+      : (body.courseTitle || '').trim();
+    const courseId = isSkillBridgeMembership
+      ? 'skillbridge-membership'
+      : (body.courseId || 'course').trim();
     const tierId = (body.tierId || '').trim().toLowerCase();
-    const tierLabel = (body.tierLabel || 'Standard').trim();
+    const tierLabel = isSkillBridgeMembership
+      ? 'Annual Membership · Incl. 18% GST'
+      : (body.tierLabel || 'Standard').trim();
     const promoCode = (body.promoCode || body.skillbridgeCode || '').trim();
     const qualification = (body.qualification || '').trim();
     const organization = (body.organization || '').trim();
-    const amountInr = Number(body.amountInr);
+    const amountInr = isSkillBridgeMembership
+      ? SKILLBRIDGE_MEMBERSHIP_INR
+      : Number(body.amountInr);
 
-    if (
-      (tierId === 'skillbridge' || tierLabel.toLowerCase().includes('skillbridge')) &&
-      !isValidSkillBridgeCode(promoCode)
-    ) {
-      return res.status(403).json({
-        error: 'Valid SkillBridge promo code is required for the 50% OFF fee.',
-      });
-    }
+    if (!isSkillBridgeMembership) {
+      if (
+        (tierId === 'skillbridge' || tierLabel.toLowerCase().includes('skillbridge')) &&
+        !isValidSkillBridgeCode(promoCode)
+      ) {
+        return res.status(403).json({
+          error: 'Valid SkillBridge promo code is required for the 50% OFF fee.',
+        });
+      }
 
-    if (
-      (tierId === 'wing' || tierLabel.toLowerCase().includes('wing')) &&
-      !isValidWingCode(promoCode)
-    ) {
-      return res.status(403).json({
-        error: 'Valid Wing Member promo code is required for the 25% OFF fee.',
-      });
+      if (
+        (tierId === 'wing' || tierLabel.toLowerCase().includes('wing')) &&
+        !isValidWingCode(promoCode)
+      ) {
+        return res.status(403).json({
+          error: 'Valid Wing Member promo code is required for the 25% OFF fee.',
+        });
+      }
     }
 
     if (!studentName || !studentEmail || !studentPhone || !courseTitle) {
       return res.status(400).json({
-        error: 'Student name, email, phone, and course are required.',
+        error: 'Name, email, phone, and program are required.',
       });
     }
 
@@ -77,9 +96,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(400).json({ error: 'Invalid payment amount.' });
     }
 
-    const razorpay = getRazorpayClient();
+    const razorpay = getRazorpayClient(account);
+    const { keyId } = getRazorpayCredentials(account);
     const amountPaise = Math.round(amountInr * 100);
-    const receipt = `vw_${Date.now()}`.slice(0, 40);
+    const receipt = `${isSkillBridgeMembership ? 'sb' : 'vw'}_${Date.now()}`.slice(0, 40);
 
     const cleanNote = (val: string, maxLen: number) =>
       val
@@ -94,6 +114,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       currency: 'INR',
       receipt,
       notes: {
+        paymentType: isSkillBridgeMembership ? 'skillbridge' : 'course',
         courseId: cleanNote(courseId, 120),
         courseTitle: cleanNote(courseTitle, 200),
         tierLabel: cleanNote(tierLabel, 100),
@@ -114,7 +135,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       orderId: order.id,
       amount: order.amount,
       currency: order.currency,
-      keyId: process.env.RAZORPAY_KEY_ID,
+      keyId,
     });
   } catch (err: unknown) {
     const rzpErr = err as { error?: { description?: string; code?: string }; message?: string };

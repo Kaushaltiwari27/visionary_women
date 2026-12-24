@@ -15,6 +15,7 @@ import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { VisionaryChatbot } from './components/VisionaryChatbot';
 import { SkillBridgePopup } from './components/SkillBridgePopup';
+import { SkillBridgeMembershipModal } from './components/SkillBridgeMembershipModal';
 import { NewBatchChatPopup } from './components/NewBatchChatPopup';
 import { CustomCursor } from './components/CustomCursor';
 
@@ -22,6 +23,7 @@ export function App() {
   const [contactMode, setContactMode] = useState<string>('business');
   const [selectedServiceForInquiry, setSelectedServiceForInquiry] = useState<string>('');
   const [contactTriggerKey, setContactTriggerKey] = useState<number>(0);
+  const [isSkillBridgeModalOpen, setIsSkillBridgeModalOpen] = useState<boolean>(false);
 
   const handleOpenContact = (mode: string = 'business', serviceTitle: string = '') => {
     setContactMode(mode);
@@ -64,7 +66,10 @@ export function App() {
         <ServicesShowcase onOpenContact={handleOpenContact} />
 
         {/* Courses */}
-        <CoursesSection onOpenContact={handleOpenContact} />
+        <CoursesSection
+          onOpenContact={handleOpenContact}
+          onOpenSkillBridge={() => setIsSkillBridgeModalOpen(true)}
+        />
 
         {/* For Women Professionals */}
         <WomenEmpowerment onOpenContact={handleOpenContact} />
@@ -102,7 +107,13 @@ export function App() {
       <NewBatchChatPopup />
 
       {/* SkillBridge 50% Discount Popup (appears after 10 seconds) */}
-      <SkillBridgePopup />
+      <SkillBridgePopup onOpenEnrollment={() => setIsSkillBridgeModalOpen(true)} />
+
+      {/* SkillBridge Membership Enrollment & Razorpay Modal */}
+      <SkillBridgeMembershipModal
+        isOpen={isSkillBridgeModalOpen}
+        onClose={() => setIsSkillBridgeModalOpen(false)}
+      />
     </div>
   );
 }
