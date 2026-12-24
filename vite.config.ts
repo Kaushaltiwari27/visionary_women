@@ -23,6 +23,7 @@ function localVercelApiPlugin(): Plugin {
           '/api/verify-skillbridge': '/api/verify-skillbridge.ts',
           '/api/gst-lookup': '/api/gst-lookup.ts',
           '/api/google-reviews': '/api/google-reviews.ts',
+          '/api/send-enquiry-emails': '/api/send-enquiry-emails.ts',
         };
 
         const modulePath = routeMap[urlPath];

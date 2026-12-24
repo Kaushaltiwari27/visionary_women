@@ -34,7 +34,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [submissionMeta, setSubmissionMeta] = useState<{ submissionId?: string; sheetName?: string } | null>(null);
+  const [submissionMeta, setSubmissionMeta] = useState<{
+    submissionId?: string;
+    sheetName?: string;
+    emailSent?: boolean;
+  } | null>(null);
 
   useEffect(() => {
     if (initialMode) setFormType(initialMode);
@@ -183,9 +187,37 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
         );
       }
 
+      let emailSent = false;
+      try {
+        const emailRes = await fetch('/api/send-enquiry-emails', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            formType,
+            submissionId: result?.submissionId,
+            submittedAt: result?.submittedAt,
+            name: formData.name.trim(),
+            email: formData.email.trim(),
+            phone: `${formData.whatsappCode} ${formData.phone.trim()}`.trim(),
+            country: formData.country,
+            gstin: formData.gstin.trim().toUpperCase(),
+            address: formData.address.trim(),
+            company: formData.company.trim(),
+            service: formType === 'business' ? formData.service.trim() : '',
+            qualification: formType === 'professional' ? formData.qualification.trim() : '',
+            expertise: formType === 'professional' ? formData.expertise.trim() : '',
+            message: formData.message.trim(),
+          }),
+        });
+        emailSent = emailRes.ok;
+      } catch {
+        emailSent = false;
+      }
+
       setSubmissionMeta({
         submissionId: result?.submissionId,
         sheetName: result?.sheetName,
+        emailSent,
       });
       setIsSubmitted(true);
     } catch (err) {
@@ -276,6 +308,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialMode = 'b
                     Thank you, <span className="font-semibold text-brand-text">{formData.name}</span>. Your details have been submitted successfully
                     {submissionMeta?.submissionId ? ` (Ref: ${submissionMeta.submissionId})` : ''}. Our team will connect with you soon.
                   </p>
+                  {submissionMeta?.emailSent && (
+                    <p className="text-xs text-brand-muted mt-2 max-w-md mx-auto">
+                      A confirmation email has been sent to <span className="font-medium text-brand-text">{formData.email}</span>.
+                    </p>
+                  )}
                 </div>
                 <button onClick={resetForm} className="btn-navy-ghost text-xs">
                   Submit Another Response
