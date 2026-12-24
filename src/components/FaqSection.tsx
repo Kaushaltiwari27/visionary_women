@@ -112,7 +112,7 @@ const COMPARISON_ROWS = [
 ];
 
 export const FaqSection: React.FC = () => {
-  const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0].id);
+  const [openId, setOpenId] = useState<string | null>(null);
 
   const scrollToSection = (targetId: string) => {
     const el = document.getElementById(targetId);

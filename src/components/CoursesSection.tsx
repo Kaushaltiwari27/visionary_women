@@ -139,10 +139,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
   onOpenContact,
 }) => {
   const [activeFilter, setActiveFilter] = useState<'all' | 'live' | 'pre-recorded'>('all');
-  const [expandedIds, setExpandedIds] = useState<string[]>([
-    'us-taxation-individuals',
-    'ai-finance-professionals-level-2',
-  ]);
+  const [expandedIds, setExpandedIds] = useState<string[]>([]);
   const [payingCourse, setPayingCourse] = useState<CourseItem | null>(null);
 
   // Open enrollment modal directly when visited with ?enroll=<course-id> or #enroll-<course-id>
