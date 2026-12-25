@@ -162,6 +162,7 @@ export const COURSE_SECTIONS: CourseSectionGroup[] = [
         liveCutoffDate: '2027-01-04T19:00:00+05:30',
         recordedDuration: '20 Hours',
         posterUrl: '/assets/us-taxation-individuals-poster.jpg',
+        pdfUrl: '/courses/us-taxation-individuals.pdf',
         batchSchedule: '4 – 15 Jan 2027 (Mon – Fri) · 8:00 – 10:00 PM IST · 20 Hours',
         highlights: [
           'End-to-end Form 1040 preparation & Intuit ProConnect client setup & navigation',
