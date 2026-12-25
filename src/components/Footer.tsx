@@ -100,10 +100,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
                 <Mail className="w-3.5 h-3.5" />
                 <span>{BRAND_INFO.email}</span>
               </a>
-              <div className="flex items-start space-x-2 text-xs text-white/75">
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BRAND_INFO.address)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start space-x-2 text-xs text-white/75 hover:text-brand-gold transition-colors"
+              >
                 <MapPin className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />
-                <span>Surat HO (Head Office) · {BRAND_INFO.address}</span>
-              </div>
+                <span>Surat Office · {BRAND_INFO.address}</span>
+              </a>
             </div>
           </div>
 

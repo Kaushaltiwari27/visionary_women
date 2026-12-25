@@ -78,7 +78,7 @@ export const BRAND_INFO = {
 export const CO_FOUNDERS_DATA: CoFounderItem[] = [
   {
     id: "itisha-baid",
-    name: "Itisha Baid",
+    name: "CA Itisha Baid",
     initials: "IB",
     role: "Co-Founder",
     focusArea: "Helping Knowledge Building Online",
