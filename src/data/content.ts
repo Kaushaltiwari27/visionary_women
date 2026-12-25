@@ -120,128 +120,96 @@ export const SERVICES_DATA: ServiceItem[] = [
   {
     id: "accounting",
     category: "Accounting Services",
-    title: "Accounting & Financial Operations",
-    shortDesc: "Bookkeeping, payroll management, and accounting operations for businesses of all sizes.",
+    title: "Accounting Services",
+    shortDesc: "Bookkeeping, Payroll & HR support, and Office support.",
     iconName: "Calculator",
     accentColor: "#47C8BF",
     features: [
-      "Bookkeeping & Ledger Maintenance",
-      "Payroll Processing & HR Support",
-      "Office Support & Invoicing Management",
-      "Monthly & Quarterly Financial Reporting"
+      "Bookkeeping",
+      "Payroll & HR support",
+      "Office support"
     ],
-    deliverables: [
-      "Bank Reconciliation Statements",
-      "Real-time Cloud Bookkeeping",
-      "Compliant Salary Slip Generations",
-      "Vendor & Accounts Receivable Auditing"
-    ]
+    deliverables: []
   },
   {
     id: "compliance",
     category: "Secretarial Compliance",
-    title: "Corporate & Secretarial Governance",
-    shortDesc: "Company incorporation, ROC compliance, secretarial filings, and corporate governance support.",
+    title: "Secretarial Compliance",
+    shortDesc: "Corporate & Secretarial Compliance, Business set up services & registration, and All types of ROC compliance.",
     iconName: "Building2",
     accentColor: "#FF8F00",
     features: [
       "Corporate & Secretarial Compliance",
-      "Business Setup Services & Incorporation",
-      "All Types of ROC Compliance & Filings",
-      "Director KYC & Annual Return Filings"
+      "Business set up services & registration",
+      "All types of ROC compliance"
     ],
-    deliverables: [
-      "Private & Public Limited Incorporation",
-      "LLP Formations & Partnership Deeds",
-      "Statutory Registers Maintenance",
-      "Share Transfer & Capital Structuring"
-    ]
+    deliverables: []
   },
   {
     id: "taxation",
-    category: "Tax, Regulatory & Advisory",
-    title: "Taxation & Institutional Auditing",
-    shortDesc: "Income tax, GST, TDS filings and advisory. Audit services including statutory, internal, and tax audits.",
+    category: "Tax Regulatory & Advisory",
+    title: "Tax Regulatory & Advisory",
+    shortDesc: "Income Tax, GST and TDS filing, registrations, compliance, advisory, assessments, and audits.",
     iconName: "Scale",
     accentColor: "#FFDE59",
     features: [
-      "Income Tax, GST and TDS Filing",
-      "PAN, TAN, 12A, 80G and GST Formations",
-      "PT, PF and ESIC Compliance",
-      "Tax Planning, Advisory & Due Diligence",
-      "Advance Rulings, Assessments and Appeals",
-      "Tax, GST, Internal, Statutory, Stock, Bank & System Audits"
+      "Income Tax, GST and TDS filing",
+      "PAN/TAN/12A/80G/GST registrations and formations",
+      "PT, PF and ESIC compliance",
+      "Tax Planning, Advisory, Litigation and Due Diligence",
+      "Advance rulings, assessments and appeals",
+      "Tax, GST, internal, statutory, stock, bank & system audits"
     ],
-    deliverables: [
-      "Comprehensive GST Input Tax Credit Audits",
-      "Direct Tax Dispute Representation",
-      "Trust & NGO 12A / 80G Registrations",
-      "Multi-jurisdictional Tax Optimizations"
-    ]
+    deliverables: []
   },
   {
     id: "advisory",
-    category: "Financial & Business Advisory",
-    title: "Strategic Advisory & Virtual CFO",
-    shortDesc: "Financial modelling, forecasting, project finance, Virtual CFO services, and strategic financial advisory.",
+    category: "Other Services",
+    title: "Other Services",
+    shortDesc: "Financial Modelling & Forecasting, Management & Virtual CFO Services, Project Finance, Startup Advisory, and Ind AS advisory.",
     iconName: "Briefcase",
     accentColor: "#47C8BF",
     features: [
       "Financial Modelling & Forecasting",
       "Management & Virtual CFO Services",
-      "Project Finance & Bank Project Reports (CMA)",
-      "Startup Advisory & Venture Consultancy",
-      "Ind AS Implementation & Advisory"
+      "Project Finance and Project Reports",
+      "Startup Advisory and Consultancy",
+      "Ind AS advisory"
     ],
-    deliverables: [
-      "5-Year Dynamic Financial Projections",
-      "Unit Economics & Cash Burn Optimization",
-      "Debt Syndication & Bank Term Loan Dossiers",
-      "Board Deck & Investor Financial Preparation"
-    ]
+    deliverables: []
   },
   {
     id: "legal",
     category: "Legal & Regulatory Services",
-    title: "Legal, RERA & Regulatory Defense",
-    shortDesc: "Legal support covering RERA, FEMA, IEC, trademark filings, commercial agreements, and regulatory compliance.",
+    title: "Legal & Regulatory Services",
+    shortDesc: "Litigation under Direct & Indirect Taxation, RERA, FEMA, IEC, ICEGATE Services, Deeds & Agreements, Trademark/Copyright, and Secretarial Compliance.",
     iconName: "Gavel",
     accentColor: "#FF8F00",
     features: [
-      "Litigation under Direct Taxation",
-      "RERA, FEMA, IEC and ICEGATE Services",
-      "Drafting of Commercial Deeds & Agreements",
-      "Trademark and Copyright Registrations",
-      "Cross-border Trade & Regulatory Clearances"
+      "Litigation under Direct & Indirect Taxation",
+      "RERA, FEMA, IEC, ICEGATE Services",
+      "Drafting of Deeds and Agreements",
+      "Trademark/Copyright Services",
+      "Secretarial Compliance"
     ],
-    deliverables: [
-      "High-stakes CIT(Appeals) & ITAT Representation",
-      "Shareholders' Agreements & NDAs",
-      "FDI / ODI Reporting via RBI Portals",
-      "Intellectual Property Trademark Protection"
-    ]
+    deliverables: []
   },
   {
     id: "digital",
-    category: "Branding & Digital Services",
-    title: "Corporate Identity & Executive Digital",
-    shortDesc: "Corporate branding, content writing, social media marketing, and company profile creation.",
+    category: "Branding Services",
+    title: "Branding Services",
+    shortDesc: "Branding services, Social media marketing, Content writing, LinkedIn & Company profile creation, and Resume making services.",
     iconName: "Megaphone",
     accentColor: "#FFDE59",
     features: [
-      "Executive & Corporate Branding Services",
-      "Social Media Marketing for B2B & Firms",
-      "Authoritative Content Writing & Thought Leadership",
-      "Executive LinkedIn Profile Creation",
-      "Corporate Pitch Decks & Company Profiles",
-      "Executive Resume Making Services"
+      "Branding services",
+      "Social media marketing",
+      "Content writing",
+      "LinkedIn profile creation",
+      "Company profile creation",
+      "Resume making services"
     ],
-    deliverables: [
-      "Polished Corporate Capability Statements",
-      "C-Suite Personal Branding Strategies",
-      "Whitepapers & Industry Analysis Articles",
-      "Investor-Ready Pitch Decks"
-    ]
+    deliverables: []
   }
 ];
 

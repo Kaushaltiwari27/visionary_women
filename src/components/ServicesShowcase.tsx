@@ -148,46 +148,16 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({ onOpenContac
                 >
                   <div className="overflow-hidden">
                     <div className="border-t border-brand-border px-4 sm:px-6 py-5 sm:py-6 space-y-5">
-                      <p className="text-sm text-brand-muted leading-relaxed">
-                        {service.shortDesc}
-                      </p>
-
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        {/* Scope of Services */}
-                        <div className="space-y-2.5">
-                          <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-brand-text">
-                            Scope of Services
-                          </h4>
-                          <div className="space-y-2">
-                            {service.features.map((item, idx) => (
-                              <div
-                                key={idx}
-                                className="flex items-start space-x-2.5 p-2.5 bg-brand-bgAlt rounded-lg text-xs sm:text-sm text-brand-muted"
-                              >
-                                <CheckCircle className="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5" />
-                                <span>{item}</span>
-                              </div>
-                            ))}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {service.features.map((item, idx) => (
+                          <div
+                            key={idx}
+                            className="flex items-start space-x-2.5 p-2.5 bg-brand-bgAlt rounded-lg text-xs sm:text-sm text-brand-muted"
+                          >
+                            <CheckCircle className="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5" />
+                            <span>{item}</span>
                           </div>
-                        </div>
-
-                        {/* Deliverables */}
-                        <div className="space-y-2.5">
-                          <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-brand-text">
-                            What We Deliver
-                          </h4>
-                          <div className="space-y-2">
-                            {service.deliverables.map((item, idx) => (
-                              <div
-                                key={idx}
-                                className="flex items-start space-x-2.5 p-2.5 bg-brand-bgAlt rounded-lg text-xs sm:text-sm text-brand-muted"
-                              >
-                                <span className="w-1.5 h-1.5 rounded-full bg-brand-navy flex-shrink-0 mt-2" />
-                                <span>{item}</span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
+                        ))}
                       </div>
 
                       {/* Inline CTA */}
