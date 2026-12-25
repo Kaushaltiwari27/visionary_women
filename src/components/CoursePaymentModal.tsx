@@ -586,10 +586,6 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
               <FileText className="w-3.5 h-3.5 text-brand-gold flex-shrink-0" />
               <span>Instant Visionary Women™ PDF Receipt</span>
             </div>
-            <div className="flex items-center gap-2">
-              <Lock className="w-3.5 h-3.5 text-brand-gold flex-shrink-0" />
-              <span>256-bit Encrypted Razorpay Checkout</span>
-            </div>
           </div>
         </aside>
 

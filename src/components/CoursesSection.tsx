@@ -206,7 +206,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
         {/* Clean Centered / Balanced Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div className="max-w-2xl space-y-3">
-            <span className="section-label">Skill Up &amp; Upskill</span>
+            <span className="section-label">Upskill</span>
             <h2 className="section-heading">
               Practical Courses &amp; Workshops
             </h2>

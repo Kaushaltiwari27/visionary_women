@@ -559,10 +559,6 @@ export const SkillBridgeMembershipModal: React.FC<SkillBridgeMembershipModalProp
 
           <div className="pt-5 border-t border-white/10 space-y-2 text-xs text-white/75 relative z-10">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-              <span>256-bit SSL Encrypted Razorpay Checkout</span>
-            </div>
-            <div className="flex items-center gap-2">
               <FileText className="w-4 h-4 text-brand-gold flex-shrink-0" />
               <span>Official SkillBridge Payment Receipt PDF + Member Code via Email</span>
             </div>
