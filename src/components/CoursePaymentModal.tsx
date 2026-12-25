@@ -25,7 +25,6 @@ import {
   Lock,
   KeyRound,
   Globe,
-  Receipt,
 } from 'lucide-react';
 import { CourseItem } from '../data/courses';
 import {
@@ -148,11 +147,6 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
   const [whatsappCode, setWhatsappCode] = useState('+91');
   const [studentPhone, setStudentPhone] = useState('');
   const [country, setCountry] = useState('India');
-  const [gstin, setGstin] = useState('');
-  const [gstStatus, setGstStatus] = useState<
-    'idle' | 'loading' | 'fetched' | 'partial' | 'invalid'
-  >('idle');
-  const [gstMessage, setGstMessage] = useState('');
   const [studentAddress, setStudentAddress] = useState('');
   const [pinCode, setPinCode] = useState('');
   const [pinLookupStatus, setPinLookupStatus] = useState<
@@ -301,50 +295,6 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
     }
   };
 
-  const handleGstLookup = async (valueToCheck?: string) => {
-    const code = (valueToCheck ?? gstin).trim().toUpperCase();
-    if (!code) {
-      setGstStatus('idle');
-      setGstMessage('');
-      return;
-    }
-
-    setGstStatus('loading');
-    setGstMessage('');
-    try {
-      const res = await fetch('/api/gst-lookup', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ gstin: code }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.valid) {
-        setGstStatus('invalid');
-        setGstMessage(data.error || 'Invalid GSTIN.');
-        return;
-      }
-
-      if (data.autoFetched) {
-        if (data.firmName) setOrganization(data.firmName);
-        if (data.address) setStudentAddress(data.address);
-        if (data.cityState) setCityState(data.cityState);
-        if (data.pinCode) setPinCode(data.pinCode);
-        setCountry('India');
-        setGstStatus('fetched');
-        setGstMessage('GST details fetched! You can still edit any field below.');
-      } else {
-        if (data.cityState && !cityState.trim()) setCityState(data.cityState);
-        setGstStatus('partial');
-        setGstMessage(
-          data.message || 'GSTIN format verified. Please fill Firm Name & Address below.'
-        );
-      }
-    } catch {
-      setGstStatus('partial');
-      setGstMessage('Could not auto-fetch GST details right now. Please enter details manually.');
-    }
-  };
-
   const fullWhatsappNumber = `${whatsappCode} ${studentPhone.trim()}`.trim();
 
   const handleContinueToPayment = async (e: React.FormEvent) => {
@@ -409,7 +359,6 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
           pinCode: pinCode.trim(),
           cityState: cityState.trim(),
           country,
-          gstin: gstin.trim().toUpperCase(),
           qualification: qualification.trim(),
           organization: organization.trim(),
         }),
@@ -456,7 +405,6 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                 pinCode: pinCode.trim(),
                 cityState: cityState.trim(),
                 country,
-                gstin: gstin.trim().toUpperCase(),
                 qualification: qualification.trim(),
                 organization: organization.trim(),
                 courseTitle: course.title,
@@ -944,58 +892,6 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                   </div>
                 </div>
 
-                {/* Optional GST Number Auto-Fetch Section */}
-                <div className="rounded-xl border border-brand-border bg-brand-bgAlt/70 p-3 space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <label htmlFor="pay-student-gstin" className="text-xs font-semibold text-brand-navy flex items-center gap-1.5">
-                      <Receipt className="w-3.5 h-3.5 text-brand-goldText" />
-                      <span>Enter your GST Number (Optional)</span>
-                    </label>
-                    {(gstStatus === 'fetched' || gstStatus === 'partial') && (
-                      <span className="text-[11px] font-bold text-emerald-700 flex items-center gap-1">
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        {gstStatus === 'fetched' ? 'Auto-fetched' : 'Valid GSTIN'}
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex gap-2">
-                    <input
-                      id="pay-student-gstin"
-                      type="text"
-                      maxLength={15}
-                      value={gstin}
-                      onChange={(e) => {
-                        const val = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 15);
-                        setGstin(val);
-                        setGstStatus('idle');
-                        setGstMessage('');
-                        if (val.length === 15) {
-                          handleGstLookup(val);
-                        }
-                      }}
-                      placeholder="15-digit GSTIN (e.g. 24ABCDE1234F1Z5)"
-                      className="flex-1 px-3 py-2 rounded-lg border border-brand-border bg-white text-xs sm:text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-brand-navy/20"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => handleGstLookup()}
-                      disabled={!gstin.trim() || gstStatus === 'loading'}
-                      className="px-3.5 py-2 rounded-lg bg-brand-navy text-white text-xs font-bold hover:bg-brand-navy/90 transition-colors disabled:opacity-50 whitespace-nowrap"
-                    >
-                      {gstStatus === 'loading' ? 'Fetching...' : 'Fetch Details'}
-                    </button>
-                  </div>
-                  {gstMessage && gstStatus !== 'partial' && (
-                    <p
-                      className={`text-[11px] font-medium ${
-                        gstStatus === 'invalid' ? 'text-red-700' : 'text-emerald-700'
-                      }`}
-                    >
-                      {gstMessage}
-                    </p>
-                  )}
-                </div>
-
                 <div>
                   <label htmlFor="pay-student-address" className={labelBase}>
                     Full Address *
@@ -1182,14 +1078,6 @@ export const CoursePaymentModal: React.FC<CoursePaymentModalProps> = ({
                     <span className="text-brand-muted block">WhatsApp Number</span>
                     <span className="font-semibold text-brand-text">{fullWhatsappNumber}</span>
                   </div>
-                  {gstin.trim() && (
-                    <div>
-                      <span className="text-brand-muted block">GSTIN</span>
-                      <span className="font-mono font-semibold text-brand-text">
-                        {gstin.trim().toUpperCase()}
-                      </span>
-                    </div>
-                  )}
                   <div className="sm:col-span-2">
                     <span className="text-brand-muted block">Address</span>
                     <span className="font-semibold text-brand-text">
