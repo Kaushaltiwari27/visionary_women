@@ -89,6 +89,25 @@ const COUNTRY_TO_DIAL_CODE: Record<string, string> = {
   Japan: '+81',
 };
 
+const DIAL_CODE_TO_COUNTRY: Record<string, string> = {
+  '+91': 'India',
+  '+1': 'United States',
+  '+44': 'United Kingdom',
+  '+971': 'United Arab Emirates',
+  '+65': 'Singapore',
+  '+61': 'Australia',
+  '+49': 'Germany',
+  '+33': 'France',
+  '+31': 'Netherlands',
+  '+41': 'Switzerland',
+  '+966': 'Saudi Arabia',
+  '+974': 'Qatar',
+  '+60': 'Malaysia',
+  '+64': 'New Zealand',
+  '+353': 'Ireland',
+  '+81': 'Japan',
+};
+
 const SKILLBRIDGE_BASE_INR = 2000;
 const SKILLBRIDGE_GST_INR = 360;
 const SKILLBRIDGE_TOTAL_INR = 2360;
@@ -167,10 +186,6 @@ export const SkillBridgeMembershipModal: React.FC<SkillBridgeMembershipModalProp
   }, [isOpen]);
 
   useEffect(() => {
-    if (country !== 'India') {
-      setPinLookupStatus('idle');
-      return;
-    }
     const cleanedPin = pinCode.trim();
     if (!/^\d{6}$/.test(cleanedPin)) {
       setPinLookupStatus('idle');
@@ -196,6 +211,8 @@ export const SkillBridgeMembershipModal: React.FC<SkillBridgeMembershipModalProp
           const formatted = [city, state].filter(Boolean).join(', ');
           if (formatted) {
             setCityState(formatted);
+            setCountry('India');
+            setWhatsappCode('+91');
             setPinLookupStatus('found');
             return;
           }
@@ -209,7 +226,7 @@ export const SkillBridgeMembershipModal: React.FC<SkillBridgeMembershipModalProp
       });
 
     return () => controller.abort();
-  }, [pinCode, country]);
+  }, [pinCode]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -506,7 +523,7 @@ export const SkillBridgeMembershipModal: React.FC<SkillBridgeMembershipModalProp
                 </div>
                 <div className="flex items-center gap-2">
                   <BadgePercent className="w-3.5 h-3.5 text-brand-gold flex-shrink-0" />
-                  <span>Instant 50% OFF Promo Code (SB50)</span>
+                  <span>Exclusive 50% OFF Member Promo Code</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Video className="w-3.5 h-3.5 text-brand-gold flex-shrink-0" />
@@ -547,7 +564,7 @@ export const SkillBridgeMembershipModal: React.FC<SkillBridgeMembershipModalProp
             </div>
             <div className="flex items-center gap-2">
               <FileText className="w-4 h-4 text-brand-gold flex-shrink-0" />
-              <span>Official SkillBridge Payment Receipt PDF + SB50 Code via Email</span>
+              <span>Official SkillBridge Payment Receipt PDF + Member Code via Email</span>
             </div>
           </div>
         </aside>
@@ -650,7 +667,18 @@ export const SkillBridgeMembershipModal: React.FC<SkillBridgeMembershipModalProp
                       <select
                         aria-label="Country code"
                         value={whatsappCode}
-                        onChange={(e) => setWhatsappCode(e.target.value)}
+                        onChange={(e) => {
+                          const nextCode = e.target.value;
+                          setWhatsappCode(nextCode);
+                          const mappedCountry = DIAL_CODE_TO_COUNTRY[nextCode];
+                          if (mappedCountry) {
+                            if (!(nextCode === '+1' && country === 'Canada')) {
+                              setCountry(mappedCountry);
+                            }
+                          } else {
+                            setCountry('Other');
+                          }
+                        }}
                         className="w-[104px] px-2 py-2 rounded-xl border border-brand-border bg-white text-xs font-semibold text-brand-text focus:outline-none focus:ring-2 focus:ring-brand-navy/20"
                       >
                         {WHATSAPP_COUNTRY_CODES.map((c) => (
@@ -884,7 +912,7 @@ export const SkillBridgeMembershipModal: React.FC<SkillBridgeMembershipModalProp
                         Annual Membership (Valid till March 2027)
                       </h3>
                       <p className="text-xs text-brand-muted mt-0.5">
-                        Includes instant 50% OFF promo code (<strong>SB50</strong>) &amp; 30-day session recordings.
+                        Includes your confidential 50% OFF member promo code (emailed after payment) &amp; 30-day session recordings.
                       </p>
                     </div>
                   </div>
